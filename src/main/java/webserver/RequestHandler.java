@@ -1,8 +1,14 @@
 package webserver;
 
-import java.io.*;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.io.InputStreamReader;
+import java.io.BufferedReader;
 import java.net.Socket;
-import java.nio.file.Files;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -28,7 +34,7 @@ public class RequestHandler implements Runnable {
             RequestHeader header = parseRequestHeader(in);
             logger.debug(header.toString());
             DataOutputStream dos = new DataOutputStream(out);
-            byte[] body = "<h1>Hello World</h1>".getBytes();
+            byte[] body = getStaticResource(header.url());
             response200Header(dos, body.length);
             responseBody(dos, body);
         } catch (IOException e) {
@@ -90,8 +96,9 @@ public class RequestHandler implements Runnable {
     }
 
     private byte[] getStaticResource(String resourcePath) {
-        try {
-            return Files.readAllBytes(new File(".static/" + resourcePath).toPath());
+        File file = new File("src/main/resources/static" + resourcePath);
+        try (FileInputStream fis = new FileInputStream(file)) {
+            return fis.readAllBytes();
         } catch (IOException e) {
             logger.error(e.getMessage());
             return "static resources not found".getBytes();
