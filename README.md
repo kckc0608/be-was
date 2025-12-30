@@ -115,10 +115,12 @@ if (n > 0) {
  */
 public abstract int read(char[] cbuf, int off, int len) throws IOException;
 ```
-추상 클래스라서 구현은 확인할 수 없었지만, `This method will block until some input is available, an I/O error occurs, or the end of the stream is reached.` 부분을 통해 이 메서드가 input 이 available 해지거나, I/O 에러가 나거나, EOF에 도달할 때까지 block 될 수 있다는 것을 알 수 있었습니다.
-디버거상으로도 모든 데이터를 다 읽어들인 후, 이 메서드를 호출할 때 프로그램 흐름이 block 되면서 멈추었습니다.
+처음에는 읽어들인 문자가 없어 0을 응답하는 문제로 무한 반복을 도는 것으로 의심했습니다.
+하지만 디버거를 사용하여 실행을 돌려보자 이 메서드를 호출할 때 프로그램 흐름이 block 되면서 멈추었습니다.
+추상 클래스라서 구현은 확인할 수 없었지만, 메서드 설명에서도 `This method will block until some input is available, an I/O error occurs, or the end of the stream is reached.` 부분을 통해 이 메서드가 input 이 available 해지거나, I/O 에러가 나거나, EOF에 도달할 때까지 block 될 수 있다는 것을 알 수 있었습니다.
 
-그래서 제가 처음으로 문제를 해결한 방법은 BufferedReader의 `ready()` 메서드를 활용한 block 판별이었는데요.
+이제 문제의 원인이 메서드에서 available input 을 받지 못해 block 되는데 있음을 알았으니 해결책을 찾아야 합니다.
+제가 처음으로 문제를 해결한 방법은 BufferedReader의 `ready()` 메서드를 활용한 block 판별이었는데요.
 
 ```java
 /**
@@ -134,8 +136,7 @@ public boolean ready() throws IOException {
 ```
 `ready()` 메서드는 버퍼 내부에 읽어들일 데이터가 남아있거나 stream 이 데이터를 읽어들일 준비가 되어있는지 판별합니다.
 현재 상황은 버퍼에 있는 모든 데이터를 다 읽어들인 후, 추가로 데이터를 읽어들이려고 할 때 block 되어 문제가 발생했었기 때문에, 이 메서드를 활용하여 문제를 해결할 수 있었습니다.
-
-웹서버를 만들고 있는 상황에서 이 메서드를 통해 읽어들이는 스트림 내부 버퍼는 소켓 버퍼였는데요.
+웹서버를 만들고 있는 상황에서 이 메서드 설명이 가리키는 '스트림 내부 버퍼'는 소켓 버퍼였는데요.
 ```java
 @Override
 protected int available() throws IOException {
@@ -194,4 +195,3 @@ while (true) {
 ```
 
 현재 웹서버 구현 단계에서는 body 를 고려하지 않아서, 간단하게 `Content-Length` 헤더가 없을 때 헤더를 모두 읽어들였다면 데이터 수신을 기다리지 않도록 구현하였습니다.
-따라서 네트워크 지연이 존재하는 상황에서도 http 헤더가 명시하는 프로토콜 정의를 활용하여 안정적으로 데이터를 읽어들이는 방식으로 웹서버를 구현할 수 있었습니다.
