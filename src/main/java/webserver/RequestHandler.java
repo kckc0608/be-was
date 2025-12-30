@@ -31,11 +31,12 @@ public class RequestHandler implements Runnable {
 
         try (InputStream in = connection.getInputStream(); OutputStream out = connection.getOutputStream()) {
             // TODO 사용자 요청에 대한 처리는 이 곳에 구현하면 된다.
-            RequestHeader header = parseRequestHeader(in);
-            logger.debug(header.toString());
+            RequestHeader requestHeader = parseRequestHeader(in);
+            logger.debug(requestHeader.toString());
+            String contentType = convertFileExtensionToMIMEType(requestHeader.url());
             DataOutputStream dos = new DataOutputStream(out);
-            byte[] body = getStaticResource(header.url());
-            response200Header(dos, body.length);
+            byte[] body = getStaticResource(requestHeader.url());
+            response200Header(dos, contentType, body.length);
             responseBody(dos, body);
         } catch (IOException e) {
             logger.error(e.getMessage());
@@ -75,15 +76,26 @@ public class RequestHandler implements Runnable {
         return RequestHeader.of(method, url, httpVersion, headers);
     }
 
-    private void response200Header(DataOutputStream dos, int lengthOfBodyContent) {
+    private void response200Header(DataOutputStream dos, String contentType, int lengthOfBodyContent) {
         try {
             dos.writeBytes("HTTP/1.1 200 OK \r\n");
-            dos.writeBytes("Content-Type: text/html;charset=utf-8\r\n");
+            dos.writeBytes("Content-Type: " + contentType + "\r\n");
             dos.writeBytes("Content-Length: " + lengthOfBodyContent + "\r\n");
             dos.writeBytes("\r\n");
         } catch (IOException e) {
             logger.error(e.getMessage());
         }
+    }
+
+    private String convertFileExtensionToMIMEType(String fileName) {
+        String[] tokens = fileName.split("\\.");
+        return switch(tokens[tokens.length-1]) {
+            case "css" -> "text/css";
+            case "svg" -> "image/svg+xml";
+            case "ico" -> "image/x-icon";
+            case "html" -> "text/html;charset=utf-8";
+            default -> "text/plain";
+        };
     }
 
     private void responseBody(DataOutputStream dos, byte[] body) {
