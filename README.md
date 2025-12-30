@@ -195,3 +195,33 @@ while (true) {
 ```
 
 현재 웹서버 구현 단계에서는 body 를 고려하지 않아서, 간단하게 `Content-Length` 헤더가 없을 때 헤더를 모두 읽어들였다면 데이터 수신을 기다리지 않도록 구현하였습니다.
+
+### 2. JVM Thread Model
+#### Green Thread
+- JDK 1.1 ~ 1.2 에서 잠깐 쓰였던 스레드 모델
+- 스레드의 생성과 관리를 JVM 이 하는 방식 (즉, **User-Level Thread**)
+- 운영체제가 제공하는 스레드는 1개, JVM 의 관리하는 스레드는 N개로, **1:N 관계**
+- 구현이 쉽다는 장점이 있다. (동기화 자원 공유가 쉬움)
+- 멀티코어 CPU 에서 성능 향상이 크지 않아, JDK 1.3 부터 Platform Thread 방식으로 대체됨.
+  멀티코어에서는 native thread 성능이 더 좋고, 여러 스레드의 상태를 JVM 에서 관리하는데 어려움이 있었다고 함.
+- [참고1](https://en.wikipedia.org/wiki/Green_thread), [참고2](https://www.geeksforgeeks.org/java/green-vs-native-threads-and-deprecated-methods-in-java/)
+
+#### Platform Thread (Native Thread Model)
+- JDK 1.3 부터 현재에 이르러서도 쓰이고 있는 스레드 모델
+- 하나의 JVM 스레드가 하나의 OS 스레드(Kernal-Level Thread)를 래핑하여 사용하는 방식 (**1:1 관계**)
+- 따라서 이용 가능한 스레드의 수도 OS의 스레드 수에 종속적
+- JVM 이 OS 의 시스템콜을 사용하여 스레드 생성, 삭제 등을 지시할 때, C++로 작성된 네이티브 코드를 JVM 이 호출할 수 있도록 만든 JNI(Java Native Interface) 라는 기능을 이용
+- 스레드의 관리 (스케쥴링 등)는 JVM이, 스레드의 생성, 실행 등은 OS가 담당
+
+#### Virtual Thread
+- JDK 21 부터 등장한 개념
+- 하나의 플랫폼 Thread 안에 여러개의 가상 스레드가 존재하는 개념
+- Kernal Level Thread : User Level Thread : Virtual Thread = 1 : 1 : N
+- Heap 영역에 여러개의 Virtual Thread 를 만들어두고 (이 때의 스레드는 unmounted 상태), 실행할 스레드를 Platform Thread 위에 마운트하여 실행하는 방식으로 컨텍스트 스위칭
+- 따라서 OS 레벨에서의 컨텍스트 스위칭보다 비용이 적게 들어감
+- [참고1](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html#GUID-2BCFC2DD-7D84-4B0C-9222-97F9C7C6C521), [참고2](https://d2.naver.com/helloworld/1203723)
+
+# 추가 정리할 내용
+- Virtual Thread 보강
+- JDK nio 개념
+- MIME 타입 정리
