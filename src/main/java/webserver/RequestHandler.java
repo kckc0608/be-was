@@ -3,9 +3,12 @@ package webserver;
 import java.io.*;
 import java.net.Socket;
 import java.nio.file.Files;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import webserver.model.RequestHeader;
 
 public class RequestHandler implements Runnable {
     private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
@@ -22,21 +25,8 @@ public class RequestHandler implements Runnable {
 
         try (InputStream in = connection.getInputStream(); OutputStream out = connection.getOutputStream()) {
             // TODO 사용자 요청에 대한 처리는 이 곳에 구현하면 된다.
-            InputStreamReader isr = new InputStreamReader(in);
-            BufferedReader br = new BufferedReader(isr);
-            StringBuilder sb = new StringBuilder();
-            while (true) {
-                if (!br.ready()) {
-                    break;
-                }
-                String line = br.readLine();
-                if (line == null) {
-                    break;
-                }
-                sb.append(line);
-                sb.append("\n");
-            }
-            logger.debug(sb.toString());
+            RequestHeader header = parseRequestHeader(in);
+            logger.debug(header.toString());
             DataOutputStream dos = new DataOutputStream(out);
             byte[] body = "<h1>Hello World</h1>".getBytes();
             response200Header(dos, body.length);
@@ -44,6 +34,39 @@ public class RequestHandler implements Runnable {
         } catch (IOException e) {
             logger.error(e.getMessage());
         }
+    }
+
+    private RequestHeader parseRequestHeader(InputStream in) throws IOException {
+        InputStreamReader isr = new InputStreamReader(in);
+        BufferedReader br = new BufferedReader(isr);
+        String method = "", url = "", httpVersion = "";
+        Map<String, String> headers = new HashMap<>();
+        boolean headerFound = false;
+        while (true) {
+            if (!br.ready()) {
+                break;
+            }
+            String line = br.readLine();
+            if (line == null) {
+                break;
+            }
+            if (!headerFound && line.isBlank()) {
+                headerFound = true;
+            }
+            if (!headerFound) {
+                if (line.contains(":")) {
+                    String[] tokens = line.split(":");
+                    headers.put(tokens[0], tokens[1].trim());
+                } else {
+                    String[] tokens = line.split(" ");
+                    method = tokens[0];
+                    url = tokens[1];
+                    httpVersion = tokens[2];
+                }
+            }
+        }
+
+        return RequestHeader.of(method, url, httpVersion, headers);
     }
 
     private void response200Header(DataOutputStream dos, int lengthOfBodyContent) {
