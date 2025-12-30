@@ -62,9 +62,7 @@ public class RequestHandler implements Runnable {
                 isHeaderFound = true;
             }
             if (isHeaderFound) {
-                if (!headers.containsKey("Content-Length")) {
-                    isReadAll = true;
-                }
+                isReadAll = !headers.containsKey("Content-Length");
             }
             if (!isHeaderFound) {
                 if (line.contains(":")) {
