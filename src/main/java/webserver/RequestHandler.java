@@ -48,19 +48,25 @@ public class RequestHandler implements Runnable {
         BufferedReader br = new BufferedReader(isr);
         String method = "", url = "", httpVersion = "";
         Map<String, String> headers = new HashMap<>();
-        boolean headerFound = false;
+        boolean isHeaderFound = false;
+        boolean isReadAll = false;
         while (true) {
-            if (!br.ready()) {
+            if (isReadAll) {
                 break;
             }
             String line = br.readLine();
             if (line == null) {
                 break;
             }
-            if (!headerFound && line.isBlank()) {
-                headerFound = true;
+            if (!isHeaderFound && line.isBlank()) {
+                isHeaderFound = true;
             }
-            if (!headerFound) {
+            if (isHeaderFound) {
+                if (!headers.containsKey("Content-Length")) {
+                    isReadAll = true;
+                }
+            }
+            if (!isHeaderFound) {
                 if (line.contains(":")) {
                     String[] tokens = line.split(":");
                     headers.put(tokens[0], tokens[1].trim());
