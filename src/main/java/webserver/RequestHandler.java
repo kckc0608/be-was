@@ -2,6 +2,7 @@ package webserver;
 
 import java.io.*;
 import java.net.Socket;
+import java.nio.file.Files;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -62,6 +63,15 @@ public class RequestHandler implements Runnable {
             dos.flush();
         } catch (IOException e) {
             logger.error(e.getMessage());
+        }
+    }
+
+    private byte[] getStaticResource(String resourcePath) {
+        try {
+            return Files.readAllBytes(new File(".static/" + resourcePath).toPath());
+        } catch (IOException e) {
+            logger.error(e.getMessage());
+            return "static resources not found".getBytes();
         }
     }
 }
