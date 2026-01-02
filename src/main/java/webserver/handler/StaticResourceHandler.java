@@ -56,10 +56,13 @@ public class StaticResourceHandler implements Handler {
     private String convertFileExtensionToMIMEType(String fileName) {
         String[] tokens = fileName.split("\\.");
         return switch(tokens[tokens.length-1]) {
+            case "html" -> "text/html;charset=utf-8";
+            case "js" -> "text/javascript";
             case "css" -> "text/css";
             case "svg" -> "image/svg+xml";
             case "ico" -> "image/x-icon";
-            case "html" -> "text/html;charset=utf-8";
+            case "png" -> "image/png";
+            case "jpg" -> "image/jpeg";
             default -> "text/plain";
         };
     }
