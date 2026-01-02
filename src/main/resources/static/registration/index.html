@@ -30,6 +30,7 @@
               class="input_textfield"
               placeholder="아이디를 입력해주세요"
               autocomplete="username"
+              name="username"
             />
           </div>
           <div class="textfield textfield_size_s">
@@ -38,6 +39,7 @@
               class="input_textfield"
               placeholder="닉네임을 입력해주세요"
               autocomplete="username"
+              name="nickname"
             />
           </div>
           <div class="textfield textfield_size_s">
@@ -47,34 +49,19 @@
               type="password"
               placeholder="비밀번호를 입력해주세요"
               autocomplete="current-password"
+              name="password"
             />
           </div>
           <button
             id="registration-btn"
             class="btn btn_contained btn_size_m"
             style="margin-top: 24px"
-            type="button"
+            type="submit"
           >
             회원가입
           </button>
         </form>
       </div>
     </div>
-    <script>
-      const form = document.getElementById("register-form");
-      const button = document.getElementById("registration-btn");
-      button.addEventListener("click", async () => {
-        var queryString = "";
-        const key = ["userId", "email", "password"];
-        const textFields = form.getElementsByClassName("input_textfield");
-        for (var i = 0; i < textFields.length; i++) {
-          queryString += key[i] + "=" + textFields[i].value;
-          if (i < 2) {
-            queryString += "&";
-          }
-        }
-        await fetch("/user/create?" + queryString);
-      });
-    </script>
   </body>
 </html>
