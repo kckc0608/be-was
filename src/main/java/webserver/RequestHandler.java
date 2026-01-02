@@ -14,10 +14,13 @@ import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import webserver.handler.Handler;
 import webserver.model.RequestHeader;
+import webserver.model.Response;
 
 public class RequestHandler implements Runnable {
     private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
+    private static final HandlerMapper handlerMapper = HandlerMapper.getInstance();
 
     private Socket connection;
 
@@ -30,14 +33,13 @@ public class RequestHandler implements Runnable {
                 connection.getPort());
 
         try (InputStream in = connection.getInputStream(); OutputStream out = connection.getOutputStream()) {
-            // TODO 사용자 요청에 대한 처리는 이 곳에 구현하면 된다.
             RequestHeader requestHeader = parseRequestHeader(in);
             logger.debug(requestHeader.toString());
-            String contentType = convertFileExtensionToMIMEType(requestHeader.url());
-            DataOutputStream dos = new DataOutputStream(out);
-            byte[] body = getStaticResource(requestHeader.url());
-            response200Header(dos, contentType, body.length);
-            responseBody(dos, body);
+            Handler handler = handlerMapper.getHandler(requestHeader.url());
+            Response response = handler.handle(requestHeader);
+            sendResponse(out, response,
+                    // For Test
+                    requestHeader);
         } catch (IOException e) {
             logger.error(e.getMessage());
         }
@@ -80,6 +82,18 @@ public class RequestHandler implements Runnable {
         return RequestHeader.of(method, url, httpVersion, headers);
     }
 
+    private Map<String, String> parseRequestParams(String url) {
+        Map<String, String> params = new HashMap<>();
+        String queryString = url.substring(url.indexOf('?'));
+        String[] queryPairs = queryString.split("&");
+        for (String pair : queryPairs) {
+            String[] keyValue = pair.split("=");
+            params.put(keyValue[0], keyValue[1]);
+        }
+
+        return params;
+    }
+
     private void response200Header(DataOutputStream dos, String contentType, int lengthOfBodyContent) {
         try {
             dos.writeBytes("HTTP/1.1 200 OK \r\n");
@@ -119,5 +133,15 @@ public class RequestHandler implements Runnable {
             logger.error(e.getMessage());
             return "static resources not found".getBytes();
         }
+    }
+
+    private void sendResponse(OutputStream outputStream, Response response,
+                              // TEST
+                              RequestHeader requestHeader) {
+        DataOutputStream dos = new DataOutputStream(outputStream);
+        String contentType = convertFileExtensionToMIMEType(requestHeader.url());
+        byte[] body = getStaticResource(requestHeader.url());
+        response200Header(dos, contentType, body.length);
+        responseBody(dos, body);
     }
 }
