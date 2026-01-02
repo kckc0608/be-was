@@ -4,17 +4,15 @@ import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.io.InputStreamReader;
-import java.io.BufferedReader;
 import java.net.Socket;
-import java.util.HashMap;
-import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.handler.Handler;
 import webserver.model.RequestHeader;
 import webserver.model.Response;
+import webserver.util.HttpMessageConvertor;
+import webserver.util.UrlParser;
 
 public class RequestHandler implements Runnable {
     private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
@@ -31,12 +29,10 @@ public class RequestHandler implements Runnable {
                 connection.getPort());
 
         try (InputStream in = connection.getInputStream(); OutputStream out = connection.getOutputStream()) {
-            RequestHeader requestHeader = parseRequestHeader(in);
+            RequestHeader requestHeader = HttpMessageConvertor.convertBytesToRequest(in);
             logger.debug(requestHeader.toString());
 
-            String path = getPath(requestHeader.url());
-            Handler handler = handlerMapper.getHandler(path);
-
+            Handler handler = handlerMapper.getHandler(UrlParser.getPath(requestHeader.url()));
             Response response = handler.handle(requestHeader);
             sendResponse(out, response);
         } catch (IOException e) {
@@ -44,73 +40,11 @@ public class RequestHandler implements Runnable {
         }
     }
 
-    private String getPath(String url) {
-        int queryStartIndex = url.indexOf('?');
-        if (queryStartIndex == -1) {
-            return url;
-        }
-        return url.substring(0, queryStartIndex);
-    }
-
-    private RequestHeader parseRequestHeader(InputStream in) throws IOException {
-        InputStreamReader isr = new InputStreamReader(in);
-        BufferedReader br = new BufferedReader(isr);
-        String method = "", url = "", httpVersion = "";
-        Map<String, String> headers = new HashMap<>();
-        boolean isHeaderFound = false;
-        boolean isReadAll = false;
-        while (true) {
-            if (isReadAll) {
-                break;
-            }
-            String line = br.readLine();
-            if (line == null) {
-                break;
-            }
-            if (!isHeaderFound && line.isBlank()) {
-                isHeaderFound = true;
-            }
-            if (isHeaderFound) {
-                isReadAll = !headers.containsKey("Content-Length");
-            }
-            if (!isHeaderFound) {
-                if (line.contains(":")) {
-                    String[] tokens = line.split(":");
-                    headers.put(tokens[0], tokens[1].trim());
-                } else {
-                    String[] tokens = line.split(" ");
-                    method = tokens[0];
-                    url = tokens[1];
-                    httpVersion = tokens[2];
-                }
-            }
-        }
-
-        return RequestHeader.of(method, url, httpVersion, headers);
-    }
-
     private void sendResponse(OutputStream outputStream, Response response) {
         try {
             DataOutputStream dos = new DataOutputStream(outputStream);
-            convertResponseToByte(dos, response);
+            HttpMessageConvertor.convertResponseToByte(dos, response);
             dos.flush();
-        } catch (IOException e) {
-            logger.error(e.getMessage());
-        }
-    }
-
-    private void convertResponseToByte(DataOutputStream dos, Response response) {
-        try {
-            dos.writeBytes(response.header().httpVersion()
-                    + " " + response.header().statusCode().getStatusCode()
-                    + " " + response.header().statusCode().name()
-                    + " \r\n"
-            );
-            for (Map.Entry<String, String> header : response.header().headers().entrySet()) {
-                dos.writeBytes(header.getKey() + ": " + header.getValue() + "\r\n");
-            }
-            dos.writeBytes("\r\n");
-            dos.write(response.body(), 0, response.body().length);
         } catch (IOException e) {
             logger.error(e.getMessage());
         }
