@@ -1,4 +1,9 @@
 package webserver.model;
 
-public record ResponseHeader() {
-}
+import java.util.Map;
+
+public record ResponseHeader(
+        String httpVersion,
+        StatusCode statusCode,
+        Map<String, String> headers
+) {}

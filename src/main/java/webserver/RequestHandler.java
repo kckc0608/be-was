@@ -35,11 +35,10 @@ public class RequestHandler implements Runnable {
         try (InputStream in = connection.getInputStream(); OutputStream out = connection.getOutputStream()) {
             RequestHeader requestHeader = parseRequestHeader(in);
             logger.debug(requestHeader.toString());
+
             Handler handler = handlerMapper.getHandler(requestHeader.url());
             Response response = handler.handle(requestHeader);
-            sendResponse(out, response,
-                    // For Test
-                    requestHeader);
+            sendResponse(out, response);
         } catch (IOException e) {
             logger.error(e.getMessage());
         }
@@ -94,54 +93,30 @@ public class RequestHandler implements Runnable {
         return params;
     }
 
-    private void response200Header(DataOutputStream dos, String contentType, int lengthOfBodyContent) {
+    private void sendResponse(OutputStream outputStream, Response response) {
         try {
-            dos.writeBytes("HTTP/1.1 200 OK \r\n");
-            dos.writeBytes("Content-Type: " + contentType + "\r\n");
-            dos.writeBytes("Content-Length: " + lengthOfBodyContent + "\r\n");
-            dos.writeBytes("\r\n");
-        } catch (IOException e) {
-            logger.error(e.getMessage());
-        }
-    }
-
-    private String convertFileExtensionToMIMEType(String fileName) {
-        String[] tokens = fileName.split("\\.");
-        return switch(tokens[tokens.length-1]) {
-            case "css" -> "text/css";
-            case "svg" -> "image/svg+xml";
-            case "ico" -> "image/x-icon";
-            case "html" -> "text/html;charset=utf-8";
-            default -> "text/plain";
-        };
-    }
-
-    private void responseBody(DataOutputStream dos, byte[] body) {
-        try {
-            dos.write(body, 0, body.length);
+            DataOutputStream dos = new DataOutputStream(outputStream);
+            convertResponseToByte(dos, response);
             dos.flush();
         } catch (IOException e) {
             logger.error(e.getMessage());
         }
     }
 
-    private byte[] getStaticResource(String resourcePath) {
-        File file = new File("src/main/resources/static" + resourcePath);
-        try (FileInputStream fis = new FileInputStream(file)) {
-            return fis.readAllBytes();
+    private void convertResponseToByte(DataOutputStream dos, Response response) {
+        try {
+            dos.writeBytes(response.header().httpVersion()
+                    + " " + response.header().statusCode().getStatusCode()
+                    + " " + response.header().statusCode().name()
+                    + " \r\n"
+            );
+            for (Map.Entry<String, String> header : response.header().headers().entrySet()) {
+                dos.writeBytes(header.getKey() + ": " + header.getValue() + "\r\n");
+            }
+            dos.writeBytes("\r\n");
+            dos.write(response.body(), 0, response.body().length);
         } catch (IOException e) {
             logger.error(e.getMessage());
-            return "static resources not found".getBytes();
         }
-    }
-
-    private void sendResponse(OutputStream outputStream, Response response,
-                              // TEST
-                              RequestHeader requestHeader) {
-        DataOutputStream dos = new DataOutputStream(outputStream);
-        String contentType = convertFileExtensionToMIMEType(requestHeader.url());
-        byte[] body = getStaticResource(requestHeader.url());
-        response200Header(dos, contentType, body.length);
-        responseBody(dos, body);
     }
 }

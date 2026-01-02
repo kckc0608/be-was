@@ -1,7 +1,6 @@
 package webserver.model;
 
 public record Response(
-        StatusCode statusCode,
-        ResponseHeader headers,
+        ResponseHeader header,
         byte[] body
 ) {}
