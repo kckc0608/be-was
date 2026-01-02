@@ -2,6 +2,7 @@ package webserver;
 
 import webserver.handler.Handler;
 import webserver.handler.StaticResourceHandler;
+import webserver.handler.UserCreateHandler;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -19,7 +20,9 @@ public class HandlerMapper {
         return instance;
     }
 
-    private HandlerMapper() {}
+    private HandlerMapper() {
+        handlers.put("/user/create", UserCreateHandler.getInstance());
+    }
 
     public Handler getHandler(String path) {
         return handlers.getOrDefault(path, StaticResourceHandler.getInstance());

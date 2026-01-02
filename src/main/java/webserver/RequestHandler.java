@@ -1,8 +1,6 @@
 package webserver;
 
 import java.io.DataOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -36,12 +34,22 @@ public class RequestHandler implements Runnable {
             RequestHeader requestHeader = parseRequestHeader(in);
             logger.debug(requestHeader.toString());
 
-            Handler handler = handlerMapper.getHandler(requestHeader.url());
+            String path = getPath(requestHeader.url());
+            Handler handler = handlerMapper.getHandler(path);
+
             Response response = handler.handle(requestHeader);
             sendResponse(out, response);
         } catch (IOException e) {
             logger.error(e.getMessage());
         }
+    }
+
+    private String getPath(String url) {
+        int queryStartIndex = url.indexOf('?');
+        if (queryStartIndex == -1) {
+            return url;
+        }
+        return url.substring(0, queryStartIndex);
     }
 
     private RequestHeader parseRequestHeader(InputStream in) throws IOException {
@@ -79,18 +87,6 @@ public class RequestHandler implements Runnable {
         }
 
         return RequestHeader.of(method, url, httpVersion, headers);
-    }
-
-    private Map<String, String> parseRequestParams(String url) {
-        Map<String, String> params = new HashMap<>();
-        String queryString = url.substring(url.indexOf('?'));
-        String[] queryPairs = queryString.split("&");
-        for (String pair : queryPairs) {
-            String[] keyValue = pair.split("=");
-            params.put(keyValue[0], keyValue[1]);
-        }
-
-        return params;
     }
 
     private void sendResponse(OutputStream outputStream, Response response) {
