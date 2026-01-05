@@ -19,13 +19,15 @@ public class UrlParser {
         Map<String, String> params = new HashMap<>();
 
         String queryString = getQueryString(url);
-        String[] queryPairs = queryString.split("&");
-        for (String pair : queryPairs) {
-            String[] keyValue = pair.split("=");
-            if (keyValue.length != 2) {
-                throw new IllegalArgumentException("Invalid query string key-value pair: " + pair);
+        if (!queryString.isEmpty()) {
+            String[] queryPairs = queryString.split("&");
+            for (String pair : queryPairs) {
+                String[] keyValue = pair.split("=");
+                if (keyValue.length != 2) {
+                    throw new IllegalArgumentException("Invalid query string key-value pair: " + pair);
+                }
+                params.put(keyValue[0], keyValue[1]);
             }
-            params.put(keyValue[0], keyValue[1]);
         }
 
         return params;
