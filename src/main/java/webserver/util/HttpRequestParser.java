@@ -69,8 +69,8 @@ public class HttpRequestParser {
             throw new IllegalArgumentException("Invalid request header line: " + line);
         }
 
-        String headerName = line.substring(0, splitterIndex).toLowerCase();
-        String headerValue = line.substring(splitterIndex + 1);
+        String headerName = line.substring(0, splitterIndex).toLowerCase().trim();
+        String headerValue = line.substring(splitterIndex + 1).trim();
 
         return Map.entry(headerName, headerValue);
     }
