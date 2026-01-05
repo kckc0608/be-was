@@ -24,6 +24,11 @@ public class HttpRequestParser {
         return null;
     }
 
+    /**
+     * request line 문자열을 받아서 RequestLine 객체로 파싱합니다.
+     * @param line request line
+     * @return RequestLine
+     */
     private static RequestLine parseRequestLine(String line) {
         String[] tokens = line.split(" ");
         if (tokens.length != 3) {
@@ -36,6 +41,12 @@ public class HttpRequestParser {
         return RequestLine.of(method, url, httpVersion);
     }
 
+    /**
+     * buffered reader 에서 데이터를 읽어 request headers 맵 객체로 파싱합니다.
+     * @param br request raw 데이터를 읽어들일 버퍼
+     * @return header map
+     * @throws IOException buffered reader 에서 발생하는 에러
+     */
     private static Map<String, String> parseHeaders(BufferedReader br) throws IOException {
         Map<String, String> headers = new HashMap<>();
         while (true) {
@@ -58,7 +69,7 @@ public class HttpRequestParser {
             throw new IllegalArgumentException("Invalid request header line: " + line);
         }
 
-        String headerName = line.substring(0, splitterIndex);
+        String headerName = line.substring(0, splitterIndex).toLowerCase();
         String headerValue = line.substring(splitterIndex + 1);
 
         return Map.entry(headerName, headerValue);
