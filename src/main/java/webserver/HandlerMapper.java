@@ -9,9 +9,10 @@ import java.util.Map;
 
 public class HandlerMapper {
 
-    private static HandlerMapper instance;
+    private final Map<String, Handler> handlers = new HashMap<>();
+    private final Handler defaultHandler = StaticResourceHandler.getInstance();
 
-    private Map<String, Handler> handlers = new HashMap<>();
+    private static HandlerMapper instance;
 
     public static HandlerMapper getInstance() {
         if (instance == null) {
@@ -25,6 +26,6 @@ public class HandlerMapper {
     }
 
     public Handler getHandler(String path) {
-        return handlers.getOrDefault(path, StaticResourceHandler.getInstance());
+        return handlers.getOrDefault(path, defaultHandler);
     }
 }
