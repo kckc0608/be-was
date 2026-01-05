@@ -4,10 +4,12 @@ import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
+import java.util.Map;
+
 public class UrlParserTest {
 
     @Nested
-    public class GetPathTest {
+    class GetPathTest {
 
         @Test
         void 기본적인_url에서_path만_가져오는데_성공한다() {
@@ -33,6 +35,49 @@ public class UrlParserTest {
 
             // then
             Assertions.assertThat(path).isEqualTo(expectedPath);
+        }
+    }
+
+    @Nested
+    class GetParamsTest {
+
+        @Test
+        void key_value_쌍이_없는_url이_들어오면_빈_Map_객체를_응답한다() {
+            // given
+            String uri = "/user/create";
+
+            // when
+            Map<String, String> params = UrlParser.getParams(uri);
+
+            // then
+            Assertions.assertThat(params.size()).isZero();
+        }
+
+        @Test
+        void key_value_쌍이_1개인_url의_파싱에_성공한다() {
+            // given
+            String uri = "/user/create?username=test";
+
+            // when
+            Map<String, String> params = UrlParser.getParams(uri);
+
+            // then
+            Assertions.assertThat(params).hasSize(1);
+            Assertions.assertThat(params.get("username")).isEqualTo("test");
+        }
+
+        @Test
+        void key_value_쌍이_2개인_url의_파싱에_성공한다() {
+            // given
+            String uri = "/user/create?username=test&password=test22";
+
+            // when
+            Map<String, String> params = UrlParser.getParams(uri);
+
+            // then
+            Assertions.assertThat(params).hasSize(2);
+            Assertions.assertThat(params.get("username")).isEqualTo("test");
+            Assertions.assertThat(params.get("password")).isEqualTo("test22");
         }
     }
 }
