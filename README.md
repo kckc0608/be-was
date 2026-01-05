@@ -221,6 +221,37 @@ while (true) {
 - 따라서 OS 레벨에서의 컨텍스트 스위칭보다 비용이 적게 들어감
 - [참고1](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html#GUID-2BCFC2DD-7D84-4B0C-9222-97F9C7C6C521), [참고2](https://d2.naver.com/helloworld/1203723)
 
+## 1/5 ~ 1/9
+### 1. `concurrent` 패키지와 `Executor`
+[블로그](https://dmansp.tistory.com/69) 내용에 따르면 기존의 `Thread` 를 사용한 웹서버 구현에는 스레드가 무한히 생성가능하여 서버 성능에 맞춘 메모리 관리가 어렵고, 스레드가 반복적으로 생성/소멸되기 때문에 OS, JVM 에서 부하가 발생하는 문제점이 존재했음.
+
+java 에는 스레드풀을 활용하여 기존의 스레드를 재사용하면서 서버 성능에 맞춰 적절한 개수의 스레드를 사용할 수 있도록 java 1.5 (java 5) 부터 `concurrent` 패키지를 통해 `Excutor` 인터페이스를 제공한다.
+이 인터페이스를 구현한 구현체로는 `ForkJoinPool`, `ScheduledThreadPoolExecutor`, `ThreadPoolExecutor` 등이 있다.
+
+#### ForkJoinPool
+`ForkJoinTask` 클래스 또는 이 클래스를 상속한 클래스를 다루는데 특화된 클래스이다.
+이 클래스는 thread 와 유사한 클래스인데, 기존의 `normal thread` 보다 가볍다.
+
+#### ThreadPoolExecutor
+ExecutorService 의 구현체 중 하나로, 스레드 풀에 들어있는 스레드를 사용하여 제출된(submitted) 작업을 처리한다.
+ThreadPoolExecutor 인스턴스를 생성할 때는 직접 생성자를 사용해서 생성하기보다 `Executors` 인터페이스에서 제공하는 팩토리 메서드를 사용하여 생성하는 것이 권장된다.
+팩토리 메서드에는 다음과 같은 것들이 있다.
+
+- newCachedThreadPool   
+  필요할 때마다 스레드를 생성하는 스레드 풀을 생성한다. 이때, 기존 스레드의 동작이 끝나서 이용가능해지면 새 스레드 생성 요청시 기존의 스레드를 재사용한다. 이 스레드 풀은 생명주기가 짧은 다수의 비동기 작업을 처리하는 프로그램에서 사용할 때 성능을 크게 개선시킬 수 있다. 각 스레드는 60초동안 사용되지 않으면 스레드 풀에서 제거되므로 긴 시간동안 대기상태로 존재하는 경우, 시스템 자원을 많이 잡아먹지 않는다.
+- newFixedThreadPool   
+  스레드의 개수를 인자로 받아서 항상 고정된 개수의 스레드를 유지한다. 작업은 공유되는 queue 에 들어가서 실행가능한 스레드가 생길 때까지 기다렸다가 해당 스레드에 의해 실행된다.
+- newSingleThreadExecutor      
+  1개 스레드를 사용하는 executor를 생성한다. `newFixedThreadPool(1)` 과 다르게, 한번 생성된 executor는 더 많은 스레드를 사용하도록 설정값을 수정할 수 없다.
+- newWorkStealingPool   
+  parallelism level 을 인자로 받는다. 이 값은 최대 생성 가능한 스레드의 개수와 같으며, 실제 생성되어 유지되는 스레드의 수는 동적으로 변화한다. 이 스레드 풀은 각 스레드에서 실행되는 작업의 순서를 보장하지 않고, 경쟁을 막기 위해 여러 개의 큐를 가지고 있을 수 있다.
+  인자를 넘기지 않으면 JVM 이 사용할 수 있는 최대 프로세서의 개수를 자동으로 설정한다.
+
+만약 직접 여러 설정값을 커스텀으로 넣어서 스레드 풀을 만들고 싶다면 `ThreadPoolExecutor` 의 생성자를 이용하여 만들 수 있다.
+
+이번 과제에서는 `newCachedThreadPool` 을 사용하기로 결정했다.
+현재 웹서버의 데이터베이스는 메모리 기반의 데이터베이스를 사용하고 있기 때문에 정적 리소스에 대한 응답 뿐만 아니라, DB를 다루는 요청에 대한 처리 역시 빠르게 처리될 수 있어 스레드 동작의 생명주기가 짧기 때문이다.
+
 # 추가 정리할 내용
 - Virtual Thread 보강
 - JDK nio 개념
