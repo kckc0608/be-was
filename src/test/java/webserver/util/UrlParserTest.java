@@ -79,5 +79,7 @@ public class UrlParserTest {
             Assertions.assertThat(params.get("username")).isEqualTo("test");
             Assertions.assertThat(params.get("password")).isEqualTo("test22");
         }
+
+        // TODO : 쿼리 스트링 파싱 실패 테스트 작성
     }
 }
