@@ -1,7 +1,8 @@
-package webserver.util;
+package webserver;
 
 import webserver.model.RequestHeader;
 import webserver.model.Response;
+import webserver.util.HttpRequestParser;
 
 import java.io.BufferedReader;
 import java.io.DataOutputStream;

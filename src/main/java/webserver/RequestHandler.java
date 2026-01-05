@@ -11,7 +11,6 @@ import org.slf4j.LoggerFactory;
 import webserver.handler.Handler;
 import webserver.model.RequestHeader;
 import webserver.model.Response;
-import webserver.util.HttpMessageConvertor;
 import webserver.util.UrlParser;
 
 public class RequestHandler implements Runnable {
