@@ -37,7 +37,7 @@ public class HttpMessageConvertor {
             if (!isHeaderFound) {
                 if (line.contains(":")) {
                     String[] tokens = line.split(":");
-                    headers.put(tokens[0], tokens[1].trim());
+                    headers.put(tokens[0].trim(), tokens[1].trim());
                 } else {
                     String[] tokens = line.split(" ");
                     method = tokens[0];
