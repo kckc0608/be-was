@@ -19,6 +19,9 @@ public class UrlParser {
         String[] queryPairs = queryString.split("&");
         for (String pair : queryPairs) {
             String[] keyValue = pair.split("=");
+            if (keyValue.length != 2) {
+                throw new IllegalArgumentException("Invalid query string key-value pair: " + pair);
+            }
             params.put(keyValue[0], keyValue[1]);
         }
 
