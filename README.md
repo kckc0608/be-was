@@ -252,6 +252,8 @@ ThreadPoolExecutor 인스턴스를 생성할 때는 직접 생성자를 사용�
 이번 과제에서는 `newCachedThreadPool` 을 사용하기로 결정했다.
 현재 웹서버의 데이터베이스는 메모리 기반의 데이터베이스를 사용하고 있기 때문에 정적 리소스에 대한 응답 뿐만 아니라, DB를 다루는 요청에 대한 처리 역시 빠르게 처리될 수 있어 스레드 동작의 생명주기가 짧기 때문이다.
 
+[참고](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ThreadPoolExecutor.html)
+
 # 추가 정리할 내용
 - Virtual Thread 보강
 - JDK nio 개념
