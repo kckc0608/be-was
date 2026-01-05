@@ -31,12 +31,12 @@ public class StaticResourceHandler implements Handler {
 
     @Override
     public Response handle(RequestHeader requestHeader) {
-        String httpVersion = requestHeader.httpVersion();
+        String httpVersion = requestHeader.requestLine().httpVersion();
         StatusCode statusCode = StatusCode.OK;
         Map<String, String> headers = new HashMap<>();
-        byte[] body = getStaticResource(requestHeader.url());
+        byte[] body = getStaticResource(requestHeader.requestLine().uri());
 
-        String contentType = convertFileExtensionToMIMEType(requestHeader.url());
+        String contentType = convertFileExtensionToMIMEType(requestHeader.requestLine().uri());
         headers.put("Content-Type", contentType);
         headers.put("Content-Length", body.length + "");
         ResponseHeader responseHeader = new ResponseHeader(httpVersion, statusCode, headers);

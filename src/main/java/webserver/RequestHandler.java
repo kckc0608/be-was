@@ -32,7 +32,7 @@ public class RequestHandler implements Runnable {
             RequestHeader requestHeader = HttpMessageConvertor.convertBytesToRequest(in);
             logger.debug(requestHeader.toString());
 
-            Handler handler = handlerMapper.getHandler(UrlParser.getPath(requestHeader.url()));
+            Handler handler = handlerMapper.getHandler(UrlParser.getPath(requestHeader.requestLine().uri()));
             Response response = handler.handle(requestHeader);
             sendResponse(out, response);
         } catch (IOException e) {
