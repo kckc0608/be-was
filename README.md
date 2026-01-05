@@ -254,6 +254,12 @@ ThreadPoolExecutor 인스턴스를 생성할 때는 직접 생성자를 사용�
 
 [참고](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ThreadPoolExecutor.html)
 
+executor 에서 Runnable 인스턴스를 실행할 때, `execute()` 메서드를 사용해서 실행하는 방법과 `submit()` 메서드를 사용해서 실행하는 방법이 있다.
+`submit()` 메서드는 반환값이 없는 `Runnable` 객체 뿐만 아니라 반환값이 있는 `Callable` 객체도 실행할 수 있으며, `Future` 객체를 응답하여 실행 요청한 작업의 실행 완료 여부, 반환값, 에러 발생 여부 등을 추적할 수 있다. 하지만 `Future` 객체를 통해 명시적으로 추적해야만 에러가 발생했을 때 추적할 수 있다.
+반면 `execute()` 메서드는 `Runnable` 객체만 실행할 수 있으며, 반환값이 `void` 이기 때문에 실행하라고 요청만 던져두고 실행을 성공적으로 했는지 어떤 응답을 내보내는지는 전혀 신경쓰지 않는다. 대신 실행에 실패했을 때는 `RejectedExecutionException` 를 던진다.
+
+웹서버 과제에서는 `execute()` 를 사용하였는데, 내부적으로 실행중에 발생하는 에러에 대해서는 웹서버 로직에서 처리하므로 스레드를 호출하는 main 함수 입장에서는 이를 신경쓸 필요가 없는 점, 스레드 실행이 실패했을 때 에러를 명시적으로 처리할 필요가 없는 점에서 `execute()` 가 더 적합했다고 판단했기 때문이다.
+
 # 추가 정리할 내용
 - Virtual Thread 보강
 - JDK nio 개념
