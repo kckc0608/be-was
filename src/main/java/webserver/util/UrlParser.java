@@ -5,6 +5,8 @@ import java.util.Map;
 
 public class UrlParser {
 
+    private static final String QUERY_STRING_SPLITTER = "?";
+
     public static String getPath(String url) {
         int queryStartIndex = url.indexOf('?');
         if (queryStartIndex == -1) {
@@ -15,7 +17,8 @@ public class UrlParser {
 
     public static Map<String, String> getParams(String url) {
         Map<String, String> params = new HashMap<>();
-        String queryString = url.substring(url.indexOf('?'));
+
+        String queryString = getQueryString(url);
         String[] queryPairs = queryString.split("&");
         for (String pair : queryPairs) {
             String[] keyValue = pair.split("=");
@@ -26,6 +29,15 @@ public class UrlParser {
         }
 
         return params;
+    }
+
+    private static String getQueryString(String url) {
+        int queryStartIndex = url.indexOf(QUERY_STRING_SPLITTER);
+
+        if (queryStartIndex == -1) {
+            return "";
+        }
+        return url.substring(queryStartIndex + 1);
     }
 }
 
