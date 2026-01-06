@@ -4,7 +4,6 @@ import db.Database;
 import model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import webserver.RequestHandler;
 import webserver.model.RequestHeader;
 import webserver.model.Response;
 import webserver.model.ResponseHeader;
@@ -16,7 +15,7 @@ import java.util.Map;
 
 public class UserCreateHandler implements Handler {
 
-    private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
+    private static final Logger logger = LoggerFactory.getLogger(UserCreateHandler.class);
 
     private static UserCreateHandler instance;
 

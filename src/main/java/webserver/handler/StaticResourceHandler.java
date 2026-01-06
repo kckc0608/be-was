@@ -2,7 +2,6 @@ package webserver.handler;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import webserver.RequestHandler;
 import webserver.model.RequestHeader;
 import webserver.model.Response;
 import webserver.model.ResponseHeader;
@@ -16,7 +15,7 @@ import java.util.Map;
 
 public class StaticResourceHandler implements Handler {
 
-    private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
+    private static final Logger logger = LoggerFactory.getLogger(StaticResourceHandler.class);
 
     private static StaticResourceHandler instance;
 
