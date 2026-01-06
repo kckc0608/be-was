@@ -23,7 +23,7 @@ public class HttpMessageConvertor {
 
     public static void convertResponseToByte(DataOutputStream dos, Response response) throws IOException {
         dos.writeBytes(response.getHttpVersion()
-                + " " + response.getStatusCode()
+                + " " + response.getStatusCode().getStatusCode()
                 + " " + response.getStatusCode().name()
                 + " \r\n"
         );

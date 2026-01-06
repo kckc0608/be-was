@@ -8,7 +8,7 @@ public class Response {
     private String httpVersion;
     private StatusCode statusCode;
     private Map<String, String> headers = new HashMap<>();
-    private byte[] body;
+    private byte[] body = new byte[0];
 
     public static Response methodNotAllowed(RequestHeader requestHeader) {
         return Response.builder()
