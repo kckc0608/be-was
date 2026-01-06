@@ -32,18 +32,16 @@ public class UserCreateHandler implements Handler {
     @Override
     public Response handle(RequestHeader requestHeader) {
         Map<String, String> params = UrlParser.getParams(requestHeader.requestLine().uri());
-        // TODO : user 삭제가 없으므로 단순 시퀀스 증가로 user id 구현 - 추후 유저 삭제를 고려하여 별도 시퀀스 로직을 고민
-        String userId = Database.findAll().size() + "";
         User user = new User(
-                userId,
-                params.get("password"),
                 params.get("username"),
+                params.get("password"),
+                params.get("nickname"),
                 params.get("email")
         );
         Database.addUser(user);
 
         Map<String, String> headers = new HashMap<>();
-        headers.put("Location", "/user/" + userId);
+        headers.put("Location", "/user/" + user.getName());
 
         ResponseHeader responseHeader = new ResponseHeader(
                 requestHeader.requestLine().httpVersion(),
