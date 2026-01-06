@@ -48,4 +48,21 @@ public class ApiTest extends IntegrationTest {
         Assertions.assertThat(location).isPresent();
         Assertions.assertThat(location.get()).isEqualTo("/index.html");
     }
+
+    @Test
+    @DisplayName("GET /user/create 로 회원가입을 시도하면 405 에러가 발생한다")
+    void getCreateUser405Error() throws IOException, InterruptedException {
+        // given
+        String path = "/user/create";
+        String queryString = "username=test&password=test&email=test@a.com&nickname=test";
+        HttpRequest request = HttpRequest.newBuilder(URI.create(TEST_HOST + path + "?" + queryString))
+                .GET()
+                .build();
+
+        // when
+        HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
+        // then
+        Assertions.assertThat(response.statusCode()).isEqualTo(405);
+    }
 }
