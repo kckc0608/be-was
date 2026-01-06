@@ -4,7 +4,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.model.RequestHeader;
 import webserver.model.Response;
-import webserver.model.ResponseHeader;
 import webserver.model.StatusCode;
 
 import java.io.File;
@@ -38,8 +37,7 @@ public class StaticResourceHandler extends AbstractHandler {
         String contentType = convertFileExtensionToMIMEType(requestHeader.requestLine().uri());
         headers.put("Content-Type", contentType);
         headers.put("Content-Length", body.length + "");
-        ResponseHeader responseHeader = new ResponseHeader(httpVersion, statusCode, headers);
-        return new Response(responseHeader, body);
+        return new Response(httpVersion, statusCode, headers, body);
     }
 
     private byte[] getStaticResource(String resourcePath) {

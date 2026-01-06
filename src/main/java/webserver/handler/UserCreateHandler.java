@@ -6,11 +6,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.model.RequestHeader;
 import webserver.model.Response;
-import webserver.model.ResponseHeader;
-import webserver.model.StatusCode;
 import webserver.util.UrlParser;
 
-import java.util.HashMap;
 import java.util.Map;
 
 public class UserCreateHandler extends AbstractHandler {
@@ -39,14 +36,8 @@ public class UserCreateHandler extends AbstractHandler {
         );
         Database.addUser(user);
 
-        Map<String, String> headers = new HashMap<>();
-        headers.put("Location", "/user/" + user.getName());
+        String urlPath = "/user/" + user.getName();
 
-        ResponseHeader responseHeader = new ResponseHeader(
-                requestHeader.requestLine().httpVersion(),
-                StatusCode.CREATED,
-                headers
-        );
-        return new Response(responseHeader, new byte[0]);
+        return Response.created(requestHeader, urlPath);
     }
 }

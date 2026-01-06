@@ -1,10 +1,13 @@
 package webserver.model;
 
 import java.util.HashMap;
+import java.util.Map;
 
 public class Response {
 
-    private ResponseHeader header;
+    private String httpVersion;
+    private StatusCode statusCode;
+    private Map<String, String> headers = new HashMap<>();
     private byte[] body;
 
     public static Response methodNotAllowed(RequestHeader requestHeader) {
@@ -14,8 +17,20 @@ public class Response {
                 .build();
     }
 
-    public Response(ResponseHeader header, byte[] body) {
-        this.header = header;
+    public static Response created(RequestHeader requestHeader, String createdPath) {
+        HashMap<String, String> headers = new HashMap<>();
+        headers.put("Location", createdPath);
+        return Response.builder()
+                .httpVersion(requestHeader.requestLine().httpVersion())
+                .statusCode(StatusCode.CREATED)
+                .headers(headers)
+                .build();
+    }
+
+    public Response(String httpVersion, StatusCode statusCode, Map<String, String> headers, byte[] body) {
+        this.httpVersion = httpVersion;
+        this.statusCode = statusCode;
+        this.headers = headers;
         this.body = body;
     }
 
@@ -23,6 +38,22 @@ public class Response {
 
     private static ResponseBuilder builder() {
         return new ResponseBuilder();
+    }
+
+    public String getHttpVersion() {
+        return httpVersion;
+    }
+
+    public StatusCode getStatusCode() {
+        return statusCode;
+    }
+
+    public Map<String, String> getHeaders() {
+        return headers;
+    }
+
+    public byte[] getBody() {
+        return body;
     }
 
     private static class ResponseBuilder {
@@ -34,27 +65,17 @@ public class Response {
         }
 
         public ResponseBuilder httpVersion(String httpVersion) {
-            ResponseHeader originResponseHeader = response.header;
-            response.header = new ResponseHeader(
-                    httpVersion,
-                    originResponseHeader != null ? originResponseHeader.statusCode() : StatusCode.OK,
-                    originResponseHeader != null ? originResponseHeader.headers() : new HashMap<>()
-            );
+            response.httpVersion = httpVersion;
             return this;
         }
 
         public ResponseBuilder statusCode(StatusCode statusCode) {
-            ResponseHeader originResponseHeader = response.header;
-            response.header = new ResponseHeader(
-                    originResponseHeader != null ? originResponseHeader.httpVersion() : "HTTP/1.1",
-                    statusCode,
-                    originResponseHeader != null ? originResponseHeader.headers() : new HashMap<>()
-            );
+            response.statusCode = statusCode;
             return this;
         }
 
-        public ResponseBuilder header(ResponseHeader header) {
-            response.header = header;
+        public ResponseBuilder headers(Map<String, String> headers) {
+            response.headers = headers;
             return this;
         }
 

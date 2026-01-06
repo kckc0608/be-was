@@ -9,7 +9,6 @@ import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.util.Map;
 
 public class HttpMessageConvertor {
 
@@ -23,15 +22,15 @@ public class HttpMessageConvertor {
     }
 
     public static void convertResponseToByte(DataOutputStream dos, Response response) throws IOException {
-        dos.writeBytes(response.header().httpVersion()
-                + " " + response.header().statusCode().getStatusCode()
-                + " " + response.header().statusCode().name()
+        dos.writeBytes(response.getHttpVersion()
+                + " " + response.getStatusCode()
+                + " " + response.getStatusCode().name()
                 + " \r\n"
         );
-        for (Map.Entry<String, String> header : response.header().headers().entrySet()) {
+        for (var header : response.getHeaders().entrySet()) {
             dos.writeBytes(header.getKey() + ": " + header.getValue() + "\r\n");
         }
         dos.writeBytes("\r\n");
-        dos.write(response.body(), 0, response.body().length);
+        dos.write(response.getBody(), 0, response.getBody().length);
     }
 }
