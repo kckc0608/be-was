@@ -7,13 +7,10 @@ import webserver.util.FileUtil;
 
 import java.io.IOException;
 import java.net.URI;
-import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
 public class ApiTest extends IntegrationTest {
-
-    private static final String TEST_HOST = "http://localhost:9090";
 
     @Test
     @DisplayName("/index.html 을 조회한다")
