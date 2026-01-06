@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.Optional;
 
 public class ApiTest extends IntegrationTest {
 
@@ -42,6 +43,9 @@ public class ApiTest extends IntegrationTest {
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
         // then
+        Optional<String> location = response.headers().firstValue("Location");
         Assertions.assertThat(response.statusCode()).isEqualTo(201);
+        Assertions.assertThat(location).isPresent();
+        Assertions.assertThat(location.get()).isEqualTo("/user/test");
     }
 }
