@@ -3,6 +3,7 @@ package webserver.unit.util;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import webserver.util.UrlParser;
 
 import java.util.Map;
 
