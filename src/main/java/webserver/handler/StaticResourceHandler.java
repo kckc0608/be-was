@@ -2,7 +2,7 @@ package webserver.handler;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import webserver.model.RequestHeader;
+import webserver.model.Request;
 import webserver.model.Response;
 import webserver.model.StatusCode;
 
@@ -29,13 +29,13 @@ public class StaticResourceHandler extends AbstractHandler {
     }
 
     @Override
-    public Response get(RequestHeader requestHeader) {
-        String httpVersion = requestHeader.requestLine().httpVersion();
+    public Response get(Request request) {
+        String httpVersion = request.httpVersion();
         StatusCode statusCode = StatusCode.OK;
         Map<String, String> headers = new HashMap<>();
-        byte[] body = getStaticResource(requestHeader.requestLine().uri());
+        byte[] body = getStaticResource(request.uri());
 
-        String contentType = convertFileExtensionToMIMEType(requestHeader.requestLine().uri());
+        String contentType = convertFileExtensionToMIMEType(request.uri());
         headers.put("Content-Type", contentType);
         headers.put("Content-Length", body.length + "");
         return new Response(httpVersion, statusCode, headers, body);

@@ -9,7 +9,7 @@ import java.net.Socket;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.handler.Handler;
-import webserver.model.RequestHeader;
+import webserver.model.Request;
 import webserver.model.Response;
 import webserver.util.UrlParser;
 
@@ -28,11 +28,11 @@ public class RequestHandler implements Runnable {
                 connection.getPort());
 
         try (InputStream in = connection.getInputStream(); OutputStream out = connection.getOutputStream()) {
-            RequestHeader requestHeader = HttpMessageConvertor.convertBytesToRequest(in);
-            logger.debug(requestHeader.toString());
+            Request request = HttpMessageConvertor.convertBytesToRequest(in);
+            logger.debug(request.toString());
 
-            Handler handler = handlerMapper.getHandler(UrlParser.getPath(requestHeader.requestLine().uri()));
-            Response response = handler.handle(requestHeader);
+            Handler handler = handlerMapper.getHandler(UrlParser.getPath(request.uri()));
+            Response response = handler.handle(request);
             sendResponse(out, response);
         } catch (IOException e) {
             logger.error(e.getMessage());

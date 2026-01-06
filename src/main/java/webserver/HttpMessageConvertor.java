@@ -1,6 +1,7 @@
 package webserver;
 
-import webserver.model.RequestHeader;
+import webserver.model.Request;
+import webserver.model.RequestLine;
 import webserver.model.Response;
 import webserver.util.HttpRequestParser;
 
@@ -9,16 +10,18 @@ import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.Map;
 
 public class HttpMessageConvertor {
 
-    public static RequestHeader convertBytesToRequest(InputStream in) throws IOException {
+    public static Request convertBytesToRequest(InputStream in) throws IOException {
         InputStreamReader isr = new InputStreamReader(in);
         BufferedReader br = new BufferedReader(isr);
 
-        // TODO : request body 를 포함하는 Request 객체를 만들어서 응답
-        RequestHeader requestHeader = HttpRequestParser.parseRequestHeader(br);
-        return requestHeader;
+        RequestLine requestLine = HttpRequestParser.parseRequestLine(br.readLine());
+        Map<String, String> headers = HttpRequestParser.parseHeaders(br);
+        String body = HttpRequestParser.parseRequestBody(in, headers.get("content-length"));
+        return Request.of(requestLine, headers, body);
     }
 
     public static void convertResponseToByte(DataOutputStream dos, Response response) throws IOException {

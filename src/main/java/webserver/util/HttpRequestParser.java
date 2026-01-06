@@ -1,27 +1,29 @@
 package webserver.util;
 
 import webserver.model.HttpMethod;
-import webserver.model.RequestHeader;
 import webserver.model.RequestLine;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 public class HttpRequestParser {
 
     private static final String HEADER_SPLITTER = ":";
 
-    public static RequestHeader parseRequestHeader(BufferedReader br) throws IOException {
-        RequestLine requestLine = parseRequestLine(br.readLine());
-        Map<String, String> headers = parseHeaders(br);
-        return RequestHeader.of(requestLine, headers);
-    }
-
-    public static String parseRequestBody(BufferedReader br) throws IOException {
-        // TODO : implement
-        return null;
+    public static String parseRequestBody(InputStream in, String rawContentLength) {
+        return parseContentLength(rawContentLength).map(length -> {
+            try {
+                byte[] rawData = in.readNBytes(length);
+                return new String(rawData);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        })
+        .orElse("");
     }
 
     /**
@@ -29,7 +31,7 @@ public class HttpRequestParser {
      * @param line request line
      * @return RequestLine
      */
-    private static RequestLine parseRequestLine(String line) {
+    public static RequestLine parseRequestLine(String line) {
         String[] tokens = line.split(" ");
         if (tokens.length != 3) {
             throw new IllegalArgumentException("Invalid request line: " + line);
@@ -47,7 +49,7 @@ public class HttpRequestParser {
      * @return header map
      * @throws IOException buffered reader 에서 발생하는 에러
      */
-    private static Map<String, String> parseHeaders(BufferedReader br) throws IOException {
+    public static Map<String, String> parseHeaders(BufferedReader br) throws IOException {
         Map<String, String> headers = new HashMap<>();
         while (true) {
             String line = br.readLine();
@@ -62,6 +64,23 @@ public class HttpRequestParser {
         return headers;
     }
 
+    public static Map<String, String> parseFormData(String rawFormData) {
+        Map<String, String> formData = new HashMap<>();
+
+        if (!rawFormData.isEmpty()) {
+            String[] queryPairs = rawFormData.split("&");
+            for (String pair : queryPairs) {
+                String[] keyValue = pair.split("=");
+                if (keyValue.length != 2) {
+                    throw new IllegalArgumentException("Invalid form data key-value pair: " + pair);
+                }
+                formData.put(keyValue[0], keyValue[1]);
+            }
+        }
+
+        return formData;
+    }
+
     private static Map.Entry<String, String> parseHeaderEntry(String line) {
         int splitterIndex = line.indexOf(HEADER_SPLITTER);
 
@@ -73,5 +92,23 @@ public class HttpRequestParser {
         String headerValue = line.substring(splitterIndex + 1).trim();
 
         return Map.entry(headerName, headerValue);
+    }
+
+    private static Optional<Integer> parseContentLength(String contentLength) {
+        if (contentLength == null || contentLength.isEmpty()) {
+            return Optional.empty();
+        }
+
+        try {
+            int length = Integer.parseInt(contentLength);
+
+            if (length < 0) {
+                throw new IllegalArgumentException("Invalid request content length: " + contentLength);
+            }
+
+            return Optional.of(length);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Invalid request content length: " + contentLength);
+        }
     }
 }

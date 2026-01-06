@@ -4,9 +4,9 @@ import db.Database;
 import model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import webserver.model.RequestHeader;
+import webserver.model.Request;
 import webserver.model.Response;
-import webserver.util.UrlParser;
+import webserver.util.HttpRequestParser;
 
 import java.util.Map;
 
@@ -26,18 +26,18 @@ public class UserCreateHandler extends AbstractHandler {
     }
 
     @Override
-    public Response post(RequestHeader requestHeader) {
-        Map<String, String> params = UrlParser.getParams(requestHeader.requestLine().uri());
+    public Response post(Request request) {
+        Map<String, String> formData = HttpRequestParser.parseFormData(request.body());
         User user = new User(
-                params.get("username"),
-                params.get("password"),
-                params.get("nickname"),
-                params.get("email")
+                formData.get("username"),
+                formData.get("password"),
+                formData.get("nickname"),
+                formData.get("email")
         );
         Database.addUser(user);
 
         String urlPath = "/user/" + user.getName();
 
-        return Response.created(requestHeader, urlPath);
+        return Response.created(request, urlPath);
     }
 }

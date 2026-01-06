@@ -10,19 +10,19 @@ public class Response {
     private Map<String, String> headers = new HashMap<>();
     private byte[] body = new byte[0];
 
-    public static Response methodNotAllowed(RequestHeader requestHeader) {
+    public static Response methodNotAllowed(Request request) {
         return Response.builder()
-                .httpVersion(requestHeader.requestLine().httpVersion())
+                .httpVersion(request.httpVersion())
                 .statusCode(StatusCode.METHOD_NOT_ALLOWED)
                 .build();
     }
 
-    public static Response created(RequestHeader requestHeader, String createdPath) {
+    public static Response created(Request request, String createdPath) {
         HashMap<String, String> headers = new HashMap<>();
         headers.put("Location", createdPath);
         headers.put("Content-Length", "0");
         return Response.builder()
-                .httpVersion(requestHeader.requestLine().httpVersion())
+                .httpVersion(request.httpVersion())
                 .statusCode(StatusCode.CREATED)
                 .headers(headers)
                 .build();

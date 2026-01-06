@@ -1,8 +1,8 @@
 package webserver.handler;
 
-import webserver.model.RequestHeader;
+import webserver.model.Request;
 import webserver.model.Response;
 
 public interface Handler {
-    Response handle(RequestHeader requestHeader);
+    Response handle(Request request);
 }
