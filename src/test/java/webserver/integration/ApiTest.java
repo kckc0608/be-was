@@ -44,8 +44,8 @@ public class ApiTest extends IntegrationTest {
 
         // then
         Optional<String> location = response.headers().firstValue("Location");
-        Assertions.assertThat(response.statusCode()).isEqualTo(201);
+        Assertions.assertThat(response.statusCode()).isEqualTo(302);
         Assertions.assertThat(location).isPresent();
-        Assertions.assertThat(location.get()).isEqualTo("/user/test");
+        Assertions.assertThat(location.get()).isEqualTo("/index.html");
     }
 }
