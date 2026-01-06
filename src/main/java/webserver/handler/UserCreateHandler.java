@@ -26,7 +26,7 @@ public class UserCreateHandler extends AbstractHandler {
     }
 
     @Override
-    public Response get(RequestHeader requestHeader) {
+    public Response post(RequestHeader requestHeader) {
         Map<String, String> params = UrlParser.getParams(requestHeader.requestLine().uri());
         User user = new User(
                 params.get("username"),
