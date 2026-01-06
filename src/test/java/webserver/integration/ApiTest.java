@@ -7,6 +7,7 @@ import webserver.util.FileUtil;
 
 import java.io.IOException;
 import java.net.URI;
+import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
@@ -28,5 +29,22 @@ public class ApiTest extends IntegrationTest {
         String indexHtml = FileUtil.getStaticFileContent(path);
         Assertions.assertThat(response.statusCode()).isEqualTo(200);
         Assertions.assertThat(response.body()).isEqualTo(indexHtml);
+    }
+
+    @Test
+    @DisplayName("POST /user/create 로 회원가입에 성공한다")
+    void postCreateUser() throws IOException, InterruptedException {
+        // given
+        String path = "/user/create";
+        String formData = "username=test&password=test&email=test@a.com&nickname=test";
+        HttpRequest request = HttpRequest.newBuilder(URI.create(TEST_HOST + path))
+                .POST(HttpRequest.BodyPublishers.ofString(formData))
+                .build();
+
+        // when
+        HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
+        // then
+        Assertions.assertThat(response.statusCode()).isEqualTo(201);
     }
 }
