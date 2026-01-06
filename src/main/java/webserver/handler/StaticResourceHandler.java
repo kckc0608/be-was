@@ -15,6 +15,7 @@ import java.util.Map;
 public class StaticResourceHandler extends AbstractHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(StaticResourceHandler.class);
+    private static final String STATIC_RESOURCE_PATH = "src/main/resources/static";
 
     private static StaticResourceHandler instance;
 
@@ -41,7 +42,7 @@ public class StaticResourceHandler extends AbstractHandler {
     }
 
     private byte[] getStaticResource(String resourcePath) {
-        File file = new File("src/main/resources/static" + resourcePath);
+        File file = new File(STATIC_RESOURCE_PATH + resourcePath);
         try (FileInputStream fis = new FileInputStream(file)) {
             return fis.readAllBytes();
         } catch (IOException e) {
