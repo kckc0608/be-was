@@ -20,6 +20,7 @@ public class Response {
     public static Response created(RequestHeader requestHeader, String createdPath) {
         HashMap<String, String> headers = new HashMap<>();
         headers.put("Location", createdPath);
+        headers.put("Content-Length", "0");
         return Response.builder()
                 .httpVersion(requestHeader.requestLine().httpVersion())
                 .statusCode(StatusCode.CREATED)
