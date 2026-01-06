@@ -13,7 +13,7 @@ import webserver.util.UrlParser;
 import java.util.HashMap;
 import java.util.Map;
 
-public class UserCreateHandler implements Handler {
+public class UserCreateHandler extends AbstractHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(UserCreateHandler.class);
 
@@ -29,7 +29,7 @@ public class UserCreateHandler implements Handler {
     }
 
     @Override
-    public Response handle(RequestHeader requestHeader) {
+    public Response get(RequestHeader requestHeader) {
         Map<String, String> params = UrlParser.getParams(requestHeader.requestLine().uri());
         User user = new User(
                 params.get("username"),

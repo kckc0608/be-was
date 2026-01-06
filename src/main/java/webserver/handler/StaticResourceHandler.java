@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-public class StaticResourceHandler implements Handler {
+public class StaticResourceHandler extends AbstractHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(StaticResourceHandler.class);
 
@@ -29,7 +29,7 @@ public class StaticResourceHandler implements Handler {
     }
 
     @Override
-    public Response handle(RequestHeader requestHeader) {
+    public Response get(RequestHeader requestHeader) {
         String httpVersion = requestHeader.requestLine().httpVersion();
         StatusCode statusCode = StatusCode.OK;
         Map<String, String> headers = new HashMap<>();
