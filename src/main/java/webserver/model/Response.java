@@ -28,6 +28,17 @@ public class Response {
                 .build();
     }
 
+    public static Response redirect(Request request, String redirectPath) {
+        HashMap<String, String> headers = new HashMap<>();
+        headers.put("Location", redirectPath);
+        headers.put("Content-Length", "0");
+        return Response.builder()
+                .httpVersion(request.httpVersion())
+                .statusCode(StatusCode.FOUND)
+                .headers(headers)
+                .build();
+    }
+
     public Response(String httpVersion, StatusCode statusCode, Map<String, String> headers, byte[] body) {
         this.httpVersion = httpVersion;
         this.statusCode = statusCode;

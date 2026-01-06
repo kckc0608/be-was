@@ -4,6 +4,7 @@ import webserver.model.HttpMethod;
 import webserver.model.RequestLine;
 
 import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
@@ -31,7 +32,8 @@ public class HttpRequestParser {
      * @param line request line
      * @return RequestLine
      */
-    public static RequestLine parseRequestLine(String line) {
+    public static RequestLine parseRequestLine(InputStream in) throws IOException {
+        String line = readLine(in);
         String[] tokens = line.split(" ");
         if (tokens.length != 3) {
             throw new IllegalArgumentException("Invalid request line: " + line);
@@ -49,10 +51,10 @@ public class HttpRequestParser {
      * @return header map
      * @throws IOException buffered reader 에서 발생하는 에러
      */
-    public static Map<String, String> parseHeaders(BufferedReader br) throws IOException {
+    public static Map<String, String> parseHeaders(InputStream in) throws IOException {
         Map<String, String> headers = new HashMap<>();
         while (true) {
-            String line = br.readLine();
+            String line = readLine(in);
             if (line == null || line.isEmpty()) {
                 break;
             }
@@ -79,6 +81,24 @@ public class HttpRequestParser {
         }
 
         return formData;
+    }
+
+    private static String readLine(InputStream in) throws IOException {
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        int prev = -1;
+        int curr;
+        while ((curr = in.read()) != -1) {
+            if (prev == '\r' && curr == '\n') {
+                break;
+            }
+            if (prev != -1) {
+                buffer.write(prev);
+            }
+
+            prev = curr;
+        }
+
+        return buffer.toString();
     }
 
     private static Map.Entry<String, String> parseHeaderEntry(String line) {

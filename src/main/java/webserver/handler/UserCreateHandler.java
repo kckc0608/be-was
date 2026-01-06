@@ -36,8 +36,8 @@ public class UserCreateHandler extends AbstractHandler {
         );
         Database.addUser(user);
 
-        String urlPath = "/user/" + user.getName();
+        String redirectPath = "/index.html";
 
-        return Response.created(request, urlPath);
+        return Response.redirect(request, redirectPath);
     }
 }
