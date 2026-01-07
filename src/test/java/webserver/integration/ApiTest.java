@@ -1,9 +1,12 @@
 package webserver.integration;
 
+import db.Database;
+import model.User;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import webserver.fixture.HttpRequestFixture;
+import webserver.fixture.UserFixture;
 import webserver.util.FileUtil;
 
 import java.io.IOException;
@@ -73,7 +76,9 @@ public class ApiTest extends IntegrationTest {
     @DisplayName("POST /user/login 으로 로그인을 시도했을 때 로그인에 성공한다")
     void postLoginSuccess() throws IOException, InterruptedException {
         // given
-        HttpRequest loginRequest = HttpRequestFixture.LOGIN_REQUEST("test", "test");
+        User user = UserFixture.DEFAULT_USER;
+        Database.addUser(user);
+        HttpRequest loginRequest = HttpRequestFixture.LOGIN_REQUEST(user.getUserId(), user.getPassword());
 
         // when
         HttpResponse<String> response = httpClient.send(loginRequest, HttpResponse.BodyHandlers.ofString());
@@ -102,7 +107,9 @@ public class ApiTest extends IntegrationTest {
     @DisplayName("POST /user/login 으로 로그인을 시도했을 때 비밀번호가 틀렸다면 401 응답을 전송한다")
     void postLoginFailedByWrongPassword() throws IOException, InterruptedException {
         // given
-        HttpRequest loginRequest = HttpRequestFixture.LOGIN_REQUEST("test", "test");
+        User user = UserFixture.DEFAULT_USER;
+        Database.addUser(user);
+        HttpRequest loginRequest = HttpRequestFixture.LOGIN_REQUEST(user.getUserId(), "wrong_password");
 
         // when
         HttpResponse<String> response = httpClient.send(loginRequest, HttpResponse.BodyHandlers.ofString());
