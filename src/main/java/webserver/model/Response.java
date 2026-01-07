@@ -10,6 +10,24 @@ public class Response {
     private Map<String, String> headers = new HashMap<>();
     private byte[] body = new byte[0];
 
+    public static Response ok(Request request, byte[] body) {
+        HashMap<String, String> headers = new HashMap<>();
+        headers.put("Content-Length", body.length + "");
+        return Response.builder()
+                .httpVersion(request.httpVersion())
+                .statusCode(StatusCode.OK)
+                .headers(headers)
+                .body(body)
+                .build();
+    }
+
+    public static Response ok(Request request) {
+        return Response.builder()
+                .httpVersion(request.httpVersion())
+                .statusCode(StatusCode.OK)
+                .build();
+    }
+
     public static Response methodNotAllowed(Request request) {
         return Response.builder()
                 .httpVersion(request.httpVersion())
