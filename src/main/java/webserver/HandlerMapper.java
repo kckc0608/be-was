@@ -1,6 +1,7 @@
 package webserver;
 
 import webserver.handler.Handler;
+import webserver.handler.LoginHandler;
 import webserver.handler.StaticResourceHandler;
 import webserver.handler.UserCreateHandler;
 
@@ -23,6 +24,7 @@ public class HandlerMapper {
 
     private HandlerMapper() {
         handlers.put("/user/create", UserCreateHandler.getInstance());
+        handlers.put("/user/login", LoginHandler.getInstance());
     }
 
     public Handler getHandler(String path) {
