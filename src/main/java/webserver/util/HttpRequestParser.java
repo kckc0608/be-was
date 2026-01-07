@@ -3,7 +3,6 @@ package webserver.util;
 import webserver.model.HttpMethod;
 import webserver.model.RequestLine;
 
-import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
