@@ -40,6 +40,6 @@ public class LoginHandler extends AbstractHandler {
             throw new IllegalArgumentException("password not match");
         }
 
-        return Response.ok(request);
+        return Response.redirect(request, "/index.html");
     }
 }
