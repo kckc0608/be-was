@@ -1,4 +1,4 @@
-package webserver;
+package webserver.core;
 
 import java.io.DataOutputStream;
 import java.io.IOException;
