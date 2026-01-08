@@ -3,12 +3,18 @@ package webserver.model;
 import java.util.HashMap;
 import java.util.Map;
 
+import static webserver.constant.WebServerConstant.DEFAULT_HTTP_VERSION;
+
 public class Response {
 
     private String httpVersion;
     private StatusCode statusCode;
     private Map<String, String> headers = new HashMap<>();
     private byte[] body = new byte[0];
+
+    public static Response of(String httpVersion, StatusCode statusCode, Map<String, String> headers, byte[] body) {
+        return new Response(httpVersion, statusCode, headers, body);
+    }
 
     public static Response ok(Request request, byte[] body) {
         HashMap<String, String> headers = new HashMap<>();
@@ -25,13 +31,6 @@ public class Response {
         return Response.builder()
                 .httpVersion(request.httpVersion())
                 .statusCode(StatusCode.OK)
-                .build();
-    }
-
-    public static Response methodNotAllowed(Request request) {
-        return Response.builder()
-                .httpVersion(request.httpVersion())
-                .statusCode(StatusCode.METHOD_NOT_ALLOWED)
                 .build();
     }
 
@@ -57,7 +56,25 @@ public class Response {
                 .build();
     }
 
-    public Response(String httpVersion, StatusCode statusCode, Map<String, String> headers, byte[] body) {
+    public static Response methodNotAllowed(Request request) {
+        return Response.builder()
+                .httpVersion(request.httpVersion())
+                .statusCode(StatusCode.METHOD_NOT_ALLOWED)
+                .build();
+    }
+
+    public static Response internalServerError(String message) {
+        Map<String, String> headers = new HashMap<>();
+        headers.put("Content-Length", message.getBytes().length + "");
+        return Response.builder()
+                .httpVersion(DEFAULT_HTTP_VERSION)
+                .statusCode(StatusCode.INTERNAL_SERVER_ERROR)
+                .headers(headers)
+                .body(message.getBytes())
+                .build();
+    }
+
+    private Response(String httpVersion, StatusCode statusCode, Map<String, String> headers, byte[] body) {
         this.httpVersion = httpVersion;
         this.statusCode = statusCode;
         this.headers = headers;

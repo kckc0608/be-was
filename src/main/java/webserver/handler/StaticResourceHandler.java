@@ -38,7 +38,7 @@ public class StaticResourceHandler extends AbstractHandler {
         String contentType = convertFileExtensionToMIMEType(request.uri());
         headers.put("Content-Type", contentType);
         headers.put("Content-Length", body.length + "");
-        return new Response(httpVersion, statusCode, headers, body);
+        return Response.of(httpVersion, statusCode, headers, body);
     }
 
     private byte[] getStaticResource(String resourcePath) {
