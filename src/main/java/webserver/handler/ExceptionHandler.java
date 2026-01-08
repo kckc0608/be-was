@@ -5,10 +5,6 @@ import org.slf4j.LoggerFactory;
 import webserver.exception.CustomException;
 import webserver.model.Response;
 
-import java.util.HashMap;
-
-import static webserver.constant.WebServerConstant.DEFAULT_HTTP_VERSION;
-
 public class ExceptionHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(ExceptionHandler.class);
@@ -26,12 +22,7 @@ public class ExceptionHandler {
 
     public Response handleCustomException(CustomException ex) {
         logger.error(ex.getMessage(), ex);
-        return Response.of(
-                DEFAULT_HTTP_VERSION,
-                ex.getErrorCode().getStatusCode(),
-                new HashMap<>(),
-                ex.getErrorCode().getMessage().getBytes()
-        );
+        return Response.of(ex.getErrorCode().getStatusCode(), ex.getErrorCode().getMessage().getBytes());
     }
 
     public Response handleException(Exception ex) {

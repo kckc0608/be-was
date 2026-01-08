@@ -12,8 +12,10 @@ public class Response {
     private Map<String, String> headers = new HashMap<>();
     private byte[] body = new byte[0];
 
-    public static Response of(String httpVersion, StatusCode statusCode, Map<String, String> headers, byte[] body) {
-        return new Response(httpVersion, statusCode, headers, body);
+    public static Response of(StatusCode statusCode, byte[] body) {
+        HashMap<String, String> headers = new HashMap<>();
+        headers.put("Content-Length", body.length + "");
+        return new Response(DEFAULT_HTTP_VERSION, statusCode, headers, body);
     }
 
     public static Response ok(Request request, String contentType, byte[] body) {
