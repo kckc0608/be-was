@@ -16,6 +16,7 @@ import webserver.util.UrlParser;
 public class RequestHandler implements Runnable {
     private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
     private static final HandlerMapper handlerMapper = HandlerMapper.getInstance();
+    private static final ExceptionHandlerMapper exceptionHandlerMapper = ExceptionHandlerMapper.getInstance();
 
     private Socket connection;
 
@@ -29,13 +30,19 @@ public class RequestHandler implements Runnable {
 
         try (InputStream in = connection.getInputStream(); OutputStream out = connection.getOutputStream()) {
             Request request = HttpMessageConvertor.convertBytesToRequest(in);
-            logger.debug(request.toString());
-
-            Handler handler = handlerMapper.getHandler(UrlParser.getPath(request.uri()));
-            Response response = handler.handle(request);
+            Response response = process(request);
             sendResponse(out, response);
         } catch (IOException e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+    }
+
+    private Response process(Request request) throws IOException {
+        try {
+            Handler handler = handlerMapper.getHandler(UrlParser.getPath(request.uri()));
+            return handler.handle(request);
+        } catch (Exception ex) {
+            return exceptionHandlerMapper.handleException(ex);
         }
     }
 

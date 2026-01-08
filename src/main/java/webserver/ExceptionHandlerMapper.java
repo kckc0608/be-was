@@ -1,0 +1,34 @@
+package webserver;
+
+import webserver.exception.CustomException;
+import webserver.handler.ExceptionHandler;
+import webserver.model.Response;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Function;
+
+public class ExceptionHandlerMapper {
+
+    private static ExceptionHandlerMapper instance;
+
+    private static final Map<Class<? extends Throwable>, Function<Throwable, Response>> handlers = new HashMap<>();
+
+    private final ExceptionHandler exceptionHandler = ExceptionHandler.getInstance();
+
+    private ExceptionHandlerMapper() {
+        handlers.put(CustomException.class, (e) -> exceptionHandler.handleCustomException((CustomException) e));
+        handlers.put(Exception.class, (e) -> exceptionHandler.handleException((Exception) e));
+    }
+
+    public static ExceptionHandlerMapper getInstance() {
+        if (instance == null) {
+            instance = new ExceptionHandlerMapper();
+        }
+        return instance;
+    }
+
+    public Response handleException(Throwable ex) {
+        return handlers.get(ex.getClass()).apply(ex);
+    }
+}

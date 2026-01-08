@@ -1,0 +1,28 @@
+package webserver.exception;
+
+import webserver.model.StatusCode;
+
+import static webserver.model.StatusCode.BAD_REQUEST;
+import static webserver.model.StatusCode.NOT_FOUND;
+
+public enum ErrorCode {
+
+    USER_NOT_EXISTS(NOT_FOUND, "사용자가 존재하지 않습니다."),
+    LOGIN_FAILED_WRONG_PASSWORD(BAD_REQUEST, "비밀번호가 잘못되었습니다.");
+
+    private final StatusCode statusCode;
+    private final String message;
+
+    ErrorCode(StatusCode statusCode, String message) {
+        this.statusCode = statusCode;
+        this.message = message;
+    }
+
+    public StatusCode getStatusCode() {
+        return statusCode;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+}
