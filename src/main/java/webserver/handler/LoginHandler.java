@@ -3,7 +3,6 @@ package webserver.handler;
 import db.Database;
 import model.User;
 import webserver.exception.CustomException;
-import webserver.exception.ErrorCode;
 import webserver.model.Request;
 import webserver.model.Response;
 import webserver.util.HttpRequestParser;
