@@ -13,6 +13,8 @@ import java.util.Optional;
 public class HttpRequestParser {
 
     private static final String HEADER_SPLITTER = ":";
+    private static final String COOKIE_SPLITTER = "; ";
+    private static final String COOKIE_KEY_VALUE_SPLITTER = "=";
 
     public static String parseRequestBody(InputStream in, String rawContentLength) {
         return parseContentLength(rawContentLength).map(length -> {
@@ -63,6 +65,25 @@ public class HttpRequestParser {
         }
 
         return headers;
+    }
+
+    public static Map<String, String> parseCookies(Map<String, String> headers) {
+        Map<String, String> cookies = new HashMap<>();
+
+        String rawCookies = headers.get("cookie");
+        if (rawCookies == null || rawCookies.isEmpty()) {
+            return cookies;
+        }
+
+        for (String cookie : rawCookies.split(COOKIE_SPLITTER)) {
+            String[] tokens = cookie.split(COOKIE_KEY_VALUE_SPLITTER);
+            if (tokens.length != 2) {
+                throw new IllegalArgumentException("Invalid cookie value: " + cookie);
+            }
+            cookies.put(tokens[0], tokens[1]);
+        }
+
+        return cookies;
     }
 
     public static Map<String, String> parseFormData(String rawFormData) {

@@ -20,9 +20,10 @@ public class HttpMessageConvertor {
     public static Request convertBytesToRequest(InputStream in) throws IOException {
         RequestLine requestLine = HttpRequestParser.parseRequestLine(in);
         Map<String, String> headers = HttpRequestParser.parseHeaders(in);
+        Map<String, String> cookies = HttpRequestParser.parseCookies(headers);
         String body = HttpRequestParser.parseRequestBody(in, headers.get("content-length"));
 
-        Request request = Request.of(requestLine, headers, body);
+        Request request = Request.of(requestLine, headers, cookies, body);
         logger.debug("[HttpMessageConvertor] converted request : {}", request);
         return request;
     }
