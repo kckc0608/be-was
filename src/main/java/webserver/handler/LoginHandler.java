@@ -2,11 +2,16 @@ package webserver.handler;
 
 import db.Database;
 import model.User;
+import webserver.exception.CustomException;
+import webserver.exception.ErrorCode;
 import webserver.model.Request;
 import webserver.model.Response;
 import webserver.util.HttpRequestParser;
 
 import java.util.Map;
+
+import static webserver.exception.ErrorCode.LOGIN_FAILED_WRONG_PASSWORD;
+import static webserver.exception.ErrorCode.USER_NOT_EXISTS;
 
 public class LoginHandler extends AbstractHandler {
 
@@ -32,12 +37,12 @@ public class LoginHandler extends AbstractHandler {
 
         User user = Database.findUserById(username);
         if (user == null) {
-            throw new IllegalArgumentException("user not exists");
+            throw new CustomException(USER_NOT_EXISTS);
         }
 
         // TODO : 비밀번호 해시?
         if (!user.getPassword().equals(password)) {
-            throw new IllegalArgumentException("password not match");
+            throw new CustomException(LOGIN_FAILED_WRONG_PASSWORD);
         }
 
         return Response.redirect(request, "/index.html");
