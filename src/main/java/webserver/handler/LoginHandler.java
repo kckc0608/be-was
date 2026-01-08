@@ -12,6 +12,7 @@ import webserver.util.HttpRequestParser;
 
 import java.util.Map;
 
+import static webserver.constant.WebServerConstant.COOKIE_SESSION_KEY;
 import static webserver.constant.WebServerConstant.SESSION_TIMEOUT;
 import static webserver.exception.ErrorCode.LOGIN_FAILED_WRONG_PASSWORD;
 import static webserver.exception.ErrorCode.USER_NOT_EXISTS;
@@ -51,7 +52,7 @@ public class LoginHandler extends AbstractHandler {
         String sessionKey = SessionManager.createSession(user);
 
         return Response.redirect(request, "/index.html")
-                .cookie(Cookie.basicCookie("sessionKey", sessionKey, SESSION_TIMEOUT))
+                .cookie(Cookie.basicCookie(COOKIE_SESSION_KEY, sessionKey, SESSION_TIMEOUT))
                 .build();
     }
 }
