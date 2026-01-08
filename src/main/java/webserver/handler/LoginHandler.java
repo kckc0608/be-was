@@ -2,6 +2,7 @@ package webserver.handler;
 
 import db.Database;
 import model.User;
+import webserver.core.AbstractHandler;
 import webserver.exception.CustomException;
 import webserver.model.Request;
 import webserver.model.Response;

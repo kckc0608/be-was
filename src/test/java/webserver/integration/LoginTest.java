@@ -14,10 +14,10 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.Optional;
 
-public class LoginApiTest extends IntegrationTest {
+public class LoginTest extends IntegrationTest {
 
     @Test
-    @DisplayName("POST /user/login 으로 로그인을 시도했을 때 로그인에 성공한다")
+    @DisplayName("POST /user/login 으로 요청을 보냈을 때 로그인에 성공한다")
     void postLoginSuccess() throws IOException, InterruptedException {
         // given
         User user = UserFixture.DEFAULT_USER;
@@ -29,9 +29,11 @@ public class LoginApiTest extends IntegrationTest {
 
         // then
         Optional<String> location = response.headers().firstValue("Location");
+        Optional<String> cookie = response.headers().firstValue("Set-Cookie");
         Assertions.assertThat(response.statusCode()).isEqualTo(302);
         Assertions.assertThat(location).isPresent();
         Assertions.assertThat(location.get()).isEqualTo("/index.html");
+        Assertions.assertThat(cookie).isPresent();
     }
 
     @Test

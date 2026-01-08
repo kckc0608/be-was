@@ -1,6 +1,5 @@
 package webserver.core;
 
-import webserver.handler.Handler;
 import webserver.handler.LoginHandler;
 import webserver.handler.StaticResourceHandler;
 import webserver.handler.UserCreateHandler;
