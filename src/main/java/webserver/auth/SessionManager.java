@@ -19,4 +19,8 @@ public class SessionManager {
         SessionDatabase.addSessionRecord(key, sessionRecord);
         return key;
     }
+
+    public static void deleteSession(String sessionKey) {
+        SessionDatabase.removeSessionRecord(sessionKey);
+    }
 }

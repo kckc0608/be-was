@@ -2,6 +2,7 @@ package webserver.core;
 
 import webserver.core.handler.Handler;
 import webserver.handler.LoginHandler;
+import webserver.handler.LogoutHandler;
 import webserver.handler.StaticResourceHandler;
 import webserver.handler.UserCreateHandler;
 
@@ -25,6 +26,7 @@ public class HandlerMapper {
     private HandlerMapper() {
         handlers.put("/user/create", UserCreateHandler.getInstance());
         handlers.put("/user/login", LoginHandler.getInstance());
+        handlers.put("/user/logout", LogoutHandler.getInstance());
     }
 
     public Handler getHandler(String path) {

@@ -19,7 +19,7 @@ public class SessionDatabase {
         sessionRecords.put(sessionKey, sessionRecord);
     }
 
-    public static void removeSessionRecord(String sessionKey) {
-        sessionRecords.remove(sessionKey);
+    public static SessionRecord removeSessionRecord(String sessionKey) {
+        return sessionRecords.remove(sessionKey);
     }
 }

@@ -31,11 +31,10 @@ public class Response {
                 .build();
     }
 
-    public static Response ok(Request request) {
+    public static ResponseBuilder ok(Request request) {
         return Response.builder()
                 .httpVersion(request.httpVersion())
-                .statusCode(StatusCode.OK)
-                .build();
+                .statusCode(StatusCode.OK);
     }
 
     public static Response created(Request request, String createdPath) {
@@ -50,9 +49,6 @@ public class Response {
     }
 
     public static HttpHeaderBuilder redirect(Request request, String redirectPath) {
-        HashMap<String, String> headers = new HashMap<>();
-        headers.put("Location", redirectPath);
-        headers.put("Content-Length", "0");
         return Response.builder()
                 .httpVersion(request.httpVersion())
                 .statusCode(StatusCode.FOUND)
@@ -141,6 +137,11 @@ public class Response {
 
         public HttpHeaderBuilder headers() {
             return new HttpHeaderBuilder(response);
+        }
+
+        public ResponseBuilder cookie(Cookie cookie) {
+            response.cookies.put(cookie.name(), cookie);
+            return new ResponseBuilder(response);
         }
 
         public ResponseBuilder body(byte[] body) {
