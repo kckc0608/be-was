@@ -66,7 +66,10 @@
       try {
         const response = await fetch(url, {
           method: "POST",
-          body: formData
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+          },
+          body: formData.toString()
         });
 
         if (!response.ok) {
