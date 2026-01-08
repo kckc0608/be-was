@@ -5,10 +5,12 @@ import model.User;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import webserver.constant.WebServerConstant;
 import webserver.fixture.HttpRequestFixture;
 import webserver.fixture.UserFixture;
 import webserver.util.FileUtil;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpRequest;
@@ -16,6 +18,7 @@ import java.net.http.HttpResponse;
 import java.util.Optional;
 
 import static webserver.common.TestConstant.TEST_HOST;
+import static webserver.constant.WebServerConstant.STATIC_RESOURCE_PATH;
 
 public class ApiTest extends IntegrationTest {
 
@@ -30,7 +33,8 @@ public class ApiTest extends IntegrationTest {
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
         // then
-        String indexHtml = FileUtil.getStaticFileContent(path);
+        File file = new File(STATIC_RESOURCE_PATH + path);
+        String indexHtml = new String(FileUtil.getFileContent(file));
         Assertions.assertThat(response.statusCode()).isEqualTo(200);
         Assertions.assertThat(response.body()).isEqualTo(indexHtml);
     }
