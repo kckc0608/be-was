@@ -1,4 +1,4 @@
-package webserver.core;
+package webserver.core.handler;
 
 import webserver.model.Request;
 import webserver.model.Response;
