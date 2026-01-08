@@ -5,9 +5,9 @@ import model.User;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import webserver.constant.WebServerConstant;
 import webserver.fixture.HttpRequestFixture;
 import webserver.fixture.UserFixture;
+import webserver.integration.core.IntegrationTest;
 import webserver.util.FileUtil;
 
 import java.io.File;

@@ -1,4 +1,4 @@
-package webserver.integration;
+package webserver.integration.core;
 
 import db.Database;
 import org.junit.jupiter.api.BeforeEach;
