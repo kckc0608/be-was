@@ -29,6 +29,11 @@ public class ExceptionHandlerMapper {
     }
 
     public Response handleException(Throwable ex) {
-        return handlers.get(ex.getClass()).apply(ex);
+        Function<Throwable, Response> handler;
+        Class<?> exceptionClass = ex.getClass();
+        while ((handler = handlers.get(exceptionClass)) == null) {
+            exceptionClass = exceptionClass.getSuperclass();
+        }
+        return handler.apply(ex);
     }
 }
