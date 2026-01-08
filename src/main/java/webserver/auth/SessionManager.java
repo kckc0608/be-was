@@ -1,6 +1,22 @@
 package webserver.auth;
 
+import db.SessionDatabase;
+import db.SessionRecord;
+import model.User;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+import static webserver.constant.WebServerConstant.SESSION_TIMEOUT;
+
 public class SessionManager {
 
+    public static String createSession(User user) {
+        String key = UUID.randomUUID().toString();
+        SessionRecord sessionRecord = new SessionRecord(
+                LocalDateTime.now().plusSeconds(SESSION_TIMEOUT), user.getUserId());
 
+        SessionDatabase.addSessionRecord(key, sessionRecord);
+        return key;
+    }
 }

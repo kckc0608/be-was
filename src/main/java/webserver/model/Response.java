@@ -10,6 +10,7 @@ public class Response {
     private String httpVersion;
     private StatusCode statusCode;
     private Map<String, String> headers = new HashMap<>();
+    private Map<String, Cookie> cookies = new HashMap<>();
     private byte[] body = new byte[0];
 
     public static Response of(StatusCode statusCode, byte[] body) {
@@ -48,15 +49,16 @@ public class Response {
                 .build();
     }
 
-    public static Response redirect(Request request, String redirectPath) {
+    public static HttpHeaderBuilder redirect(Request request, String redirectPath) {
         HashMap<String, String> headers = new HashMap<>();
         headers.put("Location", redirectPath);
         headers.put("Content-Length", "0");
         return Response.builder()
                 .httpVersion(request.httpVersion())
                 .statusCode(StatusCode.FOUND)
-                .headers(headers)
-                .build();
+                .headers()
+                    .addHeader("Location", redirectPath)
+                    .addHeader("Content-Length", "0");
     }
 
     public static Response methodNotAllowed(Request request) {
@@ -102,16 +104,24 @@ public class Response {
         return headers;
     }
 
+    public Map<String, Cookie> getCookies() {
+        return cookies;
+    }
+
     public byte[] getBody() {
         return body;
     }
 
-    private static class ResponseBuilder {
+    public static class ResponseBuilder {
 
         private final Response response;
 
-        public ResponseBuilder() {
+        private ResponseBuilder() {
             response = new Response();
+        }
+
+        private ResponseBuilder(Response response) {
+            this.response = response;
         }
 
         public ResponseBuilder httpVersion(String httpVersion) {
@@ -124,14 +134,46 @@ public class Response {
             return this;
         }
 
-        public ResponseBuilder headers(Map<String, String> headers) {
+        public HttpHeaderBuilder headers(Map<String, String> headers) {
             response.headers = headers;
-            return this;
+            return new HttpHeaderBuilder(response);
+        }
+
+        public HttpHeaderBuilder headers() {
+            return new HttpHeaderBuilder(response);
         }
 
         public ResponseBuilder body(byte[] body) {
             response.body = body;
             return this;
+        }
+
+        public Response build() {
+            return response;
+        }
+    }
+
+    public static class HttpHeaderBuilder {
+
+        private final Response response;
+
+        public HttpHeaderBuilder(Response response) {
+            this.response = response;
+        }
+
+        public HttpHeaderBuilder addHeader(String key, String value) {
+            response.headers.put(key, value);
+            return this;
+        }
+
+        public ResponseBuilder cookie(Cookie cookie) {
+            response.cookies.put(cookie.name(), cookie);
+            return new ResponseBuilder(response);
+        }
+
+        public ResponseBuilder body(byte[] body) {
+            response.body = body;
+            return new ResponseBuilder(response);
         }
 
         public Response build() {

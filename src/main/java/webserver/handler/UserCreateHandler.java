@@ -39,6 +39,6 @@ public class UserCreateHandler extends AbstractHandler {
 
         String redirectPath = "/index.html";
 
-        return Response.redirect(request, redirectPath);
+        return Response.redirect(request, redirectPath).build();
     }
 }

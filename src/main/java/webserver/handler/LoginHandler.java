@@ -2,14 +2,19 @@ package webserver.handler;
 
 import db.Database;
 import model.User;
+import webserver.auth.SessionManager;
+import webserver.constant.WebServerConstant;
 import webserver.core.AbstractHandler;
 import webserver.exception.CustomException;
+import webserver.model.Cookie;
 import webserver.model.Request;
 import webserver.model.Response;
 import webserver.util.HttpRequestParser;
 
 import java.util.Map;
+import java.util.UUID;
 
+import static webserver.constant.WebServerConstant.SESSION_TIMEOUT;
 import static webserver.exception.ErrorCode.LOGIN_FAILED_WRONG_PASSWORD;
 import static webserver.exception.ErrorCode.USER_NOT_EXISTS;
 
@@ -45,6 +50,10 @@ public class LoginHandler extends AbstractHandler {
             throw new CustomException(LOGIN_FAILED_WRONG_PASSWORD);
         }
 
-        return Response.redirect(request, "/index.html");
+        String sessionKey = SessionManager.createSession(user);
+
+        return Response.redirect(request, "/index.html")
+                .cookie(Cookie.basicCookie("sessionKey", sessionKey, SESSION_TIMEOUT))
+                .build();
     }
 }
