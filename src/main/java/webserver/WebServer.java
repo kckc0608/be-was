@@ -8,9 +8,10 @@ import java.util.concurrent.Executors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import static webserver.constant.WebServerConstant.DEFAULT_PORT;
+
 public class WebServer {
     private static final Logger logger = LoggerFactory.getLogger(WebServer.class);
-    private static final int DEFAULT_PORT = 8080;
     private static final ExecutorService executor = Executors.newCachedThreadPool();
 
     public static void main(String args[]) throws Exception {
