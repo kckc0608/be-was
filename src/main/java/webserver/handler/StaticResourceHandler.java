@@ -2,15 +2,20 @@ package webserver.handler;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import webserver.exception.CustomException;
+import webserver.exception.ErrorCode;
 import webserver.model.Request;
 import webserver.model.Response;
 import webserver.model.StatusCode;
+import webserver.util.FileUtil;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+
+import static webserver.exception.ErrorCode.STATIC_RESOURCE_NOT_FOUND;
 
 public class StaticResourceHandler extends AbstractHandler {
 
@@ -30,25 +35,21 @@ public class StaticResourceHandler extends AbstractHandler {
 
     @Override
     public Response get(Request request) {
-        String httpVersion = request.httpVersion();
-        StatusCode statusCode = StatusCode.OK;
-        Map<String, String> headers = new HashMap<>();
-        byte[] body = getStaticResource(request.uri());
-
-        String contentType = convertFileExtensionToMIMEType(request.uri());
-        headers.put("Content-Type", contentType);
-        headers.put("Content-Length", body.length + "");
-        return Response.of(httpVersion, statusCode, headers, body);
+        File file = getStaticResource(request.uri());
+        String contentType = convertFileExtensionToMIMEType(file.getName());
+        byte[] body = FileUtil.getFileContent(file);
+        return Response.ok(request, contentType, body);
     }
 
-    private byte[] getStaticResource(String resourcePath) {
+    private File getStaticResource(String resourcePath) {
         File file = new File(STATIC_RESOURCE_PATH + resourcePath);
-        try (FileInputStream fis = new FileInputStream(file)) {
-            return fis.readAllBytes();
-        } catch (IOException e) {
-            logger.error(e.getMessage());
-            return "static resources not found".getBytes();
+        if (file.isDirectory()) {
+            file = new File(STATIC_RESOURCE_PATH + resourcePath + "/index.html");
         }
+        if (!file.exists()) {
+            throw new CustomException(STATIC_RESOURCE_NOT_FOUND);
+        }
+        return file;
     }
 
     private String convertFileExtensionToMIMEType(String fileName) {

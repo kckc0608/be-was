@@ -16,9 +16,10 @@ public class Response {
         return new Response(httpVersion, statusCode, headers, body);
     }
 
-    public static Response ok(Request request, byte[] body) {
+    public static Response ok(Request request, String contentType, byte[] body) {
         HashMap<String, String> headers = new HashMap<>();
         headers.put("Content-Length", body.length + "");
+        headers.put("Content-Type", contentType);
         return Response.builder()
                 .httpVersion(request.httpVersion())
                 .statusCode(StatusCode.OK)

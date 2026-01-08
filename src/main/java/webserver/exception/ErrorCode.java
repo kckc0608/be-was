@@ -7,6 +7,7 @@ import static webserver.model.StatusCode.NOT_FOUND;
 
 public enum ErrorCode {
 
+    STATIC_RESOURCE_NOT_FOUND(NOT_FOUND, "정적 리소스 파일이 존재하지 않습니다"),
     USER_NOT_EXISTS(NOT_FOUND, "사용자가 존재하지 않습니다."),
     LOGIN_FAILED_WRONG_PASSWORD(NOT_AUTHORIZED, "비밀번호가 잘못되었습니다.");
 
