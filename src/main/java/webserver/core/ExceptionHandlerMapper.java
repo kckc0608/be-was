@@ -16,16 +16,16 @@ public class ExceptionHandlerMapper {
 
     private final ExceptionHandler exceptionHandler = ExceptionHandler.getInstance();
 
-    private ExceptionHandlerMapper() {
-        handlers.put(CustomException.class, (e) -> exceptionHandler.handleCustomException((CustomException) e));
-        handlers.put(Exception.class, (e) -> exceptionHandler.handleException((Exception) e));
-    }
-
     public static ExceptionHandlerMapper getInstance() {
         if (instance == null) {
             instance = new ExceptionHandlerMapper();
         }
         return instance;
+    }
+
+    private ExceptionHandlerMapper() {
+        handlers.put(CustomException.class, (e) -> exceptionHandler.handleCustomException((CustomException) e));
+        handlers.put(Exception.class, (e) -> exceptionHandler.handleException((Exception) e));
     }
 
     public Response handleException(Throwable ex) {
