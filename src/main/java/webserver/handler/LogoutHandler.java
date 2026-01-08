@@ -3,7 +3,6 @@ package webserver.handler;
 import webserver.auth.SessionManager;
 import webserver.core.handler.AbstractHandler;
 import webserver.exception.CustomException;
-import webserver.exception.ErrorCode;
 import webserver.model.Cookie;
 import webserver.model.Request;
 import webserver.model.Response;
