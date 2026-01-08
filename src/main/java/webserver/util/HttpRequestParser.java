@@ -28,7 +28,7 @@ public class HttpRequestParser {
 
     /**
      * request line 문자열을 받아서 RequestLine 객체로 파싱합니다.
-     * @param line request line
+     * @param in request line 을 읽어들일 스트림
      * @return RequestLine
      */
     public static RequestLine parseRequestLine(InputStream in) throws IOException {
@@ -46,7 +46,7 @@ public class HttpRequestParser {
 
     /**
      * buffered reader 에서 데이터를 읽어 request headers 맵 객체로 파싱합니다.
-     * @param br request raw 데이터를 읽어들일 버퍼
+     * @param in request raw 데이터를 읽어들일 스트림
      * @return header map
      * @throws IOException buffered reader 에서 발생하는 에러
      */
