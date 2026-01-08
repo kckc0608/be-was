@@ -78,8 +78,15 @@
           return;
         }
 
-        window.location.href = response.headers.get("Location");
+        const finalUrl = response.url;           // follow 결과 도착한 URL
+        const redirected = response.redirected;  // 리다이렉트가 있었는지 여부
 
+        if (redirected && finalUrl) {
+          window.location.assign(finalUrl);
+        } else {
+          // 혹시 서버가 200 OK로 바로 응답하는 케이스까지 커버
+          window.location.assign("/");
+        }
       } catch (err) {
         alert("서버와 통신 중 오류가 발생했습니다.");
         console.error(err);
