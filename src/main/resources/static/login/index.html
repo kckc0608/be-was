@@ -61,7 +61,7 @@
 
       const form = e.target;
       const url = form.action;
-      const formData = new FormData(form);
+      const formData = new URLSearchParams(new FormData(form));
 
       try {
         const response = await fetch(url, {
