@@ -9,7 +9,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import static webserver.common.TestConstant.TEST_PORT;
 
-public class TestServerApplicationExtension implements BeforeAllCallback, AfterAllCallback {
+public class TestServerApplicationExtension implements BeforeAllCallback {
 
     private static AtomicBoolean started = new AtomicBoolean(false);
     private Thread thread;
@@ -25,12 +25,13 @@ public class TestServerApplicationExtension implements BeforeAllCallback, AfterA
                 }
             });
 
+            thread.setDaemon(true);
             thread.start();
         }
     }
-
-    @Override
-    public void afterAll(ExtensionContext extensionContext) {
-        thread.interrupt();
-    }
+//
+//    @Override
+//    public void afterAll(ExtensionContext extensionContext) {
+//        thread.interrupt();
+//    }
 }
