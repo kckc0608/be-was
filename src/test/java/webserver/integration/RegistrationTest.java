@@ -4,6 +4,7 @@ import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import webserver.integration.core.IntegrationTest;
+import webserver.util.ResponseAssertionUtil;
 
 import java.io.IOException;
 import java.net.URI;
@@ -29,10 +30,7 @@ public class RegistrationTest extends IntegrationTest {
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
         // then
-        Optional<String> location = response.headers().firstValue("Location");
-        Assertions.assertThat(response.statusCode()).isEqualTo(302);
-        Assertions.assertThat(location).isPresent();
-        Assertions.assertThat(location.get()).isEqualTo("/index.html");
+        ResponseAssertionUtil.assertRedirect(response, "/index.html");
     }
 
     @Test

@@ -7,6 +7,7 @@ import webserver.fixture.HttpRequestFixture;
 import webserver.integration.core.IntegrationTest;
 import webserver.model.http.Cookie;
 import webserver.util.CookieParser;
+import webserver.util.ResponseAssertionUtil;
 
 import java.io.IOException;
 import java.net.http.HttpRequest;
@@ -26,9 +27,7 @@ public class LogoutTest extends IntegrationTest {
         HttpResponse<String> response = httpClient.send(logoutRequest, HttpResponse.BodyHandlers.ofString());
 
         // then
-        Assertions.assertThat(response.statusCode()).isEqualTo(302);
-        Assertions.assertThat(response.headers().firstValue("Location")).isPresent();
-        Assertions.assertThat(response.headers().firstValue("Location").get()).isEqualTo("/index.html");
+        ResponseAssertionUtil.assertRedirect(response, "/index.html");
         Assertions.assertThat(response.headers().allValues("Set-Cookie")).hasSize(1);
         Assertions.assertThat(response.headers().firstValue("Set-Cookie")).isPresent();
         String rawCookie = response.headers().firstValue("Set-Cookie").get();

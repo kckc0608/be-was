@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import webserver.fixture.HttpRequestFixture;
 import webserver.fixture.UserFixture;
 import webserver.integration.core.IntegrationTest;
+import webserver.util.ResponseAssertionUtil;
 
 import java.io.IOException;
 import java.net.http.HttpRequest;
@@ -28,11 +29,8 @@ public class LoginTest extends IntegrationTest {
         HttpResponse<String> response = httpClient.send(loginRequest, HttpResponse.BodyHandlers.ofString());
 
         // then
-        Optional<String> location = response.headers().firstValue("Location");
+        ResponseAssertionUtil.assertRedirect(response, "/index.html");
         Optional<String> cookie = response.headers().firstValue("Set-Cookie");
-        Assertions.assertThat(response.statusCode()).isEqualTo(302);
-        Assertions.assertThat(location).isPresent();
-        Assertions.assertThat(location.get()).isEqualTo("/index.html");
         Assertions.assertThat(cookie).isPresent();
     }
 
