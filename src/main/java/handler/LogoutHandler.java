@@ -35,7 +35,7 @@ public class LogoutHandler extends DynamicHandler {
             throw new CustomException(LOGOUT_FAILED_SESSION_KEY_NOT_FOUND);
         }
         SessionManager.deleteSession(sessionKey);
-        return Response.ok(request)
+        return Response.redirect(request, "/index.html")
                 .cookie(Cookie.emptyCookie(COOKIE_SESSION_KEY))
                 .build();
     }
