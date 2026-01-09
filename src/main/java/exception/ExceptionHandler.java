@@ -2,9 +2,10 @@ package exception;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import webserver.core.handler.IExceptionHandler;
 import webserver.model.http.Response;
 
-public class ExceptionHandler {
+public class ExceptionHandler implements IExceptionHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(ExceptionHandler.class);
 

@@ -14,6 +14,7 @@ public class ExceptionHandlerMapper {
 
     private static ExceptionHandlerMapper instance;
 
+    // TODO : 구현에 의존하지 않도록 바꿀 수 있는 방법 고민
     private final ExceptionHandler exceptionHandler;
 
     public static ExceptionHandlerMapper getInstance() {
@@ -25,8 +26,8 @@ public class ExceptionHandlerMapper {
 
     private ExceptionHandlerMapper() {
         this.exceptionHandler = ApplicationContext.getExceptionHandler();
-        handlers.put(CustomException.class, (e) -> exceptionHandler.handleCustomException((CustomException) e));
         handlers.put(Exception.class, (e) -> exceptionHandler.handleException((Exception) e));
+        handlers.put(CustomException.class, (e) -> exceptionHandler.handleCustomException((CustomException) e));
     }
 
     public Response handleException(Throwable ex) {
