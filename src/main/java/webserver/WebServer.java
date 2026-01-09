@@ -12,10 +12,10 @@ import webserver.core.ApplicationContext;
 import webserver.core.ExceptionHandlerMapper;
 import webserver.core.HandlerMapper;
 import webserver.core.RequestHandler;
-import handler.ExceptionHandler;
+import exception.ExceptionHandler;
 import handler.LoginHandler;
 import handler.LogoutHandler;
-import handler.StaticResourceHandler;
+import webserver.core.handler.StaticResourceHandler;
 import handler.UserCreateHandler;
 
 import static webserver.constant.WebServerConstant.DEFAULT_PORT;

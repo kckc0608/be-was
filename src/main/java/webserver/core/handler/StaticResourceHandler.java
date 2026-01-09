@@ -1,8 +1,7 @@
-package handler;
+package webserver.core.handler;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import webserver.core.handler.AbstractHandler;
 import exception.CustomException;
 import webserver.model.http.Request;
 import webserver.model.http.Response;

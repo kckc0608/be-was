@@ -2,8 +2,8 @@ package webserver.core;
 
 import webserver.core.handler.DynamicHandler;
 import webserver.core.handler.Handler;
-import handler.ExceptionHandler;
-import handler.StaticResourceHandler;
+import exception.ExceptionHandler;
+import webserver.core.handler.StaticResourceHandler;
 
 import java.util.ArrayList;
 import java.util.HashMap;
