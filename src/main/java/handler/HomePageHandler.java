@@ -1,5 +1,8 @@
 package handler;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import webserver.auth.AuthenticationManager;
 import webserver.core.handler.DynamicHandler;
 import webserver.model.http.Request;
 import webserver.model.http.Response;
@@ -9,6 +12,8 @@ import webserver.util.StaticResourceUtil;
 import java.io.File;
 
 public class HomePageHandler extends DynamicHandler {
+
+    private static final Logger logger = LoggerFactory.getLogger(HomePageHandler.class);
 
     private static HomePageHandler instance;
 
@@ -21,11 +26,12 @@ public class HomePageHandler extends DynamicHandler {
 
     @Override
     public String getHandlingPath() {
-        return "/";
+        return "/index.html";
     }
 
     @Override
     protected Response get(Request request) {
+        logger.info("[HomePageHandler] Get HomePage with request {}", request);
         File homePageFile = getPageFile(request);
         String mimeType = StaticResourceUtil.convertFileExtensionToMIMEType(homePageFile.getName());
         byte[] fileContent = FileUtil.getFileContent(homePageFile);
@@ -40,6 +46,6 @@ public class HomePageHandler extends DynamicHandler {
     }
 
     private boolean isLoggedIn(Request request) {
-        return false;
+        return AuthenticationManager.isAuthenticated(request);
     }
 }
