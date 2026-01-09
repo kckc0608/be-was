@@ -2,15 +2,12 @@ package webserver.core.handler;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import exception.CustomException;
 import webserver.model.http.Request;
 import webserver.model.http.Response;
 import webserver.util.FileUtil;
+import webserver.util.StaticResourceUtil;
 
 import java.io.File;
-
-import static exception.ErrorCode.STATIC_RESOURCE_NOT_FOUND;
-import static webserver.constant.WebServerConstant.STATIC_RESOURCE_PATH;
 
 public class StaticResourceHandler extends AbstractHandler {
 
@@ -29,34 +26,9 @@ public class StaticResourceHandler extends AbstractHandler {
 
     @Override
     public Response get(Request request) {
-        File file = getStaticResource(request.uri());
-        String contentType = convertFileExtensionToMIMEType(file.getName());
+        File file = StaticResourceUtil.getStaticResource(request.uri());
+        String contentType = StaticResourceUtil.convertFileExtensionToMIMEType(file.getName());
         byte[] body = FileUtil.getFileContent(file);
         return Response.ok(request, contentType, body);
-    }
-
-    private File getStaticResource(String resourcePath) {
-        File file = new File(STATIC_RESOURCE_PATH + resourcePath);
-        if (file.isDirectory()) {
-            file = new File(STATIC_RESOURCE_PATH + resourcePath + "/index.html");
-        }
-        if (!file.exists()) {
-            throw new CustomException(STATIC_RESOURCE_NOT_FOUND);
-        }
-        return file;
-    }
-
-    private String convertFileExtensionToMIMEType(String fileName) {
-        String[] tokens = fileName.split("\\.");
-        return switch(tokens[tokens.length-1]) {
-            case "html" -> "text/html;charset=utf-8";
-            case "js" -> "text/javascript";
-            case "css" -> "text/css";
-            case "svg" -> "image/svg+xml";
-            case "ico" -> "image/x-icon";
-            case "png" -> "image/png";
-            case "jpg" -> "image/jpeg";
-            default -> "text/plain";
-        };
     }
 }
