@@ -26,7 +26,9 @@ public class LogoutTest extends IntegrationTest {
         HttpResponse<String> response = httpClient.send(logoutRequest, HttpResponse.BodyHandlers.ofString());
 
         // then
-        Assertions.assertThat(response.statusCode()).isEqualTo(200);
+        Assertions.assertThat(response.statusCode()).isEqualTo(302);
+        Assertions.assertThat(response.headers().firstValue("Location")).isPresent();
+        Assertions.assertThat(response.headers().firstValue("Location").get()).isEqualTo("/index.html");
         Assertions.assertThat(response.headers().allValues("Set-Cookie")).hasSize(1);
         Assertions.assertThat(response.headers().firstValue("Set-Cookie")).isPresent();
         String rawCookie = response.headers().firstValue("Set-Cookie").get();
