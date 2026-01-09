@@ -1,6 +1,5 @@
 package handler;
 
-import exception.CustomException;
 import webserver.auth.AuthenticationManager;
 import webserver.core.handler.DynamicHandler;
 import webserver.model.http.Request;
