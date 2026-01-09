@@ -12,17 +12,6 @@ import static exception.ErrorCode.LOGOUT_FAILED_SESSION_KEY_NOT_FOUND;
 
 public class LogoutHandler extends DynamicHandler {
 
-    private static LogoutHandler instance;
-
-    public static LogoutHandler getInstance() {
-        if (instance == null) {
-            instance = new LogoutHandler();
-        }
-        return instance;
-    }
-
-    private LogoutHandler() {}
-
     @Override
     public String getHandlingPath() {
         return "/user/logout";

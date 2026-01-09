@@ -19,17 +19,6 @@ import static exception.ErrorCode.USER_NOT_EXISTS;
 
 public class LoginHandler extends DynamicHandler {
 
-    private static LoginHandler instance;
-
-    private LoginHandler() {}
-
-    public static LoginHandler getInstance() {
-        if (instance == null) {
-            instance = new LoginHandler();
-        }
-        return instance;
-    }
-
     @Override
     public String getHandlingPath() {
         return "/user/login";

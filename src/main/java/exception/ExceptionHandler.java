@@ -9,17 +9,6 @@ public class ExceptionHandler implements IExceptionHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(ExceptionHandler.class);
 
-    private static ExceptionHandler instance;
-
-    private ExceptionHandler() {}
-
-    public static ExceptionHandler getInstance() {
-        if (instance == null) {
-            instance = new ExceptionHandler();
-        }
-        return instance;
-    }
-
     public Response handleCustomException(CustomException ex) {
         logger.error(ex.getMessage(), ex);
         return Response.of(ex.getErrorCode().getStatusCode(), ex.getErrorCode().getMessage().getBytes());

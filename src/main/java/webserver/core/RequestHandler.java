@@ -21,10 +21,10 @@ public class RequestHandler implements Runnable {
 
     private Socket connection;
 
-    public RequestHandler(Socket connectionSocket) {
+    public RequestHandler(Socket connectionSocket, HandlerMapper handlerMapper, ExceptionHandlerMapper exceptionHandlerMapper) {
         this.connection = connectionSocket;
-        this.handlerMapper = ApplicationContext.getHandlerMapper();
-        this.exceptionHandlerMapper = ApplicationContext.getExceptionHandlerMapper();
+        this.handlerMapper = handlerMapper;
+        this.exceptionHandlerMapper = exceptionHandlerMapper;
     }
 
     public void run() {

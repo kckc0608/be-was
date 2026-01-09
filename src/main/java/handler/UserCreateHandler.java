@@ -15,17 +15,6 @@ public class UserCreateHandler extends DynamicHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(UserCreateHandler.class);
 
-    private static UserCreateHandler instance;
-
-    private UserCreateHandler() {}
-
-    public static UserCreateHandler getInstance() {
-        if (instance == null) {
-            instance = new UserCreateHandler();
-        }
-        return instance;
-    }
-
     @Override
     public String getHandlingPath() {
         return "/user/create";

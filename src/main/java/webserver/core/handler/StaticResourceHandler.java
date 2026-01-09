@@ -13,17 +13,6 @@ public class StaticResourceHandler extends AbstractHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(StaticResourceHandler.class);
 
-    private static StaticResourceHandler instance;
-
-    private StaticResourceHandler() {}
-
-    public static StaticResourceHandler getInstance() {
-        if (instance == null) {
-            instance = new StaticResourceHandler();
-        }
-        return instance;
-    }
-
     @Override
     public Response get(Request request) {
         File file = StaticResourceUtil.getStaticResource(request.uri());

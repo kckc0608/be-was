@@ -15,15 +15,6 @@ public class HomePageHandler extends DynamicHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(HomePageHandler.class);
 
-    private static HomePageHandler instance;
-
-    public static HomePageHandler getInstance() {
-        if (instance == null) {
-            instance = new HomePageHandler();
-        }
-        return instance;
-    }
-
     @Override
     public String getHandlingPath() {
         return "/index.html";
