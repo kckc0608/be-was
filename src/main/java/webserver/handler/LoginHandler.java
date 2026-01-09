@@ -3,7 +3,7 @@ package webserver.handler;
 import db.Database;
 import model.User;
 import webserver.auth.SessionManager;
-import webserver.core.handler.AbstractHandler;
+import webserver.core.handler.DynamicHandler;
 import webserver.exception.CustomException;
 import webserver.model.http.Cookie;
 import webserver.model.http.Request;
@@ -17,7 +17,7 @@ import static webserver.constant.WebServerConstant.SESSION_TIMEOUT;
 import static webserver.exception.ErrorCode.LOGIN_FAILED_WRONG_PASSWORD;
 import static webserver.exception.ErrorCode.USER_NOT_EXISTS;
 
-public class LoginHandler extends AbstractHandler {
+public class LoginHandler extends DynamicHandler {
 
     private static LoginHandler instance;
 
@@ -28,6 +28,11 @@ public class LoginHandler extends AbstractHandler {
             instance = new LoginHandler();
         }
         return instance;
+    }
+
+    @Override
+    public String getHandlingPath() {
+        return "/user/login";
     }
 
     @Override

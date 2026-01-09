@@ -2,7 +2,7 @@ package webserver.handler;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import webserver.core.handler.AbstractHandler;
+import webserver.core.handler.Handler;
 import webserver.exception.CustomException;
 import webserver.model.http.Request;
 import webserver.model.http.Response;
@@ -12,7 +12,7 @@ import java.io.File;
 
 import static webserver.exception.ErrorCode.STATIC_RESOURCE_NOT_FOUND;
 
-public class StaticResourceHandler extends AbstractHandler {
+public class StaticResourceHandler implements Handler {
 
     private static final Logger logger = LoggerFactory.getLogger(StaticResourceHandler.class);
     private static final String STATIC_RESOURCE_PATH = "src/main/resources/static";
@@ -29,7 +29,7 @@ public class StaticResourceHandler extends AbstractHandler {
     }
 
     @Override
-    public Response get(Request request) {
+    public Response handle(Request request) {
         File file = getStaticResource(request.uri());
         String contentType = convertFileExtensionToMIMEType(file.getName());
         byte[] body = FileUtil.getFileContent(file);

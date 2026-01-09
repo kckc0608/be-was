@@ -10,11 +10,11 @@ import java.util.function.Function;
 
 public class ExceptionHandlerMapper {
 
-    private static ExceptionHandlerMapper instance;
-
     private static final Map<Class<? extends Throwable>, Function<Throwable, Response>> handlers = new HashMap<>();
 
-    private final ExceptionHandler exceptionHandler = ExceptionHandler.getInstance();
+    private static ExceptionHandlerMapper instance;
+
+    private final ExceptionHandler exceptionHandler;
 
     public static ExceptionHandlerMapper getInstance() {
         if (instance == null) {
@@ -24,6 +24,7 @@ public class ExceptionHandlerMapper {
     }
 
     private ExceptionHandlerMapper() {
+        this.exceptionHandler = ApplicationContext.getExceptionHandler();
         handlers.put(CustomException.class, (e) -> exceptionHandler.handleCustomException((CustomException) e));
         handlers.put(Exception.class, (e) -> exceptionHandler.handleException((Exception) e));
     }

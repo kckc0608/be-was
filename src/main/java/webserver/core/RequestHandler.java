@@ -15,13 +15,16 @@ import webserver.util.UrlParser;
 
 public class RequestHandler implements Runnable {
     private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
-    private static final HandlerMapper handlerMapper = HandlerMapper.getInstance();
-    private static final ExceptionHandlerMapper exceptionHandlerMapper = ExceptionHandlerMapper.getInstance();
+
+    private final HandlerMapper handlerMapper;
+    private final ExceptionHandlerMapper exceptionHandlerMapper;
 
     private Socket connection;
 
     public RequestHandler(Socket connectionSocket) {
         this.connection = connectionSocket;
+        this.handlerMapper = ApplicationContext.getHandlerMapper();
+        this.exceptionHandlerMapper = ApplicationContext.getExceptionHandlerMapper();
     }
 
     public void run() {

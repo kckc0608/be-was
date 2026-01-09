@@ -4,7 +4,9 @@ import webserver.model.http.HttpMethod;
 import webserver.model.http.Request;
 import webserver.model.http.Response;
 
-public abstract class AbstractHandler implements Handler {
+public abstract class DynamicHandler implements Handler {
+
+    public abstract String getHandlingPath();
 
     @Override
     public final Response handle(Request request) {

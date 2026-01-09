@@ -1,10 +1,6 @@
 package webserver.core;
 
 import webserver.core.handler.Handler;
-import webserver.handler.LoginHandler;
-import webserver.handler.LogoutHandler;
-import webserver.handler.StaticResourceHandler;
-import webserver.handler.UserCreateHandler;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -13,8 +9,8 @@ public class HandlerMapper {
 
     private static HandlerMapper instance;
 
+    private final Handler defaultHandler;
     private final Map<String, Handler> handlers = new HashMap<>();
-    private final Handler defaultHandler = StaticResourceHandler.getInstance();
 
     public static HandlerMapper getInstance() {
         if (instance == null) {
@@ -24,9 +20,9 @@ public class HandlerMapper {
     }
 
     private HandlerMapper() {
-        handlers.put("/user/create", UserCreateHandler.getInstance());
-        handlers.put("/user/login", LoginHandler.getInstance());
-        handlers.put("/user/logout", LogoutHandler.getInstance());
+        defaultHandler = ApplicationContext.getDefaultHandler();
+        ApplicationContext.getHandlers().forEach(
+                handler -> handlers.put(handler.getHandlingPath(), handler));
     }
 
     public Handler getHandler(String path) {

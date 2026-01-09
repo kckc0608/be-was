@@ -1,7 +1,7 @@
 package webserver.handler;
 
 import webserver.auth.SessionManager;
-import webserver.core.handler.AbstractHandler;
+import webserver.core.handler.DynamicHandler;
 import webserver.exception.CustomException;
 import webserver.model.http.Cookie;
 import webserver.model.http.Request;
@@ -10,7 +10,7 @@ import webserver.model.http.Response;
 import static webserver.constant.WebServerConstant.COOKIE_SESSION_KEY;
 import static webserver.exception.ErrorCode.LOGOUT_FAILED_SESSION_KEY_NOT_FOUND;
 
-public class LogoutHandler extends AbstractHandler {
+public class LogoutHandler extends DynamicHandler {
 
     private static LogoutHandler instance;
 
@@ -22,6 +22,11 @@ public class LogoutHandler extends AbstractHandler {
     }
 
     private LogoutHandler() {}
+
+    @Override
+    public String getHandlingPath() {
+        return "/user/logout";
+    }
 
     @Override
     protected Response post(Request request) {

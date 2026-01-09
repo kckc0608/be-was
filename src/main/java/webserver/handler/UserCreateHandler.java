@@ -4,14 +4,14 @@ import db.Database;
 import model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import webserver.core.handler.AbstractHandler;
+import webserver.core.handler.DynamicHandler;
 import webserver.model.http.Request;
 import webserver.model.http.Response;
 import webserver.util.HttpRequestParser;
 
 import java.util.Map;
 
-public class UserCreateHandler extends AbstractHandler {
+public class UserCreateHandler extends DynamicHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(UserCreateHandler.class);
 
@@ -24,6 +24,11 @@ public class UserCreateHandler extends AbstractHandler {
             instance = new UserCreateHandler();
         }
         return instance;
+    }
+
+    @Override
+    public String getHandlingPath() {
+        return "/user/create";
     }
 
     @Override
