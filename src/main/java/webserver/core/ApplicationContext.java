@@ -19,7 +19,11 @@ public class ApplicationContext {
     }
 
     public static <T> T getObject(Class<T> clazz) {
-        return clazz.cast(container.get(clazz));
+        T object = clazz.cast(container.get(clazz));
+        if (object == null) {
+            throw new RuntimeException("[ApplicationContext] failed to get " + clazz.getName() + " object.");
+        }
+        return object;
     }
 
     public static List<DynamicHandler> getHandlers() {
