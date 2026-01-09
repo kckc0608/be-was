@@ -1,11 +1,15 @@
 package webserver.core;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import webserver.core.handler.Handler;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class HandlerMapper {
+
+    private static final Logger logger = LoggerFactory.getLogger(HandlerMapper.class);
 
     private static HandlerMapper instance;
 
@@ -26,6 +30,7 @@ public class HandlerMapper {
     }
 
     public Handler getHandler(String path) {
+        logger.info("[HandlerMapper] Getting handler for {}", path);
         return handlers.getOrDefault(path, defaultHandler);
     }
 }
