@@ -1,7 +1,7 @@
 package webserver.util;
 
-import webserver.model.HttpMethod;
-import webserver.model.RequestLine;
+import webserver.model.http.HttpMethod;
+import webserver.model.http.RequestLine;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

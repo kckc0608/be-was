@@ -1,14 +1,11 @@
 package webserver.integration;
 
-import db.Database;
-import model.User;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import webserver.fixture.HttpRequestFixture;
-import webserver.fixture.UserFixture;
 import webserver.integration.core.IntegrationTest;
-import webserver.model.Cookie;
+import webserver.model.http.Cookie;
 import webserver.util.CookieParser;
 
 import java.io.IOException;

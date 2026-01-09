@@ -5,9 +5,9 @@ import model.User;
 import webserver.auth.SessionManager;
 import webserver.core.handler.AbstractHandler;
 import webserver.exception.CustomException;
-import webserver.model.Cookie;
-import webserver.model.Request;
-import webserver.model.Response;
+import webserver.model.http.Cookie;
+import webserver.model.http.Request;
+import webserver.model.http.Response;
 import webserver.util.HttpRequestParser;
 
 import java.util.Map;

@@ -1,8 +1,8 @@
 package webserver.core.handler;
 
-import webserver.model.HttpMethod;
-import webserver.model.Request;
-import webserver.model.Response;
+import webserver.model.http.HttpMethod;
+import webserver.model.http.Request;
+import webserver.model.http.Response;
 
 public abstract class AbstractHandler implements Handler {
 

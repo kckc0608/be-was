@@ -4,8 +4,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.core.handler.AbstractHandler;
 import webserver.exception.CustomException;
-import webserver.model.Request;
-import webserver.model.Response;
+import webserver.model.http.Request;
+import webserver.model.http.Response;
 import webserver.util.FileUtil;
 
 import java.io.File;

@@ -1,4 +1,4 @@
-package webserver.model;
+package webserver.model.http;
 
 import java.util.Map;
 

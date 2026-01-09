@@ -1,7 +1,6 @@
 package webserver.auth;
 
-import db.SessionDatabase;
-import db.SessionRecord;
+import webserver.model.auth.SessionRecord;
 import model.User;
 
 import java.time.LocalDateTime;

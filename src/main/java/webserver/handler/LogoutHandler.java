@@ -3,9 +3,9 @@ package webserver.handler;
 import webserver.auth.SessionManager;
 import webserver.core.handler.AbstractHandler;
 import webserver.exception.CustomException;
-import webserver.model.Cookie;
-import webserver.model.Request;
-import webserver.model.Response;
+import webserver.model.http.Cookie;
+import webserver.model.http.Request;
+import webserver.model.http.Response;
 
 import static webserver.constant.WebServerConstant.COOKIE_SESSION_KEY;
 import static webserver.exception.ErrorCode.LOGOUT_FAILED_SESSION_KEY_NOT_FOUND;

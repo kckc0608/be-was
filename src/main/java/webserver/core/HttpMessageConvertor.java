@@ -2,10 +2,10 @@ package webserver.core;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import webserver.model.Cookie;
-import webserver.model.Request;
-import webserver.model.RequestLine;
-import webserver.model.Response;
+import webserver.model.http.Cookie;
+import webserver.model.http.Request;
+import webserver.model.http.RequestLine;
+import webserver.model.http.Response;
 import webserver.util.HttpRequestParser;
 
 import java.io.DataOutputStream;

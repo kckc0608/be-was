@@ -1,10 +1,10 @@
 package webserver.exception;
 
-import webserver.model.StatusCode;
+import webserver.model.http.StatusCode;
 
-import static webserver.model.StatusCode.BAD_REQUEST;
-import static webserver.model.StatusCode.NOT_AUTHORIZED;
-import static webserver.model.StatusCode.NOT_FOUND;
+import static webserver.model.http.StatusCode.BAD_REQUEST;
+import static webserver.model.http.StatusCode.NOT_AUTHORIZED;
+import static webserver.model.http.StatusCode.NOT_FOUND;
 
 public enum ErrorCode {
 

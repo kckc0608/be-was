@@ -5,8 +5,8 @@ import model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.core.handler.AbstractHandler;
-import webserver.model.Request;
-import webserver.model.Response;
+import webserver.model.http.Request;
+import webserver.model.http.Response;
 import webserver.util.HttpRequestParser;
 
 import java.util.Map;

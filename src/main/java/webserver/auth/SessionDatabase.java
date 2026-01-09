@@ -1,4 +1,6 @@
-package db;
+package webserver.auth;
+
+import webserver.model.auth.SessionRecord;
 
 import java.util.HashMap;
 import java.util.Map;

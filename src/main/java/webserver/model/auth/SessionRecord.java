@@ -1,4 +1,4 @@
-package db;
+package webserver.model.auth;
 
 import java.time.LocalDateTime;
 
