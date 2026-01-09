@@ -4,6 +4,7 @@ import exception.ExceptionHandler;
 import handler.HomePageHandler;
 import handler.LoginHandler;
 import handler.LogoutHandler;
+import handler.MyPageHandler;
 import handler.UserCreateHandler;
 import webserver.core.ExceptionHandlerMapper;
 import webserver.core.HandlerMapper;
@@ -25,6 +26,10 @@ public class AppConfig {
 
     public static HomePageHandler getHomePageHandler() {
         return new HomePageHandler();
+    }
+
+    public static MyPageHandler getMyPageHandler() {
+        return new MyPageHandler();
     }
 
     public static StaticResourceHandler getStaticResourceHandler() {

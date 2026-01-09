@@ -15,7 +15,7 @@ public class StaticResourceHandler extends AbstractHandler {
 
     @Override
     public Response get(Request request) {
-        File file = StaticResourceUtil.getStaticResource(request.uri());
+        File file = StaticResourceUtil.getStaticResourceFile(request.uri());
         String contentType = StaticResourceUtil.convertFileExtensionToMIMEType(file.getName());
         byte[] body = FileUtil.getFileContent(file);
         return Response.ok(request, contentType, body);

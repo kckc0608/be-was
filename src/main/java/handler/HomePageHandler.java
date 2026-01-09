@@ -31,9 +31,9 @@ public class HomePageHandler extends DynamicHandler {
 
     private File getPageFile(Request request) {
         if (isLoggedIn(request)) {
-            return StaticResourceUtil.getStaticResource("/main");
+            return StaticResourceUtil.getStaticResourceFile("/main");
         }
-        return StaticResourceUtil.getStaticResource("/");
+        return StaticResourceUtil.getStaticResourceFile("/");
     }
 
     private boolean isLoggedIn(Request request) {

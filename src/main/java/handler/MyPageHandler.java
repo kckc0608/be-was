@@ -1,0 +1,30 @@
+package handler;
+
+import exception.CustomException;
+import webserver.auth.AuthenticationManager;
+import webserver.core.handler.DynamicHandler;
+import webserver.model.http.Request;
+import webserver.model.http.Response;
+import webserver.util.FileUtil;
+import webserver.util.StaticResourceUtil;
+
+import java.io.File;
+
+public class MyPageHandler extends DynamicHandler {
+
+    @Override
+    public String getHandlingPath() {
+        return "/mypage";
+    }
+
+    @Override
+    protected Response get(Request request) {
+        if (AuthenticationManager.isAuthenticated(request)) {
+            File mypageFile = StaticResourceUtil.getStaticResourceFile(request.uri());
+            String mimeType = StaticResourceUtil.convertFileExtensionToMIMEType(mypageFile.getName());
+            byte[] fileContent = FileUtil.getFileContent(mypageFile);
+            return Response.ok(request, mimeType, fileContent);
+        }
+        return Response.redirect(request, "/login").build();
+    }
+}

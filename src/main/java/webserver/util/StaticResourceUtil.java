@@ -9,7 +9,7 @@ import static webserver.constant.WebServerConstant.STATIC_RESOURCE_PATH;
 
 public class StaticResourceUtil {
 
-    public static File getStaticResource(String resourcePath) {
+    public static File getStaticResourceFile(String resourcePath) {
         File file = new File(STATIC_RESOURCE_PATH + resourcePath);
         if (file.isDirectory()) {
             file = new File(STATIC_RESOURCE_PATH + resourcePath + "/index.html");
