@@ -1,10 +1,10 @@
-package webserver.handler;
+package handler;
 
 import db.Database;
 import model.User;
 import webserver.auth.SessionManager;
 import webserver.core.handler.DynamicHandler;
-import webserver.exception.CustomException;
+import exception.CustomException;
 import webserver.model.http.Cookie;
 import webserver.model.http.Request;
 import webserver.model.http.Response;
@@ -14,8 +14,8 @@ import java.util.Map;
 
 import static webserver.constant.WebServerConstant.COOKIE_SESSION_KEY;
 import static webserver.constant.WebServerConstant.SESSION_TIMEOUT;
-import static webserver.exception.ErrorCode.LOGIN_FAILED_WRONG_PASSWORD;
-import static webserver.exception.ErrorCode.USER_NOT_EXISTS;
+import static exception.ErrorCode.LOGIN_FAILED_WRONG_PASSWORD;
+import static exception.ErrorCode.USER_NOT_EXISTS;
 
 public class LoginHandler extends DynamicHandler {
 

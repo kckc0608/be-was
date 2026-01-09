@@ -12,11 +12,11 @@ import webserver.core.ApplicationContext;
 import webserver.core.ExceptionHandlerMapper;
 import webserver.core.HandlerMapper;
 import webserver.core.RequestHandler;
-import webserver.handler.ExceptionHandler;
-import webserver.handler.LoginHandler;
-import webserver.handler.LogoutHandler;
-import webserver.handler.StaticResourceHandler;
-import webserver.handler.UserCreateHandler;
+import handler.ExceptionHandler;
+import handler.LoginHandler;
+import handler.LogoutHandler;
+import handler.StaticResourceHandler;
+import handler.UserCreateHandler;
 
 import static webserver.constant.WebServerConstant.DEFAULT_PORT;
 

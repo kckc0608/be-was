@@ -1,4 +1,4 @@
-package webserver.handler;
+package handler;
 
 import db.Database;
 import model.User;

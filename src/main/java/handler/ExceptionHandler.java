@@ -1,8 +1,8 @@
-package webserver.handler;
+package handler;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import webserver.exception.CustomException;
+import exception.CustomException;
 import webserver.model.http.Response;
 
 public class ExceptionHandler {

@@ -1,16 +1,16 @@
-package webserver.handler;
+package handler;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.core.handler.Handler;
-import webserver.exception.CustomException;
+import exception.CustomException;
 import webserver.model.http.Request;
 import webserver.model.http.Response;
 import webserver.util.FileUtil;
 
 import java.io.File;
 
-import static webserver.exception.ErrorCode.STATIC_RESOURCE_NOT_FOUND;
+import static exception.ErrorCode.STATIC_RESOURCE_NOT_FOUND;
 
 public class StaticResourceHandler implements Handler {
 

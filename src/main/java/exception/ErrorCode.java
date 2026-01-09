@@ -1,4 +1,4 @@
-package webserver.exception;
+package exception;
 
 import webserver.model.http.StatusCode;
 

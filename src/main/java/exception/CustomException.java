@@ -1,4 +1,4 @@
-package webserver.exception;
+package exception;
 
 public class CustomException extends RuntimeException {
 
