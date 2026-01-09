@@ -4,6 +4,7 @@ import webserver.model.auth.SessionRecord;
 import model.User;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 import java.util.UUID;
 
 import static webserver.constant.WebServerConstant.SESSION_TIMEOUT;
@@ -21,5 +22,9 @@ public class SessionManager {
 
     public static void deleteSession(String sessionKey) {
         SessionDatabase.removeSessionRecord(sessionKey);
+    }
+
+    public static Optional<SessionRecord> getSession(String sessionKey) {
+        return SessionDatabase.findBySessionKey(sessionKey);
     }
 }
