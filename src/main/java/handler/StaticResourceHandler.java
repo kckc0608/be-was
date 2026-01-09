@@ -11,11 +11,11 @@ import webserver.util.FileUtil;
 import java.io.File;
 
 import static exception.ErrorCode.STATIC_RESOURCE_NOT_FOUND;
+import static webserver.constant.WebServerConstant.STATIC_RESOURCE_PATH;
 
 public class StaticResourceHandler implements Handler {
 
     private static final Logger logger = LoggerFactory.getLogger(StaticResourceHandler.class);
-    private static final String STATIC_RESOURCE_PATH = "src/main/resources/static";
 
     private static StaticResourceHandler instance;
 
