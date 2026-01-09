@@ -24,6 +24,7 @@ public class ApplicationContext {
         return object;
     }
 
+    // TODO : AppConfig 에 직접적으로 의존하고 있는데, Config 도 자동으로 찾아서 가져오도록 만들기
     public static void initContainer() throws InvocationTargetException, IllegalAccessException {
         // java reflection 으로 AppConfig.java 의 모든 메서드 호출
         for (Method method : AppConfig.class.getDeclaredMethods()) {
