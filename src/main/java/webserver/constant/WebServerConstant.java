@@ -6,4 +6,5 @@ public class WebServerConstant {
     public static final String STATIC_RESOURCE_PATH = "src/main/resources/static";
     public static final long SESSION_TIMEOUT = 60000L;
     public static final String COOKIE_SESSION_KEY = "sessionKey";
+    public static final String DEFAULT_HANDLER_PACKAGE_NAME = "handler";
 }

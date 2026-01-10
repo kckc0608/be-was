@@ -1,8 +1,10 @@
 package webserver.core.handler;
 
-import webserver.model.http.Request;
-import webserver.model.http.Response;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
 
-public interface Handler {
-    Response handle(Request request);
-}
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.TYPE)
+public @interface Handler {}

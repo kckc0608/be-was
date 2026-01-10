@@ -1,17 +1,28 @@
 package webserver.core;
 
 import config.AppConfig;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import webserver.core.handler.DynamicHandler;
+import webserver.core.handler.Handler;
 
+import java.io.File;
+import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static webserver.constant.WebServerConstant.DEFAULT_HANDLER_PACKAGE_NAME;
+
 public class ApplicationContext {
+
+    private static final Logger logger = LoggerFactory.getLogger(ApplicationContext.class);
 
     private static Map<Class<?>, Object> container = new HashMap<>();
     private static List<DynamicHandler> handlers = new ArrayList<>();
@@ -25,7 +36,7 @@ public class ApplicationContext {
     }
 
     // TODO : AppConfig 에 직접적으로 의존하고 있는데, Config 도 자동으로 찾아서 가져오도록 만들기
-    public static void initContainer() throws InvocationTargetException, IllegalAccessException {
+    public static void initContainer() throws InvocationTargetException, IllegalAccessException, IOException, ClassNotFoundException, NoSuchMethodException, InstantiationException {
         // java reflection 으로 AppConfig.java 의 모든 메서드 호출
         for (Method method : AppConfig.class.getDeclaredMethods()) {
             Class<?> returnType = method.getReturnType();
@@ -35,6 +46,7 @@ public class ApplicationContext {
                 handlers.add((DynamicHandler) object);
             }
         }
+        getHandlers(DEFAULT_HANDLER_PACKAGE_NAME);
         HandlerMapper handlerMapper = getObject(HandlerMapper.class);
         handlerMapper.initMappingTable(handlers);
     }
@@ -59,5 +71,30 @@ public class ApplicationContext {
             }
         }
         throw new IllegalAccessException("[ApplicationContext] failed to get " + clazz.getName() + " object.");
+    }
+
+    private static void getHandlers(String handlerPackageName) throws IOException, ClassNotFoundException, NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
+        logger.info("[ApplicationContext] Start to scan handlers from package: " + handlerPackageName);
+        // @Handler 어노테이션이 붙은 클래스의 인스턴스를 생성하여 컨테이너에 저장 (컨테이너에 없다면)
+        String packagePath = handlerPackageName.replace('.', '/');
+        ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+
+        Enumeration<URL> handlerClassFileUrls = classLoader.getResources(packagePath);
+        while (handlerClassFileUrls.hasMoreElements()) {
+            URL resource = handlerClassFileUrls.nextElement();
+            File handlerPackage = new File(resource.getFile());
+            for (File handlerClassFile : handlerPackage.listFiles()) {
+                if (handlerClassFile.getName().endsWith(".class")) {
+                    String className = handlerPackageName + "." + handlerClassFile.getName().replace(".class", "");
+                    Class<?> clazz = Class.forName(className);
+                    if (clazz.isAnnotationPresent(Handler.class)) {
+                        logger.debug("[ApplicationContext] handler registered: {}", clazz.getName());
+                        DynamicHandler dynamicHandler = (DynamicHandler) container.getOrDefault(
+                                clazz, clazz.getConstructor().newInstance());
+                        handlers.add(dynamicHandler);
+                    }
+                }
+            }
+        }
     }
 }

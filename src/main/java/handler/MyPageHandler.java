@@ -2,6 +2,7 @@ package handler;
 
 import webserver.auth.AuthenticationManager;
 import webserver.core.handler.DynamicHandler;
+import webserver.core.handler.Handler;
 import webserver.model.http.Request;
 import webserver.model.http.Response;
 import webserver.util.FileUtil;
@@ -9,6 +10,7 @@ import webserver.util.StaticResourceUtil;
 
 import java.io.File;
 
+@Handler
 public class MyPageHandler extends DynamicHandler {
 
     @Override

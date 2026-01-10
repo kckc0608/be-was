@@ -8,7 +8,7 @@ import java.net.Socket;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import webserver.core.handler.Handler;
+import webserver.core.handler.IHandler;
 import webserver.model.http.Request;
 import webserver.model.http.Response;
 import webserver.util.UrlParser;
@@ -21,7 +21,9 @@ public class RequestHandler implements Runnable {
 
     private Socket connection;
 
-    public RequestHandler(Socket connectionSocket, HandlerMapper handlerMapper, ExceptionHandlerMapper exceptionHandlerMapper) {
+    public RequestHandler(Socket connectionSocket,
+                          HandlerMapper handlerMapper,
+                          ExceptionHandlerMapper exceptionHandlerMapper) {
         this.connection = connectionSocket;
         this.handlerMapper = handlerMapper;
         this.exceptionHandlerMapper = exceptionHandlerMapper;
@@ -42,7 +44,7 @@ public class RequestHandler implements Runnable {
 
     private Response process(Request request) throws IOException {
         try {
-            Handler handler = handlerMapper.getHandler(UrlParser.getPath(request.uri()));
+            IHandler handler = handlerMapper.getHandler(UrlParser.getPath(request.uri()));
             return handler.handle(request);
         } catch (Exception ex) {
             return exceptionHandlerMapper.handleException(ex);

@@ -5,12 +5,14 @@ import model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.core.handler.DynamicHandler;
+import webserver.core.handler.Handler;
 import webserver.model.http.Request;
 import webserver.model.http.Response;
 import webserver.util.HttpRequestParser;
 
 import java.util.Map;
 
+@Handler
 public class UserCreateHandler extends DynamicHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(UserCreateHandler.class);

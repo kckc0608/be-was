@@ -5,6 +5,7 @@ import model.User;
 import webserver.auth.SessionManager;
 import webserver.core.handler.DynamicHandler;
 import exception.CustomException;
+import webserver.core.handler.Handler;
 import webserver.model.http.Cookie;
 import webserver.model.http.Request;
 import webserver.model.http.Response;
@@ -17,6 +18,7 @@ import static webserver.constant.WebServerConstant.SESSION_TIMEOUT;
 import static exception.ErrorCode.LOGIN_FAILED_WRONG_PASSWORD;
 import static exception.ErrorCode.USER_NOT_EXISTS;
 
+@Handler
 public class LoginHandler extends DynamicHandler {
 
     @Override

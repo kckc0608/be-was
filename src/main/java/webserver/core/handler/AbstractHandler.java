@@ -4,7 +4,7 @@ import webserver.model.http.HttpMethod;
 import webserver.model.http.Request;
 import webserver.model.http.Response;
 
-public abstract class AbstractHandler implements Handler {
+public abstract class AbstractHandler implements IHandler {
 
     @Override
     public final Response handle(Request request) {
