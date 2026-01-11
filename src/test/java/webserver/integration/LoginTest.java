@@ -38,7 +38,7 @@ public class LoginTest extends IntegrationTest {
     @DisplayName("POST /user/login 으로 로그인을 시도했을 때 사용자가 존재하지 않으면 404 응답을 전송한다")
     void postLoginFailedByUserNotFound() throws IOException, InterruptedException {
         // given
-        HttpRequest loginRequest = HttpRequestFixture.LOGIN_REQUEST("test", "test");
+        HttpRequest loginRequest = HttpRequestFixture.LOGIN_REQUEST("no_user", "test");
 
         // when
         HttpResponse<String> response = httpClient.send(loginRequest, HttpResponse.BodyHandlers.ofString());

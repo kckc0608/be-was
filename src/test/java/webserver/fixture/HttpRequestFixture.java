@@ -1,5 +1,7 @@
 package webserver.fixture;
 
+import webserver.model.http.HttpMethod;
+
 import java.net.URI;
 import java.net.http.HttpRequest;
 
@@ -19,6 +21,13 @@ public class HttpRequestFixture {
         return HttpRequest.newBuilder(URI.create(TEST_HOST + "/user/logout"))
                 .header("Cookie", COOKIE_SESSION_KEY + "=" + sessionKey)
                 .POST(HttpRequest.BodyPublishers.noBody())
+                .build();
+    }
+
+    public static HttpRequest AUTHENTICATED_REQUEST(String sessionKey, HttpMethod method, String path, HttpRequest.BodyPublisher body) {
+        return HttpRequest.newBuilder(URI.create(TEST_HOST + path))
+                .header("Cookie", COOKIE_SESSION_KEY + "=" + sessionKey)
+                .method(method.name(), body)
                 .build();
     }
 }

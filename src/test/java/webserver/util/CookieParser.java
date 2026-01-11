@@ -8,6 +8,8 @@ import java.util.Map;
 
 public class CookieParser {
 
+    private CookieParser() {}
+
     public static Cookie parseCookie(String rawCookie) {
         String[] tokens = rawCookie.split("; ");
 
