@@ -1,7 +1,6 @@
 package webserver.integration;
 
 import db.Database;
-import exception.ErrorCode;
 import model.User;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
@@ -23,7 +22,7 @@ import static webserver.constant.WebServerConstant.COOKIE_SESSION_KEY;
 public class LoginTest extends IntegrationTest {
 
     @Test
-    @DisplayName("POST /user/login 으로 요청을 보냈을 때 로그인에 성공한다")
+    @DisplayName("POST /user/login 으로 요청을 보냈을 때 로그인에 성공하며, 메인화면으로 리다이렉트 한다")
     void postLoginSuccess() throws IOException, InterruptedException {
         // given
         User user = UserFixture.DEFAULT_USER;
