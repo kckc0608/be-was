@@ -13,7 +13,8 @@ import webserver.util.ResponseAssertionUtil;
 import java.io.IOException;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.Optional;
+
+import static webserver.constant.WebServerConstant.COOKIE_SESSION_KEY;
 
 public class LoginTest extends IntegrationTest {
 
@@ -30,8 +31,7 @@ public class LoginTest extends IntegrationTest {
 
         // then
         ResponseAssertionUtil.assertRedirect(response, "/index.html");
-        Optional<String> cookie = response.headers().firstValue("Set-Cookie");
-        Assertions.assertThat(cookie).isPresent();
+        ResponseAssertionUtil.assertHasCookie(response, COOKIE_SESSION_KEY);
     }
 
     @Test

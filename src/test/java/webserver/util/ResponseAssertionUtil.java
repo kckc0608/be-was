@@ -1,6 +1,7 @@
 package webserver.util;
 
 import org.assertj.core.api.Assertions;
+import webserver.model.http.Cookie;
 import webserver.model.http.Response;
 
 import java.io.File;
@@ -22,5 +23,12 @@ public class ResponseAssertionUtil {
         File file = new File(STATIC_RESOURCE_PATH + resourcePath);
         String resourceData = new String(FileUtil.getFileContent(file));
         Assertions.assertThat(response.body()).isEqualTo(resourceData);
+    }
+
+    public static void assertHasCookie(HttpResponse<String> response, String cookieName) {
+        Optional<String> cookieOpt = response.headers().firstValue("Set-Cookie");
+        Assertions.assertThat(cookieOpt).isPresent();
+        Cookie cookie = CookieParser.parseCookie(cookieOpt.get());
+        Assertions.assertThat(cookie.name()).isEqualTo(cookieName);
     }
 }
