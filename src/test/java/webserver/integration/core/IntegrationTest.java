@@ -10,12 +10,14 @@ import webserver.util.CookieParser;
 
 import java.io.IOException;
 import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
 @ExtendWith(TestServerApplicationExtension.class)
 public class IntegrationTest {
 
     protected String sessionKey;
+    protected HttpClient httpClient = HttpClient.newHttpClient();
 
     @BeforeEach
     void setup() throws IOException, InterruptedException {
@@ -29,5 +31,7 @@ public class IntegrationTest {
         sessionKey = cookie.value();
     }
 
-    protected HttpClient httpClient = HttpClient.newHttpClient();
+    protected HttpResponse<String> sendRequest(HttpRequest request) throws IOException, InterruptedException {
+        return httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+    }
 }

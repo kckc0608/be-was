@@ -1,8 +1,8 @@
 package webserver.util;
 
+import exception.ErrorCode;
 import org.assertj.core.api.Assertions;
 import webserver.model.http.Cookie;
-import webserver.model.http.Response;
 
 import java.io.File;
 import java.net.http.HttpResponse;
@@ -30,5 +30,10 @@ public class ResponseAssertionUtil {
         Assertions.assertThat(cookieOpt).isPresent();
         Cookie cookie = CookieParser.parseCookie(cookieOpt.get());
         Assertions.assertThat(cookie.name()).isEqualTo(cookieName);
+    }
+
+    public static void assertThrownByCustomExceptionWith(HttpResponse<String> response, ErrorCode errorCode) {
+        Assertions.assertThat(response.statusCode()).isEqualTo(errorCode.getStatusCode().getStatusCode());
+        Assertions.assertThat(response.body()).isEqualTo(errorCode.getMessage());
     }
 }
