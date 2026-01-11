@@ -11,6 +11,8 @@ public enum ErrorCode {
     STATIC_RESOURCE_NOT_FOUND(NOT_FOUND, "정적 리소스 파일이 존재하지 않습니다"),
     USER_NOT_EXISTS(NOT_FOUND, "사용자가 존재하지 않습니다."),
     LOGIN_FAILED_WRONG_PASSWORD(NOT_AUTHORIZED, "비밀번호가 잘못되었습니다."),
+    LOGIN_FAILED_EMPTY_USERNAME(BAD_REQUEST, "아이디는 필수 항목입니다."),
+    LOGIN_FAILED_EMPTY_PASSWORD(BAD_REQUEST, "비밀번호는 필수 항목입니다."),
     LOGOUT_FAILED_SESSION_KEY_NOT_FOUND(BAD_REQUEST, "요청에 세션 키가 존재하지 않습니다.");
 
     private final StatusCode statusCode;
