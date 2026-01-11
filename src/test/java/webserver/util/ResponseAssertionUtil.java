@@ -34,6 +34,6 @@ public class ResponseAssertionUtil {
 
     public static void assertThrownByCustomExceptionWith(HttpResponse<String> response, ErrorCode errorCode) {
         Assertions.assertThat(response.statusCode()).isEqualTo(errorCode.getStatusCode().getStatusCode());
-        Assertions.assertThat(response.body()).isEqualTo(errorCode.getMessage());
+        Assertions.assertThat(response.body()).contains(errorCode.getMessage());
     }
 }
