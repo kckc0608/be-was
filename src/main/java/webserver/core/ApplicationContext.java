@@ -83,6 +83,9 @@ public class ApplicationContext {
         while (handlerClassFileUrls.hasMoreElements()) {
             URL resource = handlerClassFileUrls.nextElement();
             File handlerPackage = new File(resource.getFile());
+            if (!handlerPackage.isDirectory()) {
+                throw new IllegalArgumentException("[ApplicationContext] Invalid handler package: " + handlerPackageName);
+            }
             for (File handlerClassFile : handlerPackage.listFiles()) {
                 if (handlerClassFile.getName().endsWith(".class")) {
                     String className = handlerPackageName + "." + handlerClassFile.getName().replace(".class", "");
