@@ -1,8 +1,7 @@
 package handler;
 
-import db.Database;
+import db.UserDatabase;
 import exception.CustomException;
-import exception.ErrorCode;
 import model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,9 +19,15 @@ import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_PASSWORD;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_USERNAME;
 
 @Handler
-public class UserCreateHandler extends DynamicHandler {
+public class UserCreateHandler extends DynamicHandler<String> {
 
     private static final Logger logger = LoggerFactory.getLogger(UserCreateHandler.class);
+
+    private final UserDatabase userDatabase;
+
+    public UserCreateHandler(UserDatabase userDatabase) {
+        this.userDatabase = userDatabase;
+    }
 
     @Override
     public String getHandlingPath() {
@@ -30,7 +35,7 @@ public class UserCreateHandler extends DynamicHandler {
     }
 
     @Override
-    public Response post(Request request) {
+    public Response post(Request<String> request) {
         Map<String, String> formData = HttpRequestParser.parseFormData(request.body());
 
         validateUserCreateFormData(formData);
@@ -41,7 +46,7 @@ public class UserCreateHandler extends DynamicHandler {
                 formData.get("nickname"),
                 formData.get("email")
         );
-        Database.addUser(user);
+        userDatabase.addUser(user);
 
         String redirectPath = "/index.html";
 

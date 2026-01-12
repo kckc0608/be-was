@@ -11,7 +11,7 @@ import webserver.util.StaticResourceUtil;
 import java.io.File;
 
 @Handler
-public class MyPageHandler extends DynamicHandler {
+public class MyPageHandler extends DynamicHandler<String> {
 
     @Override
     public String getHandlingPath() {
@@ -19,7 +19,7 @@ public class MyPageHandler extends DynamicHandler {
     }
 
     @Override
-    protected Response get(Request request) {
+    protected Response get(Request<String> request) {
         if (AuthenticationManager.isAuthenticated(request)) {
             File mypageFile = StaticResourceUtil.getStaticResourceFile(request.uri());
             String mimeType = StaticResourceUtil.convertFileExtensionToMIMEType(mypageFile.getName());

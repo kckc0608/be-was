@@ -4,10 +4,10 @@ import webserver.model.http.HttpMethod;
 import webserver.model.http.Request;
 import webserver.model.http.Response;
 
-public abstract class AbstractHandler implements IHandler {
+public abstract class AbstractHandler<T> implements IHandler<T> {
 
     @Override
-    public final Response handle(Request request) {
+    public final Response handle(Request<T> request) {
         HttpMethod httpMethod = request.httpMethod();
 
         return switch (httpMethod) {
@@ -17,15 +17,15 @@ public abstract class AbstractHandler implements IHandler {
         };
     }
 
-    protected Response get(Request request) {
+    protected Response get(Request<T> request) {
         return methodNotAllowed(request);
     }
 
-    protected Response post(Request request) {
+    protected Response post(Request<T> request) {
         return methodNotAllowed(request);
     }
 
-    private Response methodNotAllowed(Request request) {
+    private Response methodNotAllowed(Request<T> request) {
         return Response.methodNotAllowed(request);
     }
 }

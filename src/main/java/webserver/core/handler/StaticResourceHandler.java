@@ -9,12 +9,12 @@ import webserver.util.StaticResourceUtil;
 
 import java.io.File;
 
-public class StaticResourceHandler extends AbstractHandler {
+public class StaticResourceHandler extends AbstractHandler<Object> {
 
     private static final Logger logger = LoggerFactory.getLogger(StaticResourceHandler.class);
 
     @Override
-    public Response get(Request request) {
+    public Response get(Request<Object> request) {
         File file = StaticResourceUtil.getStaticResourceFile(request.uri());
         String contentType = StaticResourceUtil.convertFileExtensionToMIMEType(file.getName());
         byte[] body = FileUtil.getFileContent(file);

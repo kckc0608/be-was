@@ -2,7 +2,6 @@ package handler;
 
 import db.PostDatabase;
 import exception.CustomException;
-import exception.ErrorCode;
 import model.Post;
 import webserver.core.handler.DynamicHandler;
 import webserver.core.handler.Handler;
@@ -15,7 +14,7 @@ import java.util.Map;
 import static exception.ErrorCode.POST_CREATE_FAILED_EMPTY_CONTENT;
 
 @Handler
-public class PostCreateHandler extends DynamicHandler {
+public class PostCreateHandler extends DynamicHandler<String> {
 
     private final PostDatabase postDatabase;
 
@@ -29,7 +28,7 @@ public class PostCreateHandler extends DynamicHandler {
     }
 
     @Override
-    protected Response post(Request request) {
+    protected Response post(Request<String> request) {
         Map<String, String> formData = HttpRequestParser.parseFormData(request.body());
         validatePostCreateForm(formData);
         String content = formData.get("content");

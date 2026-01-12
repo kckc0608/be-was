@@ -8,7 +8,7 @@ import static webserver.constant.WebServerConstant.COOKIE_SESSION_KEY;
 
 public class AuthenticationManager {
 
-    public static boolean isAuthenticated(Request request) {
+    public static <T> boolean isAuthenticated(Request<T> request) {
         String sessionKey = request.cookies().get(COOKIE_SESSION_KEY);
         if (sessionKey == null) {
             return false;

@@ -12,7 +12,7 @@ import static webserver.constant.WebServerConstant.COOKIE_SESSION_KEY;
 import static exception.ErrorCode.LOGOUT_FAILED_SESSION_KEY_NOT_FOUND;
 
 @Handler
-public class LogoutHandler extends DynamicHandler {
+public class LogoutHandler extends DynamicHandler<String> {
 
     @Override
     public String getHandlingPath() {
@@ -20,7 +20,7 @@ public class LogoutHandler extends DynamicHandler {
     }
 
     @Override
-    protected Response post(Request request) {
+    protected Response post(Request<String> request) {
         String sessionKey = request.cookies().get(COOKIE_SESSION_KEY);
         if (sessionKey == null) {
             throw new CustomException(LOGOUT_FAILED_SESSION_KEY_NOT_FOUND);

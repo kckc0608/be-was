@@ -1,6 +1,6 @@
 package handler;
 
-import db.Database;
+import db.UserDatabase;
 import model.User;
 import webserver.auth.SessionManager;
 import webserver.core.handler.DynamicHandler;
@@ -21,7 +21,13 @@ import static exception.ErrorCode.LOGIN_FAILED_WRONG_PASSWORD;
 import static exception.ErrorCode.USER_NOT_EXISTS;
 
 @Handler
-public class LoginHandler extends DynamicHandler {
+public class LoginHandler extends DynamicHandler<String> {
+
+    private final UserDatabase userDatabase;
+
+    public LoginHandler(UserDatabase userDatabase) {
+        this.userDatabase = userDatabase;
+    }
 
     @Override
     public String getHandlingPath() {
@@ -29,7 +35,7 @@ public class LoginHandler extends DynamicHandler {
     }
 
     @Override
-    protected Response post(Request request) {
+    protected Response post(Request<String> request) {
         Map<String, String> formData = HttpRequestParser.parseFormData(request.body());
 
         validateLoginRequestForm(formData);
@@ -37,7 +43,7 @@ public class LoginHandler extends DynamicHandler {
         String username = formData.get("username");
         String password = formData.get("password");
 
-        User user = Database.findUserById(username);
+        User user = userDatabase.findUserById(username);
         if (user == null) {
             throw new CustomException(USER_NOT_EXISTS);
         }

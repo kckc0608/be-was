@@ -13,7 +13,7 @@ import webserver.util.StaticResourceUtil;
 import java.io.File;
 
 @Handler
-public class HomePageHandler extends DynamicHandler {
+public class HomePageHandler extends DynamicHandler<String> {
 
     private static final Logger logger = LoggerFactory.getLogger(HomePageHandler.class);
 
@@ -23,7 +23,7 @@ public class HomePageHandler extends DynamicHandler {
     }
 
     @Override
-    protected Response get(Request request) {
+    protected Response get(Request<String> request) {
         logger.info("[HomePageHandler] Get HomePage with request {}", request);
         File homePageFile = getPageFile(request);
         String mimeType = StaticResourceUtil.convertFileExtensionToMIMEType(homePageFile.getName());
@@ -31,14 +31,14 @@ public class HomePageHandler extends DynamicHandler {
         return Response.ok(request, mimeType, fileContent);
     }
 
-    private File getPageFile(Request request) {
+    private File getPageFile(Request<String> request) {
         if (isLoggedIn(request)) {
             return StaticResourceUtil.getStaticResourceFile("/main");
         }
         return StaticResourceUtil.getStaticResourceFile("/");
     }
 
-    private boolean isLoggedIn(Request request) {
+    private boolean isLoggedIn(Request<String> request) {
         return AuthenticationManager.isAuthenticated(request);
     }
 }
