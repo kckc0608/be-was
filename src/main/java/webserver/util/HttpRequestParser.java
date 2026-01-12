@@ -93,10 +93,17 @@ public class HttpRequestParser {
             String[] queryPairs = rawFormData.split("&");
             for (String pair : queryPairs) {
                 String[] keyValue = pair.split("=");
-                if (keyValue.length != 2) {
-                    throw new IllegalArgumentException("Invalid form data key-value pair: " + pair);
+                if (keyValue.length == 1) {
+                    if (pair.startsWith("=")) {
+                        throw new IllegalArgumentException("Invalid form data key-value pair: " + pair);
+                    }
+                    formData.put(keyValue[0], "");
+                } else {
+                    if (keyValue.length != 2) {
+                        throw new IllegalArgumentException("Invalid form data key-value pair: " + pair);
+                    }
+                    formData.put(keyValue[0], keyValue[1]);
                 }
-                formData.put(keyValue[0], keyValue[1]);
             }
         }
 
