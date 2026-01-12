@@ -25,8 +25,8 @@ public class ApplicationContext {
 
     private static final Logger logger = LoggerFactory.getLogger(ApplicationContext.class);
 
-    private static Map<Class<?>, Object> container = new HashMap<>();
-    private static List<DynamicHandler> handlers = new ArrayList<>();
+    private static final Map<Class<?>, Object> container = new HashMap<>();
+    private static final List<DynamicHandler<?>> handlers = new ArrayList<>();
 
     public static <T> T getObject(Class<T> clazz) {
         T object = clazz.cast(container.get(clazz));
@@ -44,7 +44,7 @@ public class ApplicationContext {
             Object object = getObjectFromConfig(returnType);
             container.put(returnType, object);
             if (object instanceof DynamicHandler) {
-                handlers.add((DynamicHandler) object);
+                handlers.add((DynamicHandler<?>) object);
             }
         }
         getHandlers(DEFAULT_HANDLER_PACKAGE_NAME);
@@ -74,7 +74,7 @@ public class ApplicationContext {
         throw new IllegalAccessException("[ApplicationContext] failed to get " + clazz.getName() + " object.");
     }
 
-    private static void getHandlers(String handlerPackageName) throws IOException, ClassNotFoundException, NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
+    private static void getHandlers(String handlerPackageName) throws IOException, ClassNotFoundException, InvocationTargetException, InstantiationException, IllegalAccessException {
         logger.info("[ApplicationContext] Start to scan handlers from package: " + handlerPackageName);
         // @Handler 어노테이션이 붙은 클래스의 인스턴스를 생성하여 컨테이너에 저장 (컨테이너에 없다면)
         String packagePath = handlerPackageName.replace('.', '/');
@@ -93,7 +93,7 @@ public class ApplicationContext {
                     Class<?> clazz = Class.forName(className);
                     if (clazz.isAnnotationPresent(Handler.class)) {
                         logger.debug("[ApplicationContext] handler registered: {}", clazz.getName());
-                        DynamicHandler dynamicHandler = (DynamicHandler) container.getOrDefault(
+                        DynamicHandler<?> dynamicHandler = (DynamicHandler<?>) container.getOrDefault(
                                 clazz, createInstance(clazz));
                         handlers.add(dynamicHandler);
                     }
