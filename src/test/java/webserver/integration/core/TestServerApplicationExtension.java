@@ -1,6 +1,5 @@
 package webserver.integration.core;
 
-import org.junit.jupiter.api.extension.AfterAllCallback;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import webserver.WebServer;
@@ -15,7 +14,7 @@ public class TestServerApplicationExtension implements BeforeAllCallback {
     private Thread thread;
 
     @Override
-    public void beforeAll(ExtensionContext extensionContext) {
+    public void beforeAll(ExtensionContext extensionContext) throws InterruptedException {
         if (started.compareAndSet(false, true)) {
             thread = new Thread(() -> {
                 try {
@@ -27,11 +26,8 @@ public class TestServerApplicationExtension implements BeforeAllCallback {
 
             thread.setDaemon(true);
             thread.start();
+            // Application Context 에 모든 객체가 로드될 때까지 대기
+            Thread.sleep(1500);
         }
     }
-//
-//    @Override
-//    public void afterAll(ExtensionContext extensionContext) {
-//        thread.interrupt();
-//    }
 }

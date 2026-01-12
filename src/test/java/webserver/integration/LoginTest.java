@@ -1,11 +1,14 @@
 package webserver.integration;
 
-import db.Database;
+import db.UserDatabase;
+import db.UserMemoryDatabase;
 import model.User;
 import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import webserver.core.ApplicationContext;
 import webserver.fixture.HttpRequestFixture;
 import webserver.fixture.UserFixture;
 import webserver.integration.core.IntegrationTest;
@@ -26,7 +29,7 @@ public class LoginTest extends IntegrationTest {
     void postLoginSuccess() throws IOException, InterruptedException {
         // given
         User user = UserFixture.DEFAULT_USER;
-        Database.addUser(user);
+        userDatabase.addUser(user);
         HttpRequest loginRequest = HttpRequestFixture.LOGIN_REQUEST(user.getUserId(), user.getPassword());
 
         // when
@@ -55,7 +58,7 @@ public class LoginTest extends IntegrationTest {
     void postLoginFailedByWrongPassword() throws IOException, InterruptedException {
         // given
         User user = UserFixture.DEFAULT_USER;
-        Database.addUser(user);
+        userDatabase.addUser(user);
         HttpRequest loginRequest = HttpRequestFixture.LOGIN_REQUEST(user.getUserId(), "wrong_password");
 
         // when

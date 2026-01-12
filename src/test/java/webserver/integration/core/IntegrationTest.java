@@ -1,9 +1,10 @@
 package webserver.integration.core;
 
-import db.Database;
+import db.UserDatabase;
 import model.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
+import webserver.core.ApplicationContext;
 import webserver.fixture.HttpRequestFixture;
 import webserver.model.http.Cookie;
 import webserver.util.CookieParser;
@@ -16,14 +17,16 @@ import java.net.http.HttpResponse;
 @ExtendWith(TestServerApplicationExtension.class)
 public class IntegrationTest {
 
+    protected UserDatabase userDatabase;
     protected String sessionKey;
     protected HttpClient httpClient = HttpClient.newHttpClient();
 
     @BeforeEach
     void setup() throws IOException, InterruptedException {
-        Database.clear();
+        userDatabase = ApplicationContext.getObject(UserDatabase.class);
+        userDatabase.clear();
         User user = new User("test", "test", "test", "test@test.com");
-        Database.addUser(user);
+        userDatabase.addUser(user);
         HttpResponse<String> loginResponse = httpClient.send(
                 HttpRequestFixture.LOGIN_REQUEST("test", "test"),
                 HttpResponse.BodyHandlers.ofString());
