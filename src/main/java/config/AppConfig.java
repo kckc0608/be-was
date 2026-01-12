@@ -1,5 +1,7 @@
 package config;
 
+import db.H2PostDatabase;
+import db.PostDatabase;
 import exception.ExceptionHandler;
 import webserver.core.ExceptionHandlerMapper;
 import webserver.core.HandlerMapper;
@@ -22,5 +24,9 @@ public class AppConfig {
 
     public static ExceptionHandlerMapper getExceptionHandlerMapper(ExceptionHandler exceptionHandler) {
         return new ExceptionHandlerMapper(exceptionHandler);
+    }
+
+    public static PostDatabase getPostDatabase() {
+        return new H2PostDatabase();
     }
 }
