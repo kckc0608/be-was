@@ -3,9 +3,14 @@ package webserver;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import org.h2.tools.Server;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.core.ApplicationContext;
@@ -13,6 +18,9 @@ import webserver.core.ExceptionHandlerMapper;
 import webserver.core.HandlerMapper;
 import webserver.core.RequestHandler;
 
+import static webserver.constant.WebServerConstant.DATABASE_HOST;
+import static webserver.constant.WebServerConstant.DATABASE_PASSWORD;
+import static webserver.constant.WebServerConstant.DATABASE_USER;
 import static webserver.constant.WebServerConstant.DEFAULT_PORT;
 
 public class WebServer {
@@ -20,6 +28,7 @@ public class WebServer {
     private static final ExecutorService executor = Executors.newCachedThreadPool();
 
     public static void main(String args[]) throws Exception {
+        startDatabaseServer();
         int port = getPort(args);
         ApplicationContext.initContainer();
         startServer(port);
@@ -30,6 +39,24 @@ public class WebServer {
             return DEFAULT_PORT;
         }
         return Integer.parseInt(args[0]);
+    }
+
+    private static void startDatabaseServer() throws SQLException {
+        Server.createWebServer("-webPort", "8082").start();
+        try (Connection connection = DriverManager.getConnection(DATABASE_HOST, DATABASE_USER, DATABASE_PASSWORD)) {
+            initSchema(connection);
+        }
+    }
+
+    private static void initSchema(Connection connection) throws SQLException {
+        try (Statement statement = connection.createStatement()) {
+            statement.executeUpdate("""
+                CREATE TABLE IF NOT EXISTS post (
+                    post_id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                    content TEXT
+                )
+            """);
+        }
     }
 
     private static void startServer(int port) throws IOException {
