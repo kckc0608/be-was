@@ -8,6 +8,7 @@ import webserver.core.handler.Handler;
 
 import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.net.URL;
@@ -93,11 +94,22 @@ public class ApplicationContext {
                     if (clazz.isAnnotationPresent(Handler.class)) {
                         logger.debug("[ApplicationContext] handler registered: {}", clazz.getName());
                         DynamicHandler dynamicHandler = (DynamicHandler) container.getOrDefault(
-                                clazz, clazz.getConstructor().newInstance());
+                                clazz, createInstance(clazz));
                         handlers.add(dynamicHandler);
                     }
                 }
             }
         }
+    }
+
+    private static Object createInstance(Class<?> clazz) throws InvocationTargetException, InstantiationException, IllegalAccessException {
+        Constructor<?>[] constructors = clazz.getConstructors();
+        if (constructors.length == 0) {
+            throw new IllegalArgumentException("[ApplicationContext] no-argument constructor found for " + clazz.getName());
+        }
+        Constructor<?> constructor = constructors[0];
+        Object[] arguments = Arrays.stream(constructor.getParameterTypes()).map(ApplicationContext::getObject).toArray();
+
+        return constructor.newInstance(arguments);
     }
 }
