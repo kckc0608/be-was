@@ -65,6 +65,19 @@ public class LoginTest extends IntegrationTest {
         Assertions.assertThat(response.statusCode()).isEqualTo(401);
     }
 
+    @Test
+    @DisplayName("POST /user/login 으로 로그인을 시도했을 때, 아이디와 비밀번호가 모두 비어있다면 400 응답을 전송한다")
+    void postLoginFailedWhenUsernameIsNull() throws IOException, InterruptedException {
+        // given
+        HttpRequest loginRequest = HttpRequestFixture.LOGIN_REQUEST(null, null);
+
+        // when
+        HttpResponse<String> response = sendRequest(loginRequest);
+
+        // then
+        ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, LOGIN_FAILED_EMPTY_USERNAME);
+    }
+
     @Nested
     class ValidateLoginRequestUsername {
 
