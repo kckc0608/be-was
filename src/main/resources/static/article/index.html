@@ -23,7 +23,7 @@
       </header>
       <div class="page">
         <h2 class="page-title">게시글 작성</h2>
-        <form id="create-post-form" class="form">
+        <form id="create-post-form" class="form" action="/post/create" method="post">
           <div class="textfield textfield_size_m">
             <p class="title_textfield">내용</p>
             <textarea
@@ -36,65 +36,53 @@
             id="registration-btn"
             class="btn btn_contained btn_size_m"
             style="margin-top: 24px"
-            type="button"
+            type="submit"
           >
             작성 완료
           </button>
         </form>
       </div>
     </div>
+    <script>
+      document.getElementById("create-post-form").addEventListener("submit", async function (e) {
+          e.preventDefault();
 
-  <script>
-    const form = document.getElementById("create-post-form");
-    const submitBtn = document.getElementById("registration-btn");
+          const form = e.target;
+          const url = form.action || "/post/create";
+          const body = new URLSearchParams(new FormData(form)).toString();
 
-    submitBtn.addEventListener("click", async () => {
-      try {
-        const formData = new FormData(form);
-        const body = new URLSearchParams(formData).toString();
+          try {
+            const response = await fetch(url, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+              },
+              body,
+              // 기본값이 "follow"라서 굳이 안 써도 됨. 명시하고 싶으면 아래처럼.
+              redirect: "follow",
+            });
 
-        const res = await fetch("/post/create", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-          },
-          body,
-          redirect: "manual", // 302를 fetch가 자동으로 따라가지 않게
+            // 서버가 4xx/5xx면 에러 메시지 띄우기
+            if (!response.ok) {
+              const errorMessage = await response.text().catch(() => "");
+              alert(errorMessage || "게시글 등록에 실패했습니다.");
+              return;
+            }
+
+            // follow 결과로 최종 도착 URL로 이동
+            // (서버가 302로 /main 같은 데로 보내면 여기서 그 url이 잡힘)
+            if (response.redirected && response.url) {
+              window.location.assign(response.url);
+              return;
+            }
+
+            // 서버가 200 OK로 “그냥 성공”만 주는 케이스 대비 (원하는 경로로 바꿔)
+            window.location.assign("/main");
+          } catch (err) {
+            alert("서버와 통신 중 오류가 발생했습니다.");
+            console.error(err);
+          }
         });
-
-        // 302/301/303/307/308 처리: Location 따라 이동
-        if (res.status >= 300 && res.status < 400) {
-          const location = res.headers.get("Location");
-          if (!location) throw new Error("리다이렉트 Location 헤더가 없습니다.");
-          window.location.assign(location);
-          return;
-        }
-
-        // 혹시 서버가 200/201로 성공을 주는 경우도 처리
-        if (res.ok) {
-          // 필요하면 여기서 성공 후 이동할 기본 경로를 지정
-          // window.location.assign("/main");
-          return;
-        }
-
-        // 에러 응답: 텍스트/JSON 가능성 둘 다 고려해서 메시지 만들기
-        const contentType = res.headers.get("Content-Type") || "";
-        let msg = `요청 실패 (HTTP ${res.status})`;
-
-        if (contentType.includes("application/json")) {
-          const data = await res.json().catch(() => null);
-          if (data?.message) msg = data.message;
-          else if (data) msg = JSON.stringify(data);
-        } else {
-          const text = await res.text().catch(() => "");
-          if (text) msg = text;
-        }
-
-        alert(msg);
-      } catch (e) {
-        alert(e?.message || "요청 중 오류가 발생했습니다.");
-      }
-    });
-  </script>
+    </script>
   </body>
 </html>
