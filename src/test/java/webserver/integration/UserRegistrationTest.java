@@ -52,6 +52,20 @@ public class UserRegistrationTest extends IntegrationTest {
         Assertions.assertThat(response.statusCode()).isEqualTo(405);
     }
 
+    @Test
+    @DisplayName("POST /user/create 로 회원가입을 할 때 모든 필드가 비어있다면 400 에러가 발생한다")
+    void userRegistrationFailedWholeFieldEmpty() throws IOException, InterruptedException {
+        // given
+        HttpRequest request = HttpRequestFixture.USER_REGISTRATION_REQUEST(
+                null, null, null, null);
+
+        // when
+        HttpResponse<String> response = sendRequest(request);
+
+        // then
+        ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_EMPTY_USERNAME);
+    }
+
     @Nested
     class ValidateUserRegistrationRequestUsername {
 
