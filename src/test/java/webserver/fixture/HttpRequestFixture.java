@@ -11,9 +11,18 @@ import static webserver.constant.WebServerConstant.COOKIE_SESSION_KEY;
 public class HttpRequestFixture {
 
     public static HttpRequest LOGIN_REQUEST(String username, String password) {
-        String formData = "username=" + username + "&password=" + password;
+        StringBuilder formData = new StringBuilder();
+        if (username != null) {
+            formData.append("username=").append(username);
+        }
+        if (password != null) {
+            if (!formData.isEmpty()) {
+                formData.append("&");
+            }
+            formData.append("password=").append(password);
+        }
         return HttpRequest.newBuilder(URI.create(TEST_HOST + "/user/login"))
-                .POST(HttpRequest.BodyPublishers.ofString(formData))
+                .POST(HttpRequest.BodyPublishers.ofString(formData.toString()))
                 .build();
     }
 

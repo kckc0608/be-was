@@ -13,6 +13,8 @@ import webserver.util.HttpRequestParser;
 
 import java.util.Map;
 
+import static exception.ErrorCode.LOGIN_FAILED_EMPTY_PASSWORD;
+import static exception.ErrorCode.LOGIN_FAILED_EMPTY_USERNAME;
 import static webserver.constant.WebServerConstant.COOKIE_SESSION_KEY;
 import static webserver.constant.WebServerConstant.SESSION_TIMEOUT;
 import static exception.ErrorCode.LOGIN_FAILED_WRONG_PASSWORD;
@@ -29,11 +31,11 @@ public class LoginHandler extends DynamicHandler {
     @Override
     protected Response post(Request request) {
         Map<String, String> formData = HttpRequestParser.parseFormData(request.body());
+
+        validateLoginRequestForm(formData);
+
         String username = formData.get("username");
         String password = formData.get("password");
-        if (username == null) {
-            throw new IllegalArgumentException("username is required");
-        }
 
         User user = Database.findUserById(username);
         if (user == null) {
@@ -50,5 +52,16 @@ public class LoginHandler extends DynamicHandler {
         return Response.redirect(request, "/index.html")
                 .cookie(Cookie.basicCookie(COOKIE_SESSION_KEY, sessionKey, SESSION_TIMEOUT))
                 .build();
+    }
+
+    private void validateLoginRequestForm(Map<String, String> loginRequestForm) {
+        String username = loginRequestForm.get("username");
+        String password = loginRequestForm.get("password");
+        if (username == null || username.isBlank()) {
+            throw new CustomException(LOGIN_FAILED_EMPTY_USERNAME);
+        }
+        if (password == null || password.isBlank()) {
+            throw new CustomException(LOGIN_FAILED_EMPTY_PASSWORD);
+        }
     }
 }
