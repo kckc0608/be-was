@@ -1,7 +1,6 @@
 package db;
 
 import model.Post;
-import webserver.constant.WebServerConstant;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -14,7 +13,7 @@ import static webserver.constant.WebServerConstant.DATABASE_HOST;
 import static webserver.constant.WebServerConstant.DATABASE_PASSWORD;
 import static webserver.constant.WebServerConstant.DATABASE_USER;
 
-public class H2PostDatabase implements PostDatabase {
+public class PostH2Database implements PostDatabase {
 
     @Override
     public void save(Post post) {

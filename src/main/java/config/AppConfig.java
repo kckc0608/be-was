@@ -1,7 +1,9 @@
 package config;
 
-import db.H2PostDatabase;
+import db.PostH2Database;
 import db.PostDatabase;
+import db.UserDatabase;
+import db.UserMemoryDatabase;
 import exception.ExceptionHandler;
 import webserver.core.ExceptionHandlerMapper;
 import webserver.core.HandlerMapper;
@@ -27,6 +29,10 @@ public class AppConfig {
     }
 
     public static PostDatabase getPostDatabase() {
-        return new H2PostDatabase();
+        return new PostH2Database();
+    }
+
+    public static UserDatabase getUserDatabase() {
+        return new UserMemoryDatabase();
     }
 }
