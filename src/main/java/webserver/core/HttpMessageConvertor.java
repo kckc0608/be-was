@@ -14,6 +14,6 @@ public class HttpMessageConvertor<T> {
         if (bodyType.equals(Void.class)) {
             return null;
         }
-        throw new RuntimeException("[HttpMessageConvertor] unsupported body type");
+        throw new RuntimeException("[HttpMessageConvertor] unsupported body type: " + bodyType);
     }
 }
