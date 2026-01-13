@@ -40,6 +40,8 @@ public class CommentH2Database implements CommentDatabase {
                   FROM comment
                  WHERE comment.post_id = ?
             """);
+            statement.setLong(1, post.getPostId());
+
             ResultSet resultSet = statement.executeQuery();
             List<Comment> comments = new ArrayList<>();
             while (resultSet.next()) {
