@@ -1,6 +1,7 @@
 package webserver.model.http;
 
 import java.util.Map;
+import java.util.Optional;
 
 public record Request<T>(
         HttpMethod httpMethod,
@@ -8,9 +9,15 @@ public record Request<T>(
         String httpVersion,
         Map<String, String> headers,
         Map<String, String> cookies,
-        T body
+        Optional<T> body
 ) {
-    public static <T> Request<T> of(RequestLine requestLine, Map<String, String> headers, Map<String, String> cookies, T body) {
-        return new Request<>(requestLine.httpMethod(), requestLine.uri(), requestLine.httpVersion(), headers, cookies, body);
+    public static <T> Request<T> of(RequestHeader header, Optional<T> body) {
+        return new Request<>(
+                header.requestLine().httpMethod(),
+                header.requestLine().uri(),
+                header.requestLine().httpVersion(),
+                header.headers(),
+                header.cookies(),
+                body);
     }
 }

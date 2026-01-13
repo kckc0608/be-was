@@ -1,11 +1,15 @@
 package webserver.util;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import webserver.model.http.HttpMethod;
+import webserver.model.http.RequestHeader;
 import webserver.model.http.RequestLine;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.Type;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -15,17 +19,33 @@ public class HttpRequestParser {
     private static final String HEADER_SPLITTER = ":";
     private static final String COOKIE_SPLITTER = "; ";
     private static final String COOKIE_KEY_VALUE_SPLITTER = "=";
+    private static final Logger logger = LoggerFactory.getLogger(HttpRequestParser.class);
 
-    public static String parseRequestBody(InputStream in, String rawContentLength) {
+    public static RequestHeader parseRequestHeader(InputStream in) throws IOException {
+        RequestLine requestLine = HttpRequestParser.parseRequestLine(in);
+        Map<String, String> headers = HttpRequestParser.parseHeaders(in);
+        Map<String, String> cookies = HttpRequestParser.parseCookies(headers);
+
+        RequestHeader requestHeader = new RequestHeader(requestLine, headers, cookies);
+        logger.debug("[HttpRequestParser] converted request : {}", requestHeader);
+        return requestHeader;
+    }
+
+    // TODO : type 에 따라서 변환하는 로직은 HttpMessageConvertor에 작성
+    public static <T> Optional<T> parseRequestBody(InputStream in, RequestHeader header, Type bodyType) throws IOException {
+        String rawContentLength = header.headers().get("content-length");
         return parseContentLength(rawContentLength).map(length -> {
             try {
                 byte[] rawData = in.readNBytes(length);
-                return new String(rawData);
+                if (bodyType.equals(String.class)) {
+                    return (T) new String(rawData);
+                }
+                logger.info("[HttpRequestParser] converted request as T body : {} {}", rawData, bodyType.getTypeName());
+                return (T) rawData;
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-        })
-        .orElse("");
+        });
     }
 
     /**
@@ -33,7 +53,7 @@ public class HttpRequestParser {
      * @param in request line 을 읽어들일 스트림
      * @return RequestLine
      */
-    public static RequestLine parseRequestLine(InputStream in) throws IOException {
+    private static RequestLine parseRequestLine(InputStream in) throws IOException {
         String line = readLine(in);
         String[] tokens = line.split(" ");
         if (tokens.length != 3) {
@@ -52,7 +72,7 @@ public class HttpRequestParser {
      * @return header map
      * @throws IOException buffered reader 에서 발생하는 에러
      */
-    public static Map<String, String> parseHeaders(InputStream in) throws IOException {
+    private static Map<String, String> parseHeaders(InputStream in) throws IOException {
         Map<String, String> headers = new HashMap<>();
         while (true) {
             String line = readLine(in);
@@ -67,7 +87,7 @@ public class HttpRequestParser {
         return headers;
     }
 
-    public static Map<String, String> parseCookies(Map<String, String> headers) {
+    private static Map<String, String> parseCookies(Map<String, String> headers) {
         Map<String, String> cookies = new HashMap<>();
 
         String rawCookies = headers.get("cookie");

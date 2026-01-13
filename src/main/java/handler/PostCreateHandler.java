@@ -29,7 +29,8 @@ public class PostCreateHandler extends DynamicHandler<String> {
 
     @Override
     protected Response post(Request<String> request) {
-        Map<String, String> formData = HttpRequestParser.parseFormData(request.body());
+        String data = request.body().orElseThrow();
+        Map<String, String> formData = HttpRequestParser.parseFormData(data);
         validatePostCreateForm(formData);
         String content = formData.get("content");
         Post post = new Post(content);

@@ -5,21 +5,23 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.Socket;
+import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.core.handler.IHandler;
 import webserver.model.http.Request;
+import webserver.model.http.RequestHeader;
 import webserver.model.http.Response;
+import webserver.util.HttpRequestParser;
 import webserver.util.UrlParser;
 
 public class RequestHandler implements Runnable {
     private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
 
+    private final Socket connection;
     private final HandlerMapper handlerMapper;
     private final ExceptionHandlerMapper exceptionHandlerMapper;
-
-    private Socket connection;
 
     public RequestHandler(Socket connectionSocket,
                           HandlerMapper handlerMapper,
@@ -34,17 +36,19 @@ public class RequestHandler implements Runnable {
                 connection.getPort());
 
         try (InputStream in = connection.getInputStream(); OutputStream out = connection.getOutputStream()) {
-            Request request = HttpMessageConvertor.convertBytesToRequest(in);
-            Response response = process(request);
+            RequestHeader header = HttpRequestParser.parseRequestHeader(in);
+            IHandler<?> handler = handlerMapper.getHandler(UrlParser.getPath(header.requestLine().uri()));
+            Response response = process(in, handler, header);
             sendResponse(out, response);
         } catch (IOException e) {
             logger.error(e.getMessage(), e);
         }
     }
 
-    private Response process(Request request) throws IOException {
+    private <T> Response process(InputStream in, IHandler<T> handler, RequestHeader header) throws IOException {
         try {
-            IHandler handler = handlerMapper.getHandler(UrlParser.getPath(request.uri()));
+            Optional<T> convertedBody = HttpRequestParser.parseRequestBody(in, header, handler.getBodyType());
+            Request<T> request = Request.of(header, convertedBody);
             return handler.handle(request);
         } catch (Exception ex) {
             return exceptionHandlerMapper.handleException(ex);

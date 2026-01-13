@@ -3,30 +3,15 @@ package webserver.core;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.model.http.Cookie;
-import webserver.model.http.Request;
-import webserver.model.http.RequestLine;
 import webserver.model.http.Response;
-import webserver.util.HttpRequestParser;
 
 import java.io.DataOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.Map;
 
 public class HttpMessageConvertor {
 
     private static final Logger logger = LoggerFactory.getLogger(HttpMessageConvertor.class);
-
-    public static Request<?> convertBytesToRequest(InputStream in) throws IOException {
-        RequestLine requestLine = HttpRequestParser.parseRequestLine(in);
-        Map<String, String> headers = HttpRequestParser.parseHeaders(in);
-        Map<String, String> cookies = HttpRequestParser.parseCookies(headers);
-        String body = HttpRequestParser.parseRequestBody(in, headers.get("content-length"));
-
-        Request<?> request = Request.of(requestLine, headers, cookies, body);
-        logger.debug("[HttpMessageConvertor] converted request : {}", request);
-        return request;
-    }
 
     public static void convertResponseToByte(DataOutputStream dos, Response response) throws IOException {
         convertStatusLineToByte(dos, response);

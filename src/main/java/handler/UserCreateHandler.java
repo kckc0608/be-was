@@ -36,7 +36,8 @@ public class UserCreateHandler extends DynamicHandler<String> {
 
     @Override
     public Response post(Request<String> request) {
-        Map<String, String> formData = HttpRequestParser.parseFormData(request.body());
+        String data = request.body().orElseThrow();
+        Map<String, String> formData = HttpRequestParser.parseFormData(data);
 
         validateUserCreateFormData(formData);
 
