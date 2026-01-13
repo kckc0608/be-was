@@ -33,11 +33,15 @@ public class HomePageHandler extends DynamicHandler<Void> {
     @Override
     protected Response get(Request<Void> request) {
         logger.info("[HomePageHandler] Get HomePage with request {}", request);
-        List<Post> posts = postDatabase.findAll();
         String mimeType = StaticResourceUtil.convertFileExtensionToMIMEType(".html");
-        Post post = posts.isEmpty() ? null : posts.get(0);
-        String content = IndexView.render(isLoggedIn(request), post);
-        return Response.ok(request, mimeType, content.getBytes());
+        List<Post> posts = postDatabase.findAll();
+        if (posts.isEmpty()) {
+            String content = IndexView.render(isLoggedIn(request), null);
+            return Response.ok(request, mimeType, content.getBytes());
+        }
+
+        Post post = posts.get(0);
+        return Response.redirect(request, "/post?postId=" + post.getPostId()).build();
     }
 
     private boolean isLoggedIn(Request<Void> request) {
