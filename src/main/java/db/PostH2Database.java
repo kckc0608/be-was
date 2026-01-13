@@ -20,10 +20,24 @@ public class PostH2Database implements PostDatabase {
     @Override
     public void save(Post post) {
         try (Connection connection = DriverManager.getConnection(DATABASE_HOST, DATABASE_USER, DATABASE_PASSWORD)) {
-            PreparedStatement statement = connection.prepareStatement("""
-                INSERT INTO post(content) VALUES (?)
-            """);
-            statement.setString(1, post.getContent());
+            PreparedStatement statement;
+            if (post.getPostId() == null) {
+                statement = connection.prepareStatement("""
+                    INSERT INTO post(content) VALUES (?)
+                """);
+                statement.setString(1, post.getContent());
+            } else {
+                statement = connection.prepareStatement("""
+                    UPDATE post 
+                       SET content = ?,
+                           like_count = ?
+                     WHERE post_id = ?
+                """);
+                statement.setString(1, post.getContent());
+                statement.setLong(2, post.getLikeCount());
+                statement.setLong(3, post.getPostId());
+            }
+
             statement.executeUpdate();
         } catch (SQLException ex) {
             throw new RuntimeException(ex);
@@ -77,6 +91,7 @@ public class PostH2Database implements PostDatabase {
     private Post convertToPost(ResultSet resultSet) throws SQLException {
         Long postId = resultSet.getLong("post_id");
         String content = resultSet.getString("content");
-        return new Post(postId, content);
+        Long likeCount = resultSet.getLong("like_count");
+        return new Post(postId, content, likeCount);
     }
 }

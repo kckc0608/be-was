@@ -1,23 +1,45 @@
 package model;
 
+import java.time.LocalDateTime;
+
 public class Post {
     private Long postId;
     private String content;
+    private Long likeCount; // TODO : 동시성 처리
+
+    private LocalDateTime createdAt;
 
     public Post(String content) {
         this.content = content;
+        this.createdAt = LocalDateTime.now();
     }
 
-    public Post(Long postId, String content) {
+    public Post(Long postId, String content, Long likeCount) {
         this.postId = postId;
         this.content = content;
+        this.likeCount = likeCount;
     }
 
+    public void like() {
+        this.likeCount++;
+    }
+
+    /**
+     * 조회 메서드
+     */
     public Long getPostId() {
         return postId;
     }
 
     public String getContent() {
         return content;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public Long getLikeCount() {
+        return likeCount;
     }
 }

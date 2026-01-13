@@ -50,8 +50,8 @@ public class WebServer {
         return Integer.parseInt(args[1]);
     }
 
-    private static void startDatabaseServer(Integer port) throws SQLException {
-        Server.createWebServer("-webPort", port.toString()).start();
+    private static void startDatabaseServer(int port) throws SQLException {
+        Server.createWebServer("-webPort", String.valueOf(port)).start();
         try (Connection connection = DriverManager.getConnection(DATABASE_HOST, DATABASE_USER, DATABASE_PASSWORD)) {
             initSchema(connection);
         }
@@ -62,7 +62,8 @@ public class WebServer {
             statement.executeUpdate("""
                 CREATE TABLE IF NOT EXISTS post (
                     post_id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                    content TEXT
+                    content TEXT,
+                    like_count BIGINT NOT NULL DEFAULT 0
                 )
             """);
         }
