@@ -2,6 +2,7 @@ package webserver.util;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import webserver.core.HttpMessageConvertor;
 import webserver.model.http.HttpMethod;
 import webserver.model.http.RequestHeader;
 import webserver.model.http.RequestLine;
@@ -31,17 +32,13 @@ public class HttpRequestParser {
         return requestHeader;
     }
 
-    // TODO : type 에 따라서 변환하는 로직은 HttpMessageConvertor에 작성
     public static <T> Optional<T> parseRequestBody(InputStream in, RequestHeader header, Type bodyType) throws IOException {
         String rawContentLength = header.headers().get("content-length");
         return parseContentLength(rawContentLength).map(length -> {
             try {
                 byte[] rawData = in.readNBytes(length);
-                if (bodyType.equals(String.class)) {
-                    return (T) new String(rawData);
-                }
-                logger.info("[HttpRequestParser] converted request as T body : {} {}", rawData, bodyType.getTypeName());
-                return (T) rawData;
+                HttpMessageConvertor<T> convertor = new HttpMessageConvertor<>();
+                return convertor.convert(rawData, bodyType);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }

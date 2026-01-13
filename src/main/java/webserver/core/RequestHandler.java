@@ -58,7 +58,7 @@ public class RequestHandler implements Runnable {
     private void sendResponse(OutputStream outputStream, Response response) {
         try {
             DataOutputStream dos = new DataOutputStream(outputStream);
-            HttpMessageConvertor.convertResponseToByte(dos, response);
+            HttpResponseWriter.writeResponse(dos, response);
             dos.flush();
         } catch (IOException e) {
             logger.error(e.getMessage());
