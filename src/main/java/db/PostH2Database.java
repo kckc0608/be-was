@@ -7,6 +7,8 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import static webserver.constant.WebServerConstant.DATABASE_HOST;
@@ -44,9 +46,7 @@ public class PostH2Database implements PostDatabase {
                 return Optional.empty();
             }
 
-            Long postId = result.getLong("post_id");
-            String content = result.getString("content");
-            Post post = new Post(postId, content);
+            Post post = convertToPost(result);
 
             if (result.next()) {
                 throw new RuntimeException("[H2PostDatabase] there is multiple posts with id:" + id);
@@ -56,5 +56,27 @@ public class PostH2Database implements PostDatabase {
         } catch (SQLException ex) {
             throw new RuntimeException(ex);
         }
+    }
+
+    @Override
+    public List<Post> findAll() {
+        try (Connection connection = DriverManager.getConnection(DATABASE_HOST, DATABASE_USER, DATABASE_PASSWORD)) {
+            ResultSet resultSet = connection.createStatement().executeQuery("""
+                SELECT * FROM post
+            """);
+            List<Post> posts = new ArrayList<>();
+            while (resultSet.next()) {
+                posts.add(convertToPost(resultSet));
+            }
+            return posts;
+        } catch (SQLException ex) {
+            throw new RuntimeException(ex);
+        }
+    }
+
+    private Post convertToPost(ResultSet resultSet) throws SQLException {
+        Long postId = resultSet.getLong("post_id");
+        String content = resultSet.getString("content");
+        return new Post(postId, content);
     }
 }
