@@ -14,9 +14,10 @@ import org.h2.tools.Server;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.core.ApplicationContext;
+import webserver.core.AuthenticationGate;
 import webserver.core.ExceptionHandlerMapper;
 import webserver.core.HandlerMapper;
-import webserver.core.RequestHandler;
+import webserver.core.RequestProcessor;
 
 import static webserver.constant.WebServerConstant.DATABASE_HOST;
 import static webserver.constant.WebServerConstant.DATABASE_PASSWORD;
@@ -84,10 +85,11 @@ public class WebServer {
             // 클라이언트가 연결될때까지 대기한다.
             Socket connection;
             while ((connection = listenSocket.accept()) != null) {
-                executor.execute(new RequestHandler(
+                executor.execute(new RequestProcessor(
                         connection,
                         ApplicationContext.getObject(HandlerMapper.class),
-                        ApplicationContext.getObject(ExceptionHandlerMapper.class)));
+                        ApplicationContext.getObject(ExceptionHandlerMapper.class),
+                        ApplicationContext.getObject(AuthenticationGate.class)));
             }
         }
     }

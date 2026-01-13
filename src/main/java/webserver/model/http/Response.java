@@ -19,7 +19,7 @@ public class Response {
         return new Response(DEFAULT_HTTP_VERSION, statusCode, headers, body);
     }
 
-    public static Response ok(Request request, String contentType, byte[] body) {
+    public static Response ok(Request<?> request, String contentType, byte[] body) {
         HashMap<String, String> headers = new HashMap<>();
         headers.put("Content-Length", body.length + "");
         headers.put("Content-Type", contentType);
@@ -31,13 +31,13 @@ public class Response {
                 .build();
     }
 
-    public static ResponseBuilder ok(Request request) {
+    public static ResponseBuilder ok(Request<?> request) {
         return Response.builder()
                 .httpVersion(request.httpVersion())
                 .statusCode(StatusCode.OK);
     }
 
-    public static Response created(Request request, String createdPath) {
+    public static Response created(Request<?> request, String createdPath) {
         HashMap<String, String> headers = new HashMap<>();
         headers.put("Location", createdPath);
         headers.put("Content-Length", "0");
@@ -48,7 +48,7 @@ public class Response {
                 .build();
     }
 
-    public static HttpHeaderBuilder redirect(Request request, String redirectPath) {
+    public static HttpHeaderBuilder redirect(Request<?> request, String redirectPath) {
         return Response.builder()
                 .httpVersion(request.httpVersion())
                 .statusCode(StatusCode.FOUND)
@@ -57,7 +57,16 @@ public class Response {
                     .addHeader("Content-Length", "0");
     }
 
-    public static Response methodNotAllowed(Request request) {
+    public static HttpHeaderBuilder redirect(RequestHeader requestHeader, String redirectPath) {
+        return Response.builder()
+                .httpVersion(requestHeader.requestLine().httpVersion())
+                .statusCode(StatusCode.FOUND)
+                .headers()
+                .addHeader("Location", redirectPath)
+                .addHeader("Content-Length", "0");
+    }
+
+    public static Response methodNotAllowed(Request<?> request) {
         return Response.builder()
                 .httpVersion(request.httpVersion())
                 .statusCode(StatusCode.METHOD_NOT_ALLOWED)

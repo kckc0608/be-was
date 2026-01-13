@@ -7,6 +7,7 @@ import db.PostDatabase;
 import db.UserDatabase;
 import db.impl.UserMemoryDatabase;
 import exception.ExceptionHandler;
+import webserver.core.AuthenticationGate;
 import webserver.core.ExceptionHandlerMapper;
 import webserver.core.HandlerMapper;
 import webserver.core.handler.StaticResourceHandler;
@@ -29,6 +30,10 @@ public class AppConfig {
 
     public static ExceptionHandlerMapper getExceptionHandlerMapper(ExceptionHandler exceptionHandler) {
         return new ExceptionHandlerMapper(exceptionHandler);
+    }
+
+    public static AuthenticationGate getAuthenticationGate(UserDatabase userDatabase) {
+        return new AuthenticationGate(userDatabase);
     }
 
     public static PostDatabase getPostDatabase() {

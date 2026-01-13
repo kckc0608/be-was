@@ -16,18 +16,21 @@ import webserver.model.http.Response;
 import webserver.util.HttpRequestParser;
 import webserver.util.UrlParser;
 
-public class RequestHandler implements Runnable {
-    private static final Logger logger = LoggerFactory.getLogger(RequestHandler.class);
+public class RequestProcessor implements Runnable {
+    private static final Logger logger = LoggerFactory.getLogger(RequestProcessor.class);
 
     private final Socket connection;
     private final HandlerMapper handlerMapper;
     private final ExceptionHandlerMapper exceptionHandlerMapper;
+    private final AuthenticationGate authenticationGate;
 
-    public RequestHandler(Socket connectionSocket,
-                          HandlerMapper handlerMapper,
-                          ExceptionHandlerMapper exceptionHandlerMapper) {
+    public RequestProcessor(Socket connectionSocket,
+                            HandlerMapper handlerMapper,
+                            ExceptionHandlerMapper exceptionHandlerMapper,
+                            AuthenticationGate authenticationGate) {
         this.connection = connectionSocket;
         this.handlerMapper = handlerMapper;
+        this.authenticationGate = authenticationGate;
         this.exceptionHandlerMapper = exceptionHandlerMapper;
     }
 
@@ -38,7 +41,8 @@ public class RequestHandler implements Runnable {
         try (InputStream in = connection.getInputStream(); OutputStream out = connection.getOutputStream()) {
             RequestHeader header = HttpRequestParser.parseRequestHeader(in);
             IHandler<?> handler = handlerMapper.getHandler(UrlParser.getPath(header.requestLine().uri()));
-            Response response = process(in, handler, header);
+
+            Response response = authenticationGate.block(header).orElse(process(in, handler, header));
             sendResponse(out, response);
         } catch (IOException e) {
             logger.error(e.getMessage(), e);
