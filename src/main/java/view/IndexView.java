@@ -14,35 +14,6 @@ public class IndexView extends LayoutView {
       </div>
                     """;
 
-    //language=HTML
-    private static final String POST_BOTTOM_NAV = """
-        <nav class="nav">
-          <ul class="nav__menu">
-            <li class="nav__menu__item">
-              <a class="nav__menu__item__btn" href="">
-                <img
-                  class="nav__menu__item__img"
-                  src="./img/ci_chevron-left.svg"
-                />
-                이전 글
-              </a>
-            </li>
-            <li class="nav__menu__item">
-              <a class="btn btn_ghost btn_size_m" href='/comment'>댓글 작성</a>
-            </li>
-            <li class="nav__menu__item">
-              <a class="nav__menu__item__btn" href="">
-                다음 글
-                <img
-                  class="nav__menu__item__img"
-                  src="./img/ci_chevron-right.svg"
-                />
-              </a>
-            </li>
-          </ul>
-        </nav>
-        """;
-
     private IndexView() {}
 
     public static String renderEmpty(boolean isLoggedIn) {
@@ -60,7 +31,7 @@ public class IndexView extends LayoutView {
         indexPage.append(renderHeader(isLoggedIn));
         indexPage.append(renderPost(post, comments.size()));
         indexPage.append(renderComments(comments));
-        indexPage.append(POST_BOTTOM_NAV);
+        indexPage.append(renderBottomNav(post.getPostId()));
         indexPage.append(HTML_END);
         return indexPage.toString();
     }
@@ -170,6 +141,37 @@ public class IndexView extends LayoutView {
             """ + comment.getContent() + """
             </p>
           </li>
+        """;
+    }
+
+    private static String renderBottomNav(Long postId) {
+        //language=HTML
+        return """
+        <nav class="nav">
+          <ul class="nav__menu">
+            <li class="nav__menu__item">
+              <a class="nav__menu__item__btn" href="">
+                <img
+                  class="nav__menu__item__img"
+                  src="./img/ci_chevron-left.svg"
+                />
+                이전 글
+              </a>
+            </li>
+            <li class="nav__menu__item">
+              <a class="btn btn_ghost btn_size_m" href='/comment?postId=""" + postId + "'>댓글 작성</a>" + """
+            </li>
+            <li class="nav__menu__item">
+              <a class="nav__menu__item__btn" href="">
+                다음 글
+                <img
+                  class="nav__menu__item__img"
+                  src="./img/ci_chevron-right.svg"
+                />
+              </a>
+            </li>
+          </ul>
+        </nav>
         """;
     }
 }

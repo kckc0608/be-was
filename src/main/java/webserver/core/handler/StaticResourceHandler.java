@@ -6,6 +6,7 @@ import webserver.model.http.Request;
 import webserver.model.http.Response;
 import webserver.util.FileUtil;
 import webserver.util.StaticResourceUtil;
+import webserver.util.UrlParser;
 
 import java.io.File;
 
@@ -15,7 +16,8 @@ public class StaticResourceHandler extends AbstractHandler<Object> {
 
     @Override
     public Response get(Request<Object> request) {
-        File file = StaticResourceUtil.getStaticResourceFile(request.uri());
+        String path = UrlParser.getPath(request.uri());
+        File file = StaticResourceUtil.getStaticResourceFile(path);
         String contentType = StaticResourceUtil.convertFileExtensionToMIMEType(file.getName());
         byte[] body = FileUtil.getFileContent(file);
         return Response.ok(request, contentType, body);
