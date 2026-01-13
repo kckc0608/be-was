@@ -1,4 +1,4 @@
-package handler;
+package handler.post;
 
 import db.PostDatabase;
 import model.Post;
