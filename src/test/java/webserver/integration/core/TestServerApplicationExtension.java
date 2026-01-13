@@ -28,7 +28,7 @@ public class TestServerApplicationExtension implements BeforeAllCallback {
             thread.setDaemon(true);
             thread.start();
             // Application Context 에 모든 객체가 로드될 때까지 대기
-            Thread.sleep(1500);
+            Thread.sleep(3000);
         }
     }
 }

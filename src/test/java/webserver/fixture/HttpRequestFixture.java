@@ -61,6 +61,19 @@ public class HttpRequestFixture {
                 .build();
     }
 
+    public static HttpRequest AUTHENTICATED_POST_LIKE_REQUEST(Long postId, String sessionKey) {
+        return HttpRequest.newBuilder(URI.create(TEST_HOST + "/post/like?postId=" + postId))
+                .header("Cookie", COOKIE_SESSION_KEY + "=" + sessionKey)
+                .POST(HttpRequest.BodyPublishers.noBody())
+                .build();
+    }
+
+    public static HttpRequest UNAUTHENTICATED_POST_LIKE_REQUEST(Long postId) {
+        return HttpRequest.newBuilder(URI.create(TEST_HOST + "/post/like?postId=" + postId))
+                .POST(HttpRequest.BodyPublishers.noBody())
+                .build();
+    }
+
     public static HttpRequest AUTHENTICATED_REQUEST(String sessionKey, HttpMethod method, String path, HttpRequest.BodyPublisher body) {
         return HttpRequest.newBuilder(URI.create(TEST_HOST + path))
                 .header("Cookie", COOKIE_SESSION_KEY + "=" + sessionKey)
