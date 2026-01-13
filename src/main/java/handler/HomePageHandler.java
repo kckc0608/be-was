@@ -36,7 +36,7 @@ public class HomePageHandler extends DynamicHandler<Void> {
         String mimeType = StaticResourceUtil.convertFileExtensionToMIMEType(".html");
         List<Post> posts = postDatabase.findAll();
         if (posts.isEmpty()) {
-            String content = IndexView.render(isLoggedIn(request), null);
+            String content = IndexView.renderEmpty(isLoggedIn(request));
             return Response.ok(request, mimeType, content.getBytes());
         }
 

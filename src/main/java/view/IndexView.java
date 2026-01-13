@@ -1,29 +1,40 @@
 package view;
 
+import model.Comment;
 import model.Post;
+
+import java.util.List;
 
 public class IndexView extends LayoutView {
 
-    private IndexView() {}
-
-    public static String render(boolean isLoggedIn, Post post) {
-        StringBuilder indexPage = new StringBuilder();
-        indexPage.append(HTML_START);
-        indexPage.append(renderHeader(isLoggedIn));
-        indexPage.append(renderPost(post));
-        indexPage.append(HTML_END);
-        return indexPage.toString();
-    }
-
-    private static String renderPost(Post post) {
-        if (post == null) {
-            //language=HTML
-            return """
+    //language=HTML
+    private static final String NO_POST = """
       <div class="wrapper">
         포스트가 존재하지 않습니다.
       </div>
                     """;
-        }
+
+    private IndexView() {}
+
+    public static String renderEmpty(boolean isLoggedIn) {
+        StringBuilder indexPage = new StringBuilder();
+        indexPage.append(HTML_START);
+        indexPage.append(renderHeader(isLoggedIn));
+        indexPage.append(NO_POST);
+        indexPage.append(HTML_END);
+        return indexPage.toString();
+    }
+
+    public static String render(boolean isLoggedIn, Post post, List<Comment> comments) {
+        StringBuilder indexPage = new StringBuilder();
+        indexPage.append(HTML_START);
+        indexPage.append(renderHeader(isLoggedIn));
+        indexPage.append(renderPost(post, comments.size()));
+        indexPage.append(HTML_END);
+        return indexPage.toString();
+    }
+
+    private static String renderPost(Post post, int commentsCount) {
         StringBuilder postArea = new StringBuilder();
         //language=HTML
         String postAreaStart = """
@@ -55,6 +66,13 @@ public class IndexView extends LayoutView {
                   <img src="./img/comment.svg" />
                 </button>
               </li>
+              <li>
+                <div class="like-count">
+                  """
+                + commentsCount +
+                  """
+                </div>
+              </li>
             </ul>
             <button class="post__menu__btn">
               <img src="./img/bookMark.svg" />
@@ -78,70 +96,49 @@ public class IndexView extends LayoutView {
         //language=HTML
         String postAreaEnd = """
           </p>
-        </div>
-        <ul class="comment">
-          <li class="comment__item">
-            <div class="comment__item__user">
-              <img class="comment__item__user__img" />
-              <p class="comment__item__user__nickname">account</p>
-            </div>
-            <p class="comment__item__article">
-              군인 또는 군무원이 아닌 국민은 대한민국의 영역안에서는 중대한
-              군사상 기밀·초병·초소·유독음식물공급·포로·군용물에 관한 죄중
-              법률이 정한 경우와 비상계엄이 선포된 경우를 제외하고는 군사법원의
-              재판을 받지 아니한다.
-            </p>
-          </li>
-          <li class="comment__item">
-            <div class="comment__item__user">
-              <img class="comment__item__user__img" />
-              <p class="comment__item__user__nickname">account</p>
-            </div>
-            <p class="comment__item__article">
-              대통령의 임기연장 또는 중임변경을 위한 헌법개정은 그 헌법개정 제안
-              당시의 대통령에 대하여는 효력이 없다. 민주평화통일자문회의의
-              조직·직무범위 기타 필요한 사항은 법률로 정한다.
-            </p>
-          </li>
-          <li class="comment__item">
-            <div class="comment__item__user">
-              <img class="comment__item__user__img" />
-              <p class="comment__item__user__nickname">account</p>
-            </div>
-            <p class="comment__item__article">
-              민주평화통일자문회의의 조직·직무범위 기타 필요한 사항은 법률로
-              정한다.
-            </p>
-          </li>
-          <li class="comment__item hidden">
-            <div class="comment__item__user">
-              <img class="comment__item__user__img" />
-              <p class="comment__item__user__nickname">account</p>
-            </div>
-            <p class="comment__item__article">Comment 1</p>
-          </li>
-          <li class="comment__item hidden">
-            <div class="comment__item__user">
-              <img class="comment__item__user__img" />
-              <p class="comment__item__user__nickname">account</p>
-            </div>
-            <p class="comment__item__article">Comment 2</p>
-          </li>
-          <li class="comment__item hidden">
-            <div class="comment__item__user">
-              <img class="comment__item__user__img" />
-              <p class="comment__item__user__nickname">account</p>
-            </div>
-            <p class="comment__item__article">Comment 3</p>
-          </li>
-          <button id="show-all-btn" class="btn btn_ghost btn_size_m">
-            모든 댓글 보기(3개)
-          </button>
-        </ul>""";
+        </div>""";
 
         postArea.append(postAreaStart);
         postArea.append(content);
         postArea.append(postAreaEnd);
         return postArea.toString();
+    }
+
+    private String renderComments(List<Comment> comments) {
+        //language=HTML
+        StringBuilder commentArea = new StringBuilder("""
+        <ul class="comment">
+        """);
+        for (int i = 0; i < comments.size(); i++) {
+            String commentHtml = convertCommentToHtml(comments.get(i), i > 2);
+            commentArea.append(commentHtml);
+        }
+        //language=HTML
+        String commentAreaEnd = """
+          <button id="show-all-btn" class="btn btn_ghost btn_size_m">
+            모든 댓글 보기(""" + comments.size() + "개)" + """
+          </button>
+        </ul>""";
+        if (comments.size() > 3) {
+            commentArea.append(commentAreaEnd);
+        }
+        return commentArea.toString();
+    }
+
+    private String convertCommentToHtml(Comment comment, boolean isHidden) {
+        //language=HTML
+        return """
+          <li class="comment__item """
+               + (isHidden ? "hidden" : "") + """
+          ">
+            <div class="comment__item__user">
+              <img class="comment__item__user__img" />
+              <p class="comment__item__user__nickname">account</p>
+            </div>
+            <p class="comment__item__article">
+            """ + comment.getContent() + """
+            </p>
+          </li>
+        """;
     }
 }
