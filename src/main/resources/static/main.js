@@ -32,3 +32,48 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+// URL 에서 postId 읽기
+// 예: /post/view?postId=123
+const params = new URLSearchParams(window.location.search);
+const postId = params.get("postId");
+
+// 좋아요 버튼 찾기
+const likeButton = document.querySelector(
+    ".post__menu__personal .post__menu__btn"
+);
+
+if (likeButton) {
+    likeButton.addEventListener("click", async (e) => {
+        e.preventDefault();
+
+        if (!postId) {
+            alert("postId를 찾을 수 없습니다.");
+            return;
+        }
+
+        try {
+            const response = await fetch(`/post/like?postId=${postId}`, {
+                method: "POST"
+            });
+
+            if (!response.ok) {
+                const text = await response.text();
+                alert("좋아요 실패: " + text);
+                return;
+            }
+
+            // 서버가 JSON 반환한다고 가정
+            const result = await response.text();
+
+            // 예: { liked: true, likeCount: 12 }
+            console.log(result);
+
+            // 좋아요 수 표시가 있다면 여기서 갱신 가능
+            document.querySelector(".like-count").textContent = result;
+        } catch (err) {
+            console.error(err);
+            alert("네트워크 오류");
+        }
+    });
+}

@@ -6,6 +6,7 @@ import webserver.core.handler.DynamicHandler;
 import webserver.core.handler.Handler;
 import webserver.model.http.Request;
 import webserver.model.http.Response;
+import webserver.util.StaticResourceUtil;
 import webserver.util.UrlParser;
 
 import java.util.Map;
@@ -32,6 +33,8 @@ public class PostLikeHandler extends DynamicHandler<Void> {
         Post post = postDatabase.findById(postId).orElseThrow(); // TODO : Exception
         post.like();
         postDatabase.save(post);
-        return Response.ok(request).build();
+
+        String mimeType = StaticResourceUtil.convertFileExtensionToMIMEType(".txt");
+        return Response.ok(request, mimeType, post.getLikeCount().toString().getBytes());
     }
 }

@@ -44,6 +44,11 @@ public class IndexView extends LayoutView {
                 </button>
               </li>
               <li>
+                <div class="like-count">
+                  0
+                </div>
+              </li>
+              <li>
                 <button class="post__menu__btn">
                   <img src="./img/comment.svg" />
                 </button>
