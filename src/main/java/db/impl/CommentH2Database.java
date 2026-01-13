@@ -1,5 +1,6 @@
-package db;
+package db.impl;
 
+import db.CommentDatabase;
 import model.Comment;
 import model.Post;
 

@@ -1,5 +1,6 @@
-package db;
+package db.impl;
 
+import db.UserDatabase;
 import model.User;
 
 import java.util.Collection;

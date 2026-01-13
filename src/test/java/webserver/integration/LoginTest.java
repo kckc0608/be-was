@@ -1,14 +1,10 @@
 package webserver.integration;
 
-import db.UserDatabase;
-import db.UserMemoryDatabase;
 import model.User;
 import org.assertj.core.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import webserver.core.ApplicationContext;
 import webserver.fixture.HttpRequestFixture;
 import webserver.fixture.UserFixture;
 import webserver.integration.core.IntegrationTest;

@@ -1,5 +1,6 @@
-package db;
+package db.impl;
 
+import db.PostDatabase;
 import model.Post;
 
 import java.sql.Connection;

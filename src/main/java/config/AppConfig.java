@@ -1,11 +1,11 @@
 package config;
 
 import db.CommentDatabase;
-import db.CommentH2Database;
-import db.PostH2Database;
+import db.impl.CommentH2Database;
+import db.impl.PostH2Database;
 import db.PostDatabase;
 import db.UserDatabase;
-import db.UserMemoryDatabase;
+import db.impl.UserMemoryDatabase;
 import exception.ExceptionHandler;
 import webserver.core.ExceptionHandlerMapper;
 import webserver.core.HandlerMapper;
