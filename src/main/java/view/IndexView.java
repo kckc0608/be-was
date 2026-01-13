@@ -4,6 +4,8 @@ import model.Post;
 
 public class IndexView extends LayoutView {
 
+    private IndexView() {}
+
     public static String render(boolean isLoggedIn, Post post) {
         StringBuilder indexPage = new StringBuilder();
         indexPage.append(HTML_START);
@@ -14,6 +16,14 @@ public class IndexView extends LayoutView {
     }
 
     private static String renderPost(Post post) {
+        if (post == null) {
+            //language=HTML
+            return """
+      <div class="wrapper">
+        포스트가 존재하지 않습니다.
+      </div>
+                    """;
+        }
         StringBuilder postArea = new StringBuilder();
         //language=HTML
         String postAreaStart = """

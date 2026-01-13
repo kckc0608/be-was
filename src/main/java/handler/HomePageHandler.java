@@ -10,10 +10,8 @@ import webserver.core.handler.DynamicHandler;
 import webserver.core.handler.Handler;
 import webserver.model.http.Request;
 import webserver.model.http.Response;
-import webserver.util.FileUtil;
 import webserver.util.StaticResourceUtil;
 
-import java.io.File;
 import java.util.List;
 
 @Handler
@@ -37,11 +35,8 @@ public class HomePageHandler extends DynamicHandler<Void> {
         logger.info("[HomePageHandler] Get HomePage with request {}", request);
         List<Post> posts = postDatabase.findAll();
         String mimeType = StaticResourceUtil.convertFileExtensionToMIMEType(".html");
-        if (posts.isEmpty()) {
-            // TODO : 빈 페이지 화면 보여주기
-            posts.add(new Post("post가 없습니다."));
-        }
-        String content = IndexView.render(isLoggedIn(request), posts.get(0));
+        Post post = posts.isEmpty() ? null : posts.get(0);
+        String content = IndexView.render(isLoggedIn(request), post);
         return Response.ok(request, mimeType, content.getBytes());
     }
 
