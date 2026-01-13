@@ -1,5 +1,7 @@
 package config;
 
+import db.CommentDatabase;
+import db.CommentH2Database;
 import db.PostH2Database;
 import db.PostDatabase;
 import db.UserDatabase;
@@ -35,5 +37,9 @@ public class AppConfig {
 
     public static UserDatabase getUserDatabase() {
         return new UserMemoryDatabase();
+    }
+
+    public static CommentDatabase getCommentDatabase() {
+        return new CommentH2Database();
     }
 }

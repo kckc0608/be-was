@@ -7,8 +7,9 @@ public class Comment {
     private LocalDateTime createdAt;
     private Long postId;
 
-    public Comment(String content) {
+    public Comment(String content, Long postId) {
         this.content = content;
+        this.postId = postId;
         this.createdAt = LocalDateTime.now();
     }
 
@@ -16,7 +17,7 @@ public class Comment {
         return content;
     }
 
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
+    public Long getPostId() {
+        return postId;
     }
 }
