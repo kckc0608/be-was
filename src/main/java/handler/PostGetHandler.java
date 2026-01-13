@@ -32,6 +32,7 @@ public class PostGetHandler extends DynamicHandler<Void> {
         Map<String, String> queryString = UrlParser.getParams(request.uri());
         Long postId = Long.parseLong(queryString.get("postId"));
         Post post = postDatabase.findById(postId).orElseThrow(); // TODO : exception
+
         String mimeType = StaticResourceUtil.convertFileExtensionToMIMEType(".html");
         String content = IndexView.render(isLoggedIn(request), post);
         return Response.ok(request, mimeType, content.getBytes());

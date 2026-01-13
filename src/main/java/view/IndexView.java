@@ -45,7 +45,9 @@ public class IndexView extends LayoutView {
               </li>
               <li>
                 <div class="like-count">
-                  0
+                """
+                + post.getLikeCount() +
+                """
                 </div>
               </li>
               <li>
