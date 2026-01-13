@@ -36,7 +36,6 @@ public class LoginHandler extends DynamicHandler<String> {
 
     @Override
     protected Response post(Request<String> request) {
-        System.out.println(request.body().get().getClass().getName());
         String data = request.body().orElseThrow();
         Map<String, String> formData = HttpRequestParser.parseFormData(data);
 

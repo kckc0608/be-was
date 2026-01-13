@@ -11,6 +11,7 @@ import webserver.core.handler.StaticResourceHandler;
 
 public class AppConfig {
 
+    // TODO : 웹서버의 코어 객체를 등록하는 메서드는 웹서버 내부로 분리하도록 수정
     public static StaticResourceHandler getStaticResourceHandler() {
         return new StaticResourceHandler();
     }
