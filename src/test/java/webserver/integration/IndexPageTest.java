@@ -14,7 +14,7 @@ import java.net.http.HttpResponse;
 
 import static webserver.common.TestConstant.TEST_HOST;
 
-public class StaticResourceTest extends IntegrationTest {
+public class IndexPageTest extends IntegrationTest {
 
     @Test
     @DisplayName("/index.html 을 조회한다")
@@ -28,7 +28,6 @@ public class StaticResourceTest extends IntegrationTest {
 
         // then
         Assertions.assertThat(response.statusCode()).isEqualTo(200);
-        // TODO : 하드코딩된 포스트 객체를 삭제하고 빈 페이지 내용에 맞춰 보여주기
-        Assertions.assertThat(response.body()).isEqualTo(IndexView.render(false, new Post("post가 없습니다.")));
+        Assertions.assertThat(response.body()).isEqualTo(IndexView.render(false, null));
     }
 }

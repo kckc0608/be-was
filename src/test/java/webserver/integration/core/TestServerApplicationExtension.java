@@ -6,6 +6,7 @@ import webserver.WebServer;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import static webserver.common.TestConstant.TEST_DB_PORT;
 import static webserver.common.TestConstant.TEST_PORT;
 
 public class TestServerApplicationExtension implements BeforeAllCallback {
@@ -18,7 +19,7 @@ public class TestServerApplicationExtension implements BeforeAllCallback {
         if (started.compareAndSet(false, true)) {
             thread = new Thread(() -> {
                 try {
-                    WebServer.main(new String[]{TEST_PORT.toString()});
+                    WebServer.main(new String[]{TEST_PORT.toString(), TEST_DB_PORT.toString()});
                 } catch (Exception e) {
                     throw new RuntimeException(e);
                 }

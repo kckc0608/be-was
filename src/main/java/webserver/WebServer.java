@@ -21,6 +21,7 @@ import webserver.core.RequestHandler;
 import static webserver.constant.WebServerConstant.DATABASE_HOST;
 import static webserver.constant.WebServerConstant.DATABASE_PASSWORD;
 import static webserver.constant.WebServerConstant.DATABASE_USER;
+import static webserver.constant.WebServerConstant.DEFAULT_DB_PORT;
 import static webserver.constant.WebServerConstant.DEFAULT_PORT;
 
 public class WebServer {
@@ -28,21 +29,29 @@ public class WebServer {
     private static final ExecutorService executor = Executors.newCachedThreadPool();
 
     public static void main(String args[]) throws Exception {
-        startDatabaseServer();
-        int port = getPort(args);
+        int serverPort = getServerPort(args);
+        int databasePort = getDatabasePrt(args);
+        startDatabaseServer(databasePort);
         ApplicationContext.initContainer();
-        startServer(port);
+        startServer(serverPort);
     }
 
-    private static int getPort(String args[]) {
+    private static int getServerPort(String args[]) {
         if (args == null || args.length == 0) {
             return DEFAULT_PORT;
         }
         return Integer.parseInt(args[0]);
     }
 
-    private static void startDatabaseServer() throws SQLException {
-        Server.createWebServer("-webPort", "8082").start();
+    private static int getDatabasePrt(String args[]) {
+        if (args == null || args.length < 2) {
+            return DEFAULT_DB_PORT;
+        }
+        return Integer.parseInt(args[1]);
+    }
+
+    private static void startDatabaseServer(Integer port) throws SQLException {
+        Server.createWebServer("-webPort", port.toString()).start();
         try (Connection connection = DriverManager.getConnection(DATABASE_HOST, DATABASE_USER, DATABASE_PASSWORD)) {
             initSchema(connection);
         }
