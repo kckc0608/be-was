@@ -6,16 +6,13 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import view.IndexView;
 import webserver.integration.core.IntegrationTest;
-import webserver.util.FileUtil;
 
-import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
 import static webserver.common.TestConstant.TEST_HOST;
-import static webserver.constant.WebServerConstant.STATIC_RESOURCE_PATH;
 
 public class StaticResourceTest extends IntegrationTest {
 

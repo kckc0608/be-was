@@ -12,6 +12,7 @@ public class LayoutView {
     <link href="./reset.css" rel="stylesheet" />
     <link href="./global.css" rel="stylesheet" />
     <link href="./main.css" rel="stylesheet" />
+    <script src="/main.js" defer></script>
   </head>
   <body>
     <div class="container">
