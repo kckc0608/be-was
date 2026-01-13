@@ -1,6 +1,8 @@
-package handler.post;
+package handler;
 
+import db.CommentDatabase;
 import db.PostDatabase;
+import model.Comment;
 import model.Post;
 import view.IndexView;
 import webserver.auth.AuthenticationManager;
@@ -11,15 +13,18 @@ import webserver.model.http.Response;
 import webserver.util.StaticResourceUtil;
 import webserver.util.UrlParser;
 
+import java.util.List;
 import java.util.Map;
 
 @Handler
 public class PostGetHandler extends DynamicHandler<Void> {
 
     private final PostDatabase postDatabase;
+    private final CommentDatabase commentDatabase;
 
-    public PostGetHandler(PostDatabase postDatabase) {
+    public PostGetHandler(PostDatabase postDatabase, CommentDatabase commentDatabase) {
         this.postDatabase = postDatabase;
+        this.commentDatabase = commentDatabase;
     }
 
     @Override
@@ -32,9 +37,10 @@ public class PostGetHandler extends DynamicHandler<Void> {
         Map<String, String> queryString = UrlParser.getParams(request.uri());
         Long postId = Long.parseLong(queryString.get("postId"));
         Post post = postDatabase.findById(postId).orElseThrow(); // TODO : exception
+        List<Comment> comments = commentDatabase.findAllByPost(post);
 
         String mimeType = StaticResourceUtil.convertFileExtensionToMIMEType(".html");
-        String content = IndexView.render(isLoggedIn(request), post);
+        String content = IndexView.render(isLoggedIn(request), post, comments);
         return Response.ok(request, mimeType, content.getBytes());
     }
 
