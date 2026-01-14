@@ -35,6 +35,7 @@ public class PostCreateHandler extends DynamicHandler<MultipartForm> {
         validatePostCreateForm(parts);
 
         String content = new String(parts.get("content").data());
+
         Post post = new Post(content);
         postDatabase.save(post);
         return Response.redirect(request, "/index.html").build();

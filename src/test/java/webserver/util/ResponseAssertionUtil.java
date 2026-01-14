@@ -2,6 +2,7 @@ package webserver.util;
 
 import exception.ErrorCode;
 import org.assertj.core.api.Assertions;
+import util.FileUtil;
 import webserver.model.http.response.Cookie;
 
 import java.io.File;

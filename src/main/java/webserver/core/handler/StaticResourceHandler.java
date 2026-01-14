@@ -4,7 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.model.http.request.Request;
 import webserver.model.http.response.Response;
-import webserver.util.FileUtil;
+import util.FileUtil;
 import webserver.util.StaticResourceUtil;
 import webserver.util.UrlParser;
 

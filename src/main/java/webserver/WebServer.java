@@ -25,7 +25,7 @@ import webserver.core.AuthenticationGate;
 import webserver.core.ExceptionHandlerMapper;
 import webserver.core.HandlerMapper;
 import webserver.core.RequestProcessor;
-import webserver.util.FileUtil;
+import util.FileUtil;
 
 import static webserver.constant.WebServerConstant.DATABASE_HOST;
 import static webserver.constant.WebServerConstant.DATABASE_PASSWORD;

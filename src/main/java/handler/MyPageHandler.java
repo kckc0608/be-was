@@ -5,7 +5,7 @@ import webserver.core.handler.DynamicHandler;
 import webserver.core.handler.Handler;
 import webserver.model.http.request.Request;
 import webserver.model.http.response.Response;
-import webserver.util.FileUtil;
+import util.FileUtil;
 import webserver.util.StaticResourceUtil;
 
 import java.io.File;
