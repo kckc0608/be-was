@@ -12,12 +12,11 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Type;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class HttpRequestParser {
 
@@ -89,11 +88,11 @@ public class HttpRequestParser {
         return headers;
     }
 
-    public static List<HttpHeader> parseHeaders(String rawHeader) {
+    public static Map<String, HttpHeader> parseHeaders(String rawHeader) {
         return Arrays.stream(rawHeader.split(HEADER_LINE_SPLITTER)).map(header -> {
             Map.Entry<String, String> headerEntry = parseHeaderEntry(header);
             return parseHeaderValue(headerEntry.getKey(), headerEntry.getValue());
-        }).toList();
+        }).collect(Collectors.toMap(HttpHeader::name, headerEntry -> headerEntry));
     }
 
     private static Map<String, String> parseCookies(Map<String, String> headers) {
@@ -123,7 +122,7 @@ public class HttpRequestParser {
             for (String pair : queryPairs) {
                 String[] keyValue = pair.split("=");
                 if (keyValue.length == 1) {
-                    if (pair.startsWith("=")) {
+                    if (pair.startsWith("=")) { // TODO : header value 에 = 가 들어올 수 있음.
                         throw new IllegalArgumentException("Invalid form data key-value pair: " + pair);
                     }
                     formData.put(keyValue[0], "");
@@ -150,7 +149,7 @@ public class HttpRequestParser {
         Map<String, String> params = new HashMap<>();
         for (int i = 1; i < tokens.length; i++) {
             String token = tokens[i];
-            String[] parameterTokens = tokens[i].split("=");
+            String[] parameterTokens = tokens[i].split("="); // TODO : header value 에 = 가 들어올 수 있음.
             if (parameterTokens.length != 2) {
                 throw new IllegalArgumentException("[HttpRequestParser] Invalid request header param value: " + token);
             }

@@ -9,12 +9,12 @@ public record MultipartForm(
         Map<String, Part> parts
 ) {
     public record Part(
-            List<HttpHeader> headers,
+            Map<String, HttpHeader> headers,
             String name,
             String fileName,
             byte[] data
     ) {
-        public static Part of(List<HttpHeader> headers, String name, String fileName, byte[] data) {
+        public static Part of(Map<String, HttpHeader> headers, String name, String fileName, byte[] data) {
             return new Part(headers, name, fileName, data);
         }
     }

@@ -6,10 +6,12 @@ import webserver.model.http.HttpHeader;
 import webserver.model.http.request.MultipartForm;
 import webserver.util.HttpRequestParser;
 
-import java.net.http.HttpHeaders;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * multipart parsing RFC 7578 - <a href="https://datatracker.ietf.org/doc/html/rfc7578">link</a>
@@ -31,7 +33,28 @@ public class MultipartFormMessageConvertor implements MessageConvertor<Multipart
         List<MultipartForm.Part> rawParts = parseRawParts(body).stream()
                 .map(this::parsePart).toList();
 
-        return null;
+        Map<String, MultipartForm.Part> parts = new HashMap<>();
+        for (MultipartForm.Part part : rawParts) {
+            // TODO : 대소문자 구분이 필요 없도록 헤더 enum 으로 빼기
+            HttpHeader contentDispositionHeader = part.headers().get("content-disposition");
+            if (contentDispositionHeader == null) {
+                throw new RuntimeException("[MultipartFormMessageConvertor] Content-Disposition header not exists");
+            }
+            if (!contentDispositionHeader.value().equals("form-data")) {
+                throw new RuntimeException("[MultipartFormMessageConvertor] Content-Disposition header value must be form-data");
+            }
+
+            String name = contentDispositionHeader.params().get("name");
+            if (name == null) {
+                throw new RuntimeException("[MultipartFormMessageConvertor] Content-Disposition header value must have 'name' parameter");
+            }
+            if (name.startsWith("\"")  && name.endsWith("\"")) {
+                name = name.substring(1, name.length() - 1);
+            }
+
+            parts.put(name, part);
+        }
+        return new MultipartForm(parts);
     }
 
     private List<byte[]> parseRawParts(byte[] body) {
@@ -84,8 +107,7 @@ public class MultipartFormMessageConvertor implements MessageConvertor<Multipart
                     byte[] partHeader = Arrays.copyOfRange(rawPart, 0, endIdx);
                     byte[] partBody = Arrays.copyOfRange(rawPart, i+1, rawPart.length-1);
                     logger.debug("header: {}", new String(partHeader));
-                    logger.debug("body: {}", new String(partBody));
-                    List<HttpHeader> headers = HttpRequestParser.parseHeaders(new String(partHeader));
+                    Map<String, HttpHeader> headers = HttpRequestParser.parseHeaders(new String(partHeader));
                     // TODO : header 에서 꺼내서 name, filename 채우거나, 그냥 header body 만 받게 수정하기
                     return MultipartForm.Part.of(headers, null, null, partBody);
                 }
