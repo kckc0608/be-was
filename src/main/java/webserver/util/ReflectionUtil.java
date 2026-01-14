@@ -19,7 +19,9 @@ public class ReflectionUtil {
             throw new IllegalArgumentException("[ReflectionUtil] because of multiple constructor, cannot choose for " + clazz.getName());
         }
         Constructor<?> constructor = constructors[0];
-        Object[] arguments = Arrays.stream(constructor.getParameterTypes()).map(ApplicationContext::getObject).toArray();
+        Object[] arguments = Arrays.stream(constructor.getParameterTypes())
+                .map(ApplicationContext::getObjectFromContainer)
+                .toArray();
 
         return constructor.newInstance(arguments);
     }

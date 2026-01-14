@@ -1,6 +1,5 @@
 package webserver.core;
 
-import config.AppConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.core.handler.DynamicHandler;
@@ -9,7 +8,6 @@ import webserver.util.ReflectionUtil;
 
 import java.io.File;
 import java.io.IOException;
-import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.net.URL;
@@ -29,7 +27,7 @@ public class ApplicationContext {
     private static final Map<Class<?>, Object> container = new HashMap<>();
     private static final List<DynamicHandler<?>> handlers = new ArrayList<>();
 
-    public static <T> T getObject(Class<T> clazz) {
+    public static <T> T getObjectFromContainer(Class<T> clazz) {
         T object = clazz.cast(container.get(clazz));
         if (object == null) {
             throw new RuntimeException("[ApplicationContext] failed to get " + clazz.getName() + " object.");
@@ -37,31 +35,29 @@ public class ApplicationContext {
         return object;
     }
 
-    // TODO : AppConfig 에 직접적으로 의존하고 있는데, Config 도 자동으로 찾아서 가져오도록 만들기
-    public static void initContainer() throws InvocationTargetException, IllegalAccessException, IOException, ClassNotFoundException, NoSuchMethodException, InstantiationException {
-        // java reflection 으로 AppConfig.java 의 모든 메서드 호출
-        for (Method method : AppConfig.class.getDeclaredMethods()) {
+    public static void initContainer(Class<?> configClass) throws InvocationTargetException, IllegalAccessException, IOException, ClassNotFoundException, InstantiationException {
+        for (Method method : configClass.getDeclaredMethods()) {
             Class<?> returnType = method.getReturnType();
-            Object object = getObjectFromConfig(returnType);
+            Object object = getObjectFromConfig(configClass, returnType);
             container.put(returnType, object);
             if (object instanceof DynamicHandler) {
                 handlers.add((DynamicHandler<?>) object);
             }
         }
         getHandlers(DEFAULT_HANDLER_PACKAGE_NAME);
-        HandlerMapper handlerMapper = getObject(HandlerMapper.class);
+        HandlerMapper handlerMapper = getObjectFromContainer(HandlerMapper.class);
         handlerMapper.initMappingTable(handlers);
     }
 
-    private static <T> T getObjectFromConfig(Class<T> clazz) throws InvocationTargetException, IllegalAccessException {
-        for (Method method : AppConfig.class.getDeclaredMethods()) {
+    private static <T> T getObjectFromConfig(Class<?> configClass, Class<T> clazz) throws InvocationTargetException, IllegalAccessException {
+        for (Method method : configClass.getDeclaredMethods()) {
             if (method.getReturnType().equals(clazz)) {
                 Object[] arguments = Arrays.stream(method.getParameterTypes()).map(parameterClass ->
                 {
                     try {
                         Object argument = container.get(parameterClass);
                         if (argument == null) {
-                            argument = getObjectFromConfig(parameterClass);
+                            argument = getObjectFromConfig(configClass, parameterClass);
                             container.put(parameterClass, argument);
                         }
                         return argument;

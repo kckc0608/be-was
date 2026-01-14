@@ -10,6 +10,7 @@ import java.sql.Statement;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import config.AppConfig;
 import org.h2.tools.Server;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,7 +34,8 @@ public class WebServer {
         int serverPort = getServerPort(args);
         int databasePort = getDatabasePrt(args);
         startDatabaseServer(databasePort);
-        ApplicationContext.initContainer();
+        // TODO : AppConfig 에 직접적으로 의존하고 있는데, Config 도 자동으로 찾아서 가져오도록 만들기
+        ApplicationContext.initContainer(AppConfig.class);
         startServer(serverPort);
     }
 
@@ -87,9 +89,9 @@ public class WebServer {
             while ((connection = listenSocket.accept()) != null) {
                 executor.execute(new RequestProcessor(
                         connection,
-                        ApplicationContext.getObject(HandlerMapper.class),
-                        ApplicationContext.getObject(ExceptionHandlerMapper.class),
-                        ApplicationContext.getObject(AuthenticationGate.class)));
+                        ApplicationContext.getObjectFromContainer(HandlerMapper.class),
+                        ApplicationContext.getObjectFromContainer(ExceptionHandlerMapper.class),
+                        ApplicationContext.getObjectFromContainer(AuthenticationGate.class)));
             }
         }
     }

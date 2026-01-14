@@ -23,7 +23,7 @@ public class IntegrationTest {
 
     @BeforeEach
     void setup() throws IOException, InterruptedException {
-        userDatabase = ApplicationContext.getObject(UserDatabase.class);
+        userDatabase = ApplicationContext.getObjectFromContainer(UserDatabase.class);
         userDatabase.clear();
         User user = new User("test", "test", "test", "test@test.com");
         userDatabase.addUser(user);
