@@ -5,6 +5,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.core.handler.DynamicHandler;
 import webserver.core.handler.Handler;
+import webserver.util.ReflectionUtil;
 
 import java.io.File;
 import java.io.IOException;
@@ -92,24 +93,13 @@ public class ApplicationContext {
                     String className = handlerPackageName + "." + handlerClassFile.getName().replace(".class", "");
                     Class<?> clazz = Class.forName(className);
                     if (clazz.isAnnotationPresent(Handler.class)) {
-                        logger.debug("[ApplicationContext] handler registered: {}", clazz.getName());
                         DynamicHandler<?> dynamicHandler = (DynamicHandler<?>) container.getOrDefault(
-                                clazz, createInstance(clazz));
+                                clazz, ReflectionUtil.createInstance(clazz));
                         handlers.add(dynamicHandler);
+                        logger.debug("[ApplicationContext] handler registered: {}", clazz.getName());
                     }
                 }
             }
         }
-    }
-
-    private static Object createInstance(Class<?> clazz) throws InvocationTargetException, InstantiationException, IllegalAccessException {
-        Constructor<?>[] constructors = clazz.getConstructors();
-        if (constructors.length == 0) {
-            throw new IllegalArgumentException("[ApplicationContext] no-argument constructor found for " + clazz.getName());
-        }
-        Constructor<?> constructor = constructors[0];
-        Object[] arguments = Arrays.stream(constructor.getParameterTypes()).map(ApplicationContext::getObject).toArray();
-
-        return constructor.newInstance(arguments);
     }
 }
