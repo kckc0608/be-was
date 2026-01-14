@@ -3,6 +3,7 @@ package webserver.util;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.core.HttpMessageConvertor;
+import webserver.model.http.HttpHeader;
 import webserver.model.http.HttpMethod;
 import webserver.model.http.request.RequestHeader;
 import webserver.model.http.request.RequestLine;
@@ -11,6 +12,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Type;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -38,7 +40,7 @@ public class HttpRequestParser {
             try {
                 byte[] rawData = in.readNBytes(length);
                 HttpMessageConvertor<T> convertor = new HttpMessageConvertor<>();
-                return convertor.convert(rawData, bodyType);
+                return convertor.convert(header, rawData, bodyType);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -125,6 +127,26 @@ public class HttpRequestParser {
         }
 
         return formData;
+    }
+
+    // TODO : Request 헤더 안에 header 를 이 객체로 변환하고 메서드는 private 전환
+    public static HttpHeader parseHeaderValue(String headerName, String rawHeaderValue) {
+        String[] tokens = Arrays.stream(rawHeaderValue.split(";"))
+                .map(String::trim)
+                .toArray(String[]::new);
+
+        String headerValue = tokens[0];
+
+        Map<String, String> params = new HashMap<>();
+        for (int i = 1; i < tokens.length; i++) {
+            String token = tokens[i];
+            String[] parameterTokens = tokens[i].split("=");
+            if (parameterTokens.length != 2) {
+                throw new IllegalArgumentException("[HttpRequestParser] Invalid request header param value: " + token);
+            }
+            params.put(parameterTokens[0].trim(), parameterTokens[1].trim());
+        }
+        return HttpHeader.of(headerName, headerValue, params);
     }
 
     private static String readLine(InputStream in) throws IOException {
