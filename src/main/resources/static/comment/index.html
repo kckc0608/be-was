@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="../reset.css" rel="stylesheet" />
     <link href="../global.css" rel="stylesheet" />
+    <script src="/main.js" defer></script>
   </head>
   <body>
     <div class="container">
@@ -45,53 +46,55 @@
     </div>
   </body>
   <script>
-    const form = document.querySelector(".form");
-    const textarea = document.querySelector("textarea");
-    const submitBtn = document.getElementById("registration-btn");
+    document.addEventListener("DOMContentLoaded", () => {
+      const textarea = document.querySelector("textarea");
+      const submitBtn = document.getElementById("registration-btn");
 
-    // URL 에서 postId 추출 (?postId=123)
-    const params = new URLSearchParams(window.location.search);
-    const postId = params.get("postId");
-
-    if (!postId) {
-      alert("postId가 없습니다.");
-    }
-
-    submitBtn.addEventListener("click", async () => {
-      const content = textarea.value.trim();
-
-      if (!content) {
-        alert("댓글 내용을 입력하세요.");
+      const params = new URLSearchParams(window.location.search);
+      const postId = params.get("postId");
+      if (!postId) {
+        alert("postId가 없습니다.");
         return;
       }
 
-      try {
-        const body = new URLSearchParams();
-        body.append("content", content);
-
-        const response = await fetch(`/comment/create?postId=${encodeURIComponent(postId)}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded"
-          },
-          body: body.toString(),
-          redirect: "follow"   // ⭐ 302 자동 따라감
-        });
-
-        // fetch는 302 따라간 뒤의 최종 응답이 ok면 true
-        if (!response.ok) {
-          const text = await response.text();
-          alert(text || "댓글 작성에 실패했습니다.");
+      submitBtn.addEventListener("click", async () => {
+        const content = textarea.value.trim();
+        if (!content) {
+          alert("댓글 내용을 입력하세요.");
           return;
         }
 
-        // 성공 시 서버가 302 → /post?postId=... 로 리다이렉트
-        // redirect: "follow" 이므로 브라우저가 자동 이동함
-        // 여기서 아무 것도 안 해도 됨
+        try {
+          const body = new URLSearchParams();
+          body.set("content", content);
 
-      } catch (e) {
-        alert("서버와 통신 중 오류가 발생했습니다.");
-      }
+          const response = await fetch(`/comment/create?postId=${encodeURIComponent(postId)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: body.toString(),
+            redirect: "follow",
+            credentials: "include" // 세션/쿠키 쓰면 넣는 게 안전
+          });
+
+          // 서버가 302면 fetch가 따라간 뒤 response.redirected = true 가 될 수 있음
+          if (response.redirected) {
+            window.location.assign(response.url);
+            return;
+          }
+
+          if (response.ok) {
+            // 서버가 200으로 끝내는 설계면 여기서 목적지로 직접 이동
+            window.location.assign(`/post/view?postId=${encodeURIComponent(postId)}`);
+            return;
+          }
+
+          const text = await response.text();
+          alert(text || "댓글 작성에 실패했습니다.");
+        } catch (e) {
+          console.error(e);
+          alert("서버와 통신 중 오류가 발생했습니다.");
+        }
+      });
     });
   </script>
 </html>
