@@ -4,8 +4,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.core.HttpMessageConvertor;
 import webserver.model.http.HttpMethod;
-import webserver.model.http.RequestHeader;
-import webserver.model.http.RequestLine;
+import webserver.model.http.request.RequestHeader;
+import webserver.model.http.request.RequestLine;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

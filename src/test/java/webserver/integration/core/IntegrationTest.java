@@ -6,7 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import webserver.core.ApplicationContext;
 import webserver.fixture.HttpRequestFixture;
-import webserver.model.http.Cookie;
+import webserver.model.http.response.Cookie;
 import webserver.util.CookieParser;
 
 import java.io.IOException;

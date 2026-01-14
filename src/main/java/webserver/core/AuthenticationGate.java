@@ -1,9 +1,8 @@
 package webserver.core;
 
 import config.SecurityConfig;
-import db.UserDatabase;
-import webserver.model.http.RequestHeader;
-import webserver.model.http.Response;
+import webserver.model.http.request.RequestHeader;
+import webserver.model.http.response.Response;
 import webserver.util.UrlParser;
 
 import java.util.Map;

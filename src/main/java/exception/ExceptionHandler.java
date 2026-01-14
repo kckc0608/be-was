@@ -3,7 +3,7 @@ package exception;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.core.handler.IExceptionHandler;
-import webserver.model.http.Response;
+import webserver.model.http.response.Response;
 
 public class ExceptionHandler implements IExceptionHandler {
 

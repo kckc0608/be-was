@@ -4,9 +4,9 @@ import webserver.auth.SessionManager;
 import webserver.core.handler.DynamicHandler;
 import exception.CustomException;
 import webserver.core.handler.Handler;
-import webserver.model.http.Cookie;
-import webserver.model.http.Request;
-import webserver.model.http.Response;
+import webserver.model.http.response.Cookie;
+import webserver.model.http.request.Request;
+import webserver.model.http.response.Response;
 
 import static webserver.constant.WebServerConstant.COOKIE_SESSION_KEY;
 import static exception.ErrorCode.LOGOUT_FAILED_SESSION_KEY_NOT_FOUND;

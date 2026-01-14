@@ -1,7 +1,7 @@
 package webserver.auth;
 
-import webserver.model.http.Request;
-import webserver.model.http.RequestHeader;
+import webserver.model.http.request.Request;
+import webserver.model.http.request.RequestHeader;
 
 import java.time.LocalDateTime;
 

@@ -2,8 +2,8 @@ package webserver.core;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import webserver.model.http.Cookie;
-import webserver.model.http.Response;
+import webserver.model.http.response.Cookie;
+import webserver.model.http.response.Response;
 
 import java.io.DataOutputStream;
 import java.io.IOException;

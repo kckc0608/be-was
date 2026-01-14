@@ -5,8 +5,8 @@ import exception.CustomException;
 import model.Post;
 import webserver.core.handler.DynamicHandler;
 import webserver.core.handler.Handler;
-import webserver.model.http.Request;
-import webserver.model.http.Response;
+import webserver.model.http.request.Request;
+import webserver.model.http.response.Response;
 import webserver.util.HttpRequestParser;
 
 import java.util.Map;

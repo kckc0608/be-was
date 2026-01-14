@@ -2,7 +2,7 @@ package webserver.core;
 
 import exception.CustomException;
 import exception.ExceptionHandler;
-import webserver.model.http.Response;
+import webserver.model.http.response.Response;
 
 import java.util.HashMap;
 import java.util.Map;

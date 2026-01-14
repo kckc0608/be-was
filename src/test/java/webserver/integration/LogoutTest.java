@@ -5,7 +5,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import webserver.fixture.HttpRequestFixture;
 import webserver.integration.core.IntegrationTest;
-import webserver.model.http.Cookie;
+import webserver.model.http.response.Cookie;
 import webserver.util.CookieParser;
 import webserver.util.ResponseAssertionUtil;
 

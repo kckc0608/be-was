@@ -1,4 +1,4 @@
-package webserver.model.http;
+package webserver.model.http.response;
 
 import java.time.LocalDateTime;
 import java.util.Map;

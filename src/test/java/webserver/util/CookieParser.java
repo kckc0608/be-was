@@ -1,6 +1,6 @@
 package webserver.util;
 
-import webserver.model.http.Cookie;
+import webserver.model.http.response.Cookie;
 
 import java.util.Arrays;
 import java.util.HashMap;

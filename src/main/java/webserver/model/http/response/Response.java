@@ -1,4 +1,8 @@
-package webserver.model.http;
+package webserver.model.http.response;
+
+import webserver.model.http.StatusCode;
+import webserver.model.http.request.Request;
+import webserver.model.http.request.RequestHeader;
 
 import java.util.HashMap;
 import java.util.Map;

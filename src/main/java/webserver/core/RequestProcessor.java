@@ -5,14 +5,13 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.Socket;
-import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.core.handler.IHandler;
-import webserver.model.http.Request;
-import webserver.model.http.RequestHeader;
-import webserver.model.http.Response;
+import webserver.model.http.request.Request;
+import webserver.model.http.request.RequestHeader;
+import webserver.model.http.response.Response;
 import webserver.util.HttpRequestParser;
 import webserver.util.UrlParser;
 

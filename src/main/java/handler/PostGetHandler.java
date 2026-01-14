@@ -8,8 +8,8 @@ import view.IndexView;
 import webserver.auth.AuthenticationManager;
 import webserver.core.handler.DynamicHandler;
 import webserver.core.handler.Handler;
-import webserver.model.http.Request;
-import webserver.model.http.Response;
+import webserver.model.http.request.Request;
+import webserver.model.http.response.Response;
 import webserver.util.StaticResourceUtil;
 import webserver.util.UrlParser;
 

@@ -1,7 +1,7 @@
 package webserver.core.handler;
 
-import webserver.model.http.Request;
-import webserver.model.http.Response;
+import webserver.model.http.request.Request;
+import webserver.model.http.response.Response;
 
 import java.lang.reflect.Type;
 
