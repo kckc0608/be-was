@@ -7,6 +7,8 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -15,6 +17,7 @@ import config.AppConfig;
 import org.h2.tools.Server;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import webserver.config.WebServerConfig;
 import webserver.core.ApplicationContext;
 import webserver.core.AuthenticationGate;
 import webserver.core.ExceptionHandlerMapper;
@@ -30,13 +33,15 @@ import static webserver.constant.WebServerConstant.DEFAULT_PORT;
 public class WebServer {
     private static final Logger logger = LoggerFactory.getLogger(WebServer.class);
     private static final ExecutorService executor = Executors.newCachedThreadPool();
+    private static final List<Class<?>> configClasses = new ArrayList<>(List.of(WebServerConfig.class));
 
     public static void main(String args[]) throws Exception {
         int serverPort = getServerPort(args);
         int databasePort = getDatabasePrt(args);
         startDatabaseServer(databasePort);
         // TODO : AppConfig 에 직접적으로 의존하고 있는데, Config 도 자동으로 찾아서 가져오도록 만들기
-        ApplicationContext.initContainer(List.of(AppConfig.class));
+        configClasses.add(AppConfig.class);
+        ApplicationContext.initContainer(configClasses);
         startServer(serverPort);
     }
 

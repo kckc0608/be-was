@@ -14,11 +14,14 @@ import static webserver.auth.AuthenticationManager.isAuthenticated;
 // TODO : 만약 추가적인 Gate 클래스가 필요해지면 인터페이스로 분리
 public class AuthenticationGate {
 
-    private final UserDatabase userDatabase;
+    // TODO : 엄밀하게 로그인 체크를 하려면 유저 디비를 뒤져야 하는데,
+    //  웹서버 스펙인 AUthenticateGate가 어플리케이션 스택인 UserDatabase 에 의존하는 문제 발생
+    //  스프링처럼 Filter 와 같이 핸들러 매퍼 전에 호출하는 로직을 처리하는 클래스를 추상화하고
+    //  어플리케이션 레벨에서 이를 구체적으로 구현하는게 좋겠다는 고민이 듦.
+    //private final UserDatabase userDatabase;
     private final Map<String, Boolean> shouldAuthenticated;
 
-    public AuthenticationGate(UserDatabase userDatabase) {
-        this.userDatabase = userDatabase;
+    public AuthenticationGate() {
         // TODO : SecurityConfig 에 직접 의존하는 결합 끊어내기
         this.shouldAuthenticated = SecurityConfig.getShouldAuthenticated();
     }
