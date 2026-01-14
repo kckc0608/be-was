@@ -30,15 +30,17 @@ public class PostCreateHandler extends DynamicHandler<MultipartForm> {
 
     @Override
     protected Response post(Request<MultipartForm> request) {
-//        Map<String, String> formData = HttpRequestParser.parseFormData(request.body());
-//        validatePostCreateForm(formData);
-//        String content = formData.get("content");
-//        Post post = new Post(content);
-//        postDatabase.save(post);
+        Map<String, MultipartForm.Part> parts = request.body().parts();
+
+        validatePostCreateForm(parts);
+
+        String content = new String(parts.get("content").data());
+        Post post = new Post(content);
+        postDatabase.save(post);
         return Response.redirect(request, "/index.html").build();
     }
 
-    private void validatePostCreateForm(Map<String, String> formData) {
+    private void validatePostCreateForm(Map<String, MultipartForm.Part> formData) {
         if (!formData.containsKey("content")) {
             throw new CustomException(POST_CREATE_FAILED_EMPTY_CONTENT);
         }
