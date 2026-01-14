@@ -8,12 +8,13 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import config.AppConfig;
+import db.UserDatabase;
+import model.User;
 import org.h2.tools.Server;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -38,10 +39,15 @@ public class WebServer {
     public static void main(String args[]) throws Exception {
         int serverPort = getServerPort(args);
         int databasePort = getDatabasePrt(args);
+
         startDatabaseServer(databasePort);
-        // TODO : AppConfig 에 직접적으로 의존하고 있는데, Config 도 자동으로 찾아서 가져오도록 만들기
-        configClasses.add(AppConfig.class);
+
+        configClasses.add(AppConfig.class); // TODO : Config 도 자동으로 찾아서 가져오도록 만들기
         ApplicationContext.initContainer(configClasses);
+
+        // TEST
+        setData();
+
         startServer(serverPort);
     }
 
@@ -100,5 +106,10 @@ public class WebServer {
                         ApplicationContext.getObjectFromContainer(AuthenticationGate.class)));
             }
         }
+    }
+
+    private static void setData() {
+        UserDatabase userDatabase = ApplicationContext.getObjectFromContainer(UserDatabase.class);
+        userDatabase.addUser(new User("test", "1234", "test", "test@naver.com"));
     }
 }
