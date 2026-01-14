@@ -131,7 +131,7 @@ public class IndexView extends LayoutView {
         //language=HTML
         return """
           <li class="comment__item """
-               + (isHidden ? "hidden" : "") + """
+               + (isHidden ? " hidden" : "") + """
           ">
             <div class="comment__item__user">
               <img class="comment__item__user__img" />
