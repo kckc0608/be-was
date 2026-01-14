@@ -19,10 +19,10 @@ public class AuthenticationGate {
 
     public AuthenticationGate(UserDatabase userDatabase) {
         this.userDatabase = userDatabase;
+        // TODO : SecurityConfig 에 직접 의존하는 결합 끊어내기
         this.shouldAuthenticated = SecurityConfig.getShouldAuthenticated();
     }
 
-    // TODO : SecurityConfig 에 직접 의존하는 결합 끊어내기
     public Optional<Response> block(RequestHeader requestHeader) {
         String path = UrlParser.getPath(requestHeader.requestLine().uri());
         if (shouldAuthenticated.getOrDefault(path, false) && !isAuthenticated(requestHeader)) {
