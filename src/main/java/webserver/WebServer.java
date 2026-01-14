@@ -7,6 +7,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -35,7 +36,7 @@ public class WebServer {
         int databasePort = getDatabasePrt(args);
         startDatabaseServer(databasePort);
         // TODO : AppConfig 에 직접적으로 의존하고 있는데, Config 도 자동으로 찾아서 가져오도록 만들기
-        ApplicationContext.initContainer(AppConfig.class);
+        ApplicationContext.initContainer(List.of(AppConfig.class));
         startServer(serverPort);
     }
 

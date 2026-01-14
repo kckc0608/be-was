@@ -27,6 +27,13 @@ public class ApplicationContext {
     private static final Map<Class<?>, Object> container = new HashMap<>();
     private static final List<DynamicHandler<?>> handlers = new ArrayList<>();
 
+    public static void initContainer(List<Class<?>> configClasses) throws InvocationTargetException, IllegalAccessException, IOException, ClassNotFoundException, InstantiationException {
+        registerObjectFromConfigs(configClasses);
+        registerHandlersFromPackage(DEFAULT_HANDLER_PACKAGE_NAME);
+        HandlerMapper handlerMapper = getObjectFromContainer(HandlerMapper.class);
+        handlerMapper.initMappingTable(handlers);
+    }
+
     public static <T> T getObjectFromContainer(Class<T> clazz) {
         T object = clazz.cast(container.get(clazz));
         if (object == null) {
@@ -35,18 +42,14 @@ public class ApplicationContext {
         return object;
     }
 
-    public static void initContainer(Class<?> configClass) throws InvocationTargetException, IllegalAccessException, IOException, ClassNotFoundException, InstantiationException {
-        for (Method method : configClass.getDeclaredMethods()) {
-            Class<?> returnType = method.getReturnType();
-            Object object = getObjectFromConfig(configClass, returnType);
-            container.put(returnType, object);
-            if (object instanceof DynamicHandler) {
-                handlers.add((DynamicHandler<?>) object);
+    private static void registerObjectFromConfigs(List<Class<?>> configClasses) throws InvocationTargetException, IllegalAccessException {
+        for (Class<?> configClass : configClasses) {
+            for (Method method : configClass.getDeclaredMethods()) {
+                Class<?> returnType = method.getReturnType();
+                Object object = getObjectFromConfig(configClass, returnType);
+                container.put(returnType, object);
             }
         }
-        getHandlers(DEFAULT_HANDLER_PACKAGE_NAME);
-        HandlerMapper handlerMapper = getObjectFromContainer(HandlerMapper.class);
-        handlerMapper.initMappingTable(handlers);
     }
 
     private static <T> T getObjectFromConfig(Class<?> configClass, Class<T> clazz) throws InvocationTargetException, IllegalAccessException {
@@ -71,7 +74,7 @@ public class ApplicationContext {
         throw new IllegalAccessException("[ApplicationContext] failed to get " + clazz.getName() + " object.");
     }
 
-    private static void getHandlers(String handlerPackageName) throws IOException, ClassNotFoundException, InvocationTargetException, InstantiationException, IllegalAccessException {
+    private static void registerHandlersFromPackage(String handlerPackageName) throws IOException, ClassNotFoundException, InvocationTargetException, InstantiationException, IllegalAccessException {
         logger.info("[ApplicationContext] Start to scan handlers from package: " + handlerPackageName);
         // @Handler 어노테이션이 붙은 클래스의 인스턴스를 생성하여 컨테이너에 저장 (컨테이너에 없다면)
         String packagePath = handlerPackageName.replace('.', '/');
