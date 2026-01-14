@@ -23,7 +23,7 @@
       </header>
       <div class="page">
         <h2 class="page-title">게시글 작성</h2>
-        <form id="create-post-form" class="form" action="/post/create" method="post">
+        <form id="create-post-form" class="form" action="/post/create" method="post" enctype="multipart/form-data">
           <div class="textfield textfield_size_m">
             <p class="title_textfield">내용</p>
             <textarea
@@ -31,6 +31,17 @@
               name="content"
               placeholder="글의 내용을 입력하세요"
             ></textarea>
+          </div>
+          <div class="attach">
+            <span id="attach-name" class="attach__name">첨부파일 없음</span>
+
+            <!-- 실제 파일 input은 숨기고 -->
+            <input id="file-input" name="file" type="file" class="attach__input" />
+
+            <!-- label을 버튼처럼 사용 -->
+            <label for="file-input" class="btn btn_contained btn_size_s attach__btn">
+              파일 첨부
+            </label>
           </div>
           <button
             id="registration-btn"
@@ -49,14 +60,11 @@
 
           const form = e.target;
           const url = form.action || "/post/create";
-          const body = new URLSearchParams(new FormData(form)).toString();
+          const body = new FormData(form);
 
           try {
             const response = await fetch(url, {
               method: "POST",
-              headers: {
-                "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-              },
               body,
               // 기본값이 "follow"라서 굳이 안 써도 됨. 명시하고 싶으면 아래처럼.
               redirect: "follow",
@@ -83,6 +91,21 @@
             console.error(err);
           }
         });
+
+      const fileInput = document.getElementById("file-input");
+      const attachName = document.getElementById("attach-name");
+
+      if (fileInput && attachName) {
+        fileInput.addEventListener("change", () => {
+          const file = fileInput.files[0];
+
+          if (file) {
+            attachName.textContent = file.name;
+          } else {
+            attachName.textContent = "첨부파일 없음";
+          }
+        });
+      }
     </script>
   </body>
 </html>
