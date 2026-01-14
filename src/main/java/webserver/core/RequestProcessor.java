@@ -51,8 +51,8 @@ public class RequestProcessor implements Runnable {
 
     private <T> Response process(InputStream in, IHandler<T> handler, RequestHeader header) throws IOException {
         try {
-            Optional<T> convertedBody = HttpRequestParser.parseRequestBody(in, header, handler.getBodyType());
-            Request<T> request = Request.of(header, convertedBody);
+            T body = HttpRequestParser.parseRequestBody(in, header, handler.getBodyType());
+            Request<T> request = Request.of(header, body);
             return handler.handle(request);
         } catch (Exception ex) {
             return exceptionHandlerMapper.handleException(ex);
