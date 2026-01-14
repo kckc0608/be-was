@@ -12,13 +12,16 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Type;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
 public class HttpRequestParser {
 
+    private static final String HEADER_LINE_SPLITTER = "\r\n";
     private static final String HEADER_SPLITTER = ":";
     private static final String COOKIE_SPLITTER = "; ";
     private static final String COOKIE_KEY_VALUE_SPLITTER = "=";
@@ -84,6 +87,13 @@ public class HttpRequestParser {
         }
 
         return headers;
+    }
+
+    public static List<HttpHeader> parseHeaders(String rawHeader) {
+        return Arrays.stream(rawHeader.split(HEADER_LINE_SPLITTER)).map(header -> {
+            Map.Entry<String, String> headerEntry = parseHeaderEntry(header);
+            return parseHeaderValue(headerEntry.getKey(), headerEntry.getValue());
+        }).toList();
     }
 
     private static Map<String, String> parseCookies(Map<String, String> headers) {

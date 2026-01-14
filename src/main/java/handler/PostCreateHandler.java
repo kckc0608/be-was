@@ -5,6 +5,7 @@ import exception.CustomException;
 import model.Post;
 import webserver.core.handler.DynamicHandler;
 import webserver.core.handler.Handler;
+import webserver.model.http.request.MultipartForm;
 import webserver.model.http.request.Request;
 import webserver.model.http.response.Response;
 import webserver.util.HttpRequestParser;
@@ -14,7 +15,7 @@ import java.util.Map;
 import static exception.ErrorCode.POST_CREATE_FAILED_EMPTY_CONTENT;
 
 @Handler
-public class PostCreateHandler extends DynamicHandler<String> {
+public class PostCreateHandler extends DynamicHandler<MultipartForm> {
 
     private final PostDatabase postDatabase;
 
@@ -28,12 +29,12 @@ public class PostCreateHandler extends DynamicHandler<String> {
     }
 
     @Override
-    protected Response post(Request<String> request) {
-        Map<String, String> formData = HttpRequestParser.parseFormData(request.body());
-        validatePostCreateForm(formData);
-        String content = formData.get("content");
-        Post post = new Post(content);
-        postDatabase.save(post);
+    protected Response post(Request<MultipartForm> request) {
+//        Map<String, String> formData = HttpRequestParser.parseFormData(request.body());
+//        validatePostCreateForm(formData);
+//        String content = formData.get("content");
+//        Post post = new Post(content);
+//        postDatabase.save(post);
         return Response.redirect(request, "/index.html").build();
     }
 
