@@ -32,7 +32,7 @@ public class HttpRequestParser {
         return requestHeader;
     }
 
-    public static <T> Optional<T> parseRequestBody(InputStream in, RequestHeader header, Type bodyType) throws IOException {
+    public static <T> T parseRequestBody(InputStream in, RequestHeader header, Type bodyType) {
         String rawContentLength = header.headers().get("content-length");
         return parseContentLength(rawContentLength).map(length -> {
             try {
@@ -42,7 +42,7 @@ public class HttpRequestParser {
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-        });
+        }).orElse(null);
     }
 
     /**
