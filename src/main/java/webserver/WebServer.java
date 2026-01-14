@@ -1,5 +1,6 @@
 package webserver;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -24,12 +25,14 @@ import webserver.core.AuthenticationGate;
 import webserver.core.ExceptionHandlerMapper;
 import webserver.core.HandlerMapper;
 import webserver.core.RequestProcessor;
+import webserver.util.FileUtil;
 
 import static webserver.constant.WebServerConstant.DATABASE_HOST;
 import static webserver.constant.WebServerConstant.DATABASE_PASSWORD;
 import static webserver.constant.WebServerConstant.DATABASE_USER;
 import static webserver.constant.WebServerConstant.DEFAULT_DB_PORT;
 import static webserver.constant.WebServerConstant.DEFAULT_PORT;
+import static webserver.constant.WebServerConstant.INIT_SQL_PATH;
 
 public class WebServer {
     private static final Logger logger = LoggerFactory.getLogger(WebServer.class);
@@ -73,21 +76,9 @@ public class WebServer {
     }
 
     private static void initSchema(Connection connection) throws SQLException {
+        String sql = new String(FileUtil.getFileContent(new File(INIT_SQL_PATH + "/schema.sql")));
         try (Statement statement = connection.createStatement()) {
-            statement.executeUpdate("""
-                CREATE TABLE IF NOT EXISTS post (
-                    post_id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                    content TEXT,
-                    like_count BIGINT NOT NULL DEFAULT 0
-                );
-            
-                CREATE TABLE IF NOT EXISTS comment (
-                    comment_id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                    content TEXT,
-                    post_id BIGINT NOT NULL,
-                    CONSTRAINT fk_comment_post FOREIGN KEY(post_id) REFERENCES post(post_id)
-                );
-            """);
+            statement.executeUpdate(sql);
         }
     }
 
