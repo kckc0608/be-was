@@ -64,4 +64,48 @@
       </div>
     </div>
   </body>
+  <script>
+    const form = document.getElementById("register-form");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const body = new URLSearchParams(new FormData(form));
+
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body,
+          // redirect 옵션 제거 (기본값 follow)
+        });
+
+        // 400이면 서버 메시지 alert
+        if (res.status === 400) {
+          const msg = await res.text();
+          alert(msg || "회원가입에 실패했습니다.");
+          return;
+        }
+
+        // 302를 따라간 경우: 최종 도착 URL로 브라우저 이동
+        if (res.redirected) {
+          window.location.assign(res.url);
+          return;
+        }
+
+        // 기타 에러
+        if (!res.ok) {
+          const msg = await res.text().catch(() => "");
+          alert(`요청 실패 (${res.status})\n${msg}`);
+          return;
+        }
+
+        // 혹시 200으로 성공을 주는 경우 대비
+        window.location.assign("/");
+      } catch (err) {
+        alert("네트워크 오류(CORS/연결 문제 등)로 요청이 실패했습니다.");
+        console.error(err);
+      }
+    });
+  </script>
 </html>
