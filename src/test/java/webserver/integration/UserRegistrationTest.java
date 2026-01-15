@@ -1,5 +1,6 @@
 package webserver.integration;
 
+import model.User;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -16,9 +17,11 @@ import java.net.http.HttpResponse;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_NICKNAME;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_PASSWORD;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_USERNAME;
+import static exception.ErrorCode.USER_REGISTRATION_FAILED_NICKNAME_DUPLICATED;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_SHORT_NICKNAME;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_SHORT_PASSWORD;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_SHORT_USERNAME;
+import static exception.ErrorCode.USER_REGISTRATION_FAILED_USERNAME_DUPLICATED;
 import static webserver.common.TestConstant.TEST_HOST;
 
 public class UserRegistrationTest extends IntegrationTest {
@@ -28,7 +31,7 @@ public class UserRegistrationTest extends IntegrationTest {
     void postCreateUser() throws IOException, InterruptedException {
         // given
         HttpRequest request = HttpRequestFixture.USER_REGISTRATION_REQUEST(
-                "test", "test", "test");
+                "user1", "test", "user1");
 
         // when
         HttpResponse<String> response = sendRequest(request);
@@ -66,6 +69,36 @@ public class UserRegistrationTest extends IntegrationTest {
 
         // then
         ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_EMPTY_USERNAME);
+    }
+
+    @Test
+    @DisplayName("POST /user/create 로 회원가입을 할 때 이미 존재하는 아이디라면 400 에러가 발생한다")
+    void userRegistrationFailedDuplicatedUsername() throws IOException, InterruptedException {
+        // given
+        userDatabase.addUser(new User("user1", "test", "test", null));
+        HttpRequest request = HttpRequestFixture.USER_REGISTRATION_REQUEST(
+                "user1", "1234", "user1");
+
+        // when
+        HttpResponse<String> response = sendRequest(request);
+
+        // then
+        ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_USERNAME_DUPLICATED);
+    }
+
+    @Test
+    @DisplayName("POST /user/create 로 회원가입을 할 때 이미 존재하는 닉네임이라면 400 에러가 발생한다")
+    void userRegistrationFailedDuplicatedNickname() throws IOException, InterruptedException {
+        // given
+        userDatabase.addUser(new User("user1", "test", "test", null));
+        HttpRequest request = HttpRequestFixture.USER_REGISTRATION_REQUEST(
+                "user2", "1234", "test");
+
+        // when
+        HttpResponse<String> response = sendRequest(request);
+
+        // then
+        ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_NICKNAME_DUPLICATED);
     }
 
     @Nested
@@ -260,33 +293,33 @@ public class UserRegistrationTest extends IntegrationTest {
             // then
             ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_EMPTY_NICKNAME);
         }
-    }
 
-    @Test
-    @DisplayName("POST /user/create 으로 회원가입을 시도했을 때, 닉네임이 영문 4글자 미만이라면 400 응답을 전송한다")
-    void postLoginFailedWhenNicknameIsShortEnglish() throws IOException, InterruptedException {
-        // given
-        HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
-                "test", "1234", "abc");
+        @Test
+        @DisplayName("POST /user/create 으로 회원가입을 시도했을 때, 닉네임이 영문 4글자 미만이라면 400 응답을 전송한다")
+        void postLoginFailedWhenNicknameIsShortEnglish() throws IOException, InterruptedException {
+            // given
+            HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
+                    "test", "1234", "abc");
 
-        // when
-        HttpResponse<String> response = sendRequest(userRegistrationRequest);
+            // when
+            HttpResponse<String> response = sendRequest(userRegistrationRequest);
 
-        // then
-        ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_SHORT_NICKNAME);
-    }
+            // then
+            ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_SHORT_NICKNAME);
+        }
 
-    @Test
-    @DisplayName("POST /user/create 으로 회원가입을 시도했을 때, 닉네임이 한글 4글자 미만이라면 400 응답을 전송한다")
-    void postLoginFailedWhenNicknameIsShortKorean() throws IOException, InterruptedException {
-        // given
-        HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
-                "test", "1234", "가나다");
+        @Test
+        @DisplayName("POST /user/create 으로 회원가입을 시도했을 때, 닉네임이 한글 4글자 미만이라면 400 응답을 전송한다")
+        void postLoginFailedWhenNicknameIsShortKorean() throws IOException, InterruptedException {
+            // given
+            HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
+                    "test", "1234", "가나다");
 
-        // when
-        HttpResponse<String> response = sendRequest(userRegistrationRequest);
+            // when
+            HttpResponse<String> response = sendRequest(userRegistrationRequest);
 
-        // then
-        ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_SHORT_NICKNAME);
+            // then
+            ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_SHORT_NICKNAME);
+        }
     }
 }

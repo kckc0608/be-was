@@ -16,9 +16,11 @@ import java.util.Map;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_NICKNAME;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_PASSWORD;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_USERNAME;
+import static exception.ErrorCode.USER_REGISTRATION_FAILED_NICKNAME_DUPLICATED;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_SHORT_NICKNAME;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_SHORT_PASSWORD;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_SHORT_USERNAME;
+import static exception.ErrorCode.USER_REGISTRATION_FAILED_USERNAME_DUPLICATED;
 
 @Handler
 public class UserCreateHandler extends DynamicHandler<String> {
@@ -41,6 +43,8 @@ public class UserCreateHandler extends DynamicHandler<String> {
         Map<String, String> formData = HttpRequestParser.parseFormData(request.body());
 
         validateUserCreateFormData(formData);
+        validateUsernameNotDuplicated(formData.get("username"));
+        validateNicknameNotDuplicated(formData.get("nickname"));
 
         User user = new User(
                 formData.get("username"),
@@ -77,6 +81,18 @@ public class UserCreateHandler extends DynamicHandler<String> {
         }
         if (nickname.length() < 4) {
             throw new CustomException(USER_REGISTRATION_FAILED_SHORT_NICKNAME);
+        }
+    }
+
+    private void validateUsernameNotDuplicated(String username) {
+        if (userDatabase.findUserById(username).isPresent()) {
+            throw new CustomException(USER_REGISTRATION_FAILED_USERNAME_DUPLICATED);
+        }
+    }
+
+    private void validateNicknameNotDuplicated(String nickname) {
+        if (userDatabase.findUserById(nickname).isPresent()) {
+            throw new CustomException(USER_REGISTRATION_FAILED_NICKNAME_DUPLICATED);
         }
     }
 }
