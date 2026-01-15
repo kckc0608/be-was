@@ -25,13 +25,13 @@ public class IndexView extends LayoutView {
         return indexPage.toString();
     }
 
-    public static String render(boolean isLoggedIn, Post post, List<Comment> comments) {
+    public static String render(boolean isLoggedIn, Post post, List<Comment> comments, Long postCount) {
         StringBuilder indexPage = new StringBuilder();
         indexPage.append(HTML_START);
         indexPage.append(renderHeader(isLoggedIn));
         indexPage.append(renderPost(post, comments.size()));
         indexPage.append(renderComments(comments));
-        indexPage.append(renderBottomNav(post.getPostId()));
+        indexPage.append(renderBottomNav(post.getPostId(), postCount));
         indexPage.append(HTML_END);
         return indexPage.toString();
     }
@@ -144,34 +144,60 @@ public class IndexView extends LayoutView {
         """;
     }
 
-    private static String renderBottomNav(Long postId) {
+    private static String renderBottomNav(Long postId, Long postCount) {
+        long prevId = postId - 1;
+        long nextId = postId + 1;
+
+        boolean hasPrev = prevId > 0;
+        boolean hasNext = nextId <= postCount;
+
+        // 이전/다음은 활성일 때만 <a>, 비활성일 땐 <span>
+        String prevButtonHtml = hasPrev
+                ? """
+          <a class="nav__menu__item__btn" href='/post?postId=""" + prevId + """
+          '>
+            <img class="nav__menu__item__img" src="./img/ci_chevron-left.svg" />
+            이전 글
+          </a>
+          """
+                : """
+          <span class="nav__menu__item__btn nav__menu__item__btn--disabled">
+            <img class="nav__menu__item__img" src="./img/ci_chevron-left.svg" />
+            이전 글
+          </span>
+          """;
+
+        String nextButtonHtml = hasNext
+                ? """
+          <a class="nav__menu__item__btn" href='/post?postId=""" + nextId + """
+          '>
+            다음 글
+            <img class="nav__menu__item__img" src="./img/ci_chevron-right.svg" />
+          </a>
+          """
+                : """
+          <span class="nav__menu__item__btn nav__menu__item__btn--disabled">
+            다음 글
+            <img class="nav__menu__item__img" src="./img/ci_chevron-right.svg" />
+          </span>
+          """;
+
         //language=HTML
         return """
-        <nav class="nav">
-          <ul class="nav__menu">
-            <li class="nav__menu__item">
-              <a class="nav__menu__item__btn" href="">
-                <img
-                  class="nav__menu__item__img"
-                  src="./img/ci_chevron-left.svg"
-                />
-                이전 글
-              </a>
-            </li>
-            <li class="nav__menu__item">
-              <a class="btn btn_ghost btn_size_m" href='/comment?postId=""" + postId + "'>댓글 작성</a>" + """
-            </li>
-            <li class="nav__menu__item">
-              <a class="nav__menu__item__btn" href="">
-                다음 글
-                <img
-                  class="nav__menu__item__img"
-                  src="./img/ci_chevron-right.svg"
-                />
-              </a>
-            </li>
-          </ul>
-        </nav>
-        """;
+    <nav class="nav">
+      <ul class="nav__menu">
+        <li class="nav__menu__item">
+    """ + prevButtonHtml + """
+        </li>
+        <li class="nav__menu__item">
+          <a class="btn btn_ghost btn_size_m" href='/comment?postId=""" + postId + """
+          '>댓글 작성</a>
+        </li>
+        <li class="nav__menu__item">
+    """ + nextButtonHtml + """
+        </li>
+      </ul>
+    </nav>
+    """;
     }
 }

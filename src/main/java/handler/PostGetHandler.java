@@ -36,11 +36,13 @@ public class PostGetHandler extends DynamicHandler<Void> {
     protected Response get(Request<Void> request) {
         Map<String, String> queryString = UrlParser.getParams(request.uri());
         Long postId = Long.parseLong(queryString.get("postId"));
+
         Post post = postDatabase.findById(postId).orElseThrow(); // TODO : exception
+        Long postCount = postDatabase.countAll();
         List<Comment> comments = commentDatabase.findAllByPost(post);
 
         String mimeType = StaticResourceUtil.convertFileExtensionToMIMEType(".html");
-        String content = IndexView.render(isLoggedIn(request), post, comments);
+        String content = IndexView.render(isLoggedIn(request), post, comments, postCount);
         return Response.ok(request, mimeType, content.getBytes());
     }
 

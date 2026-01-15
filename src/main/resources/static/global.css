@@ -217,3 +217,22 @@
 .attach__input {
   display: none;
 }
+
+/* 비활성화된 이전/다음 글 */
+.nav__menu__item__btn--disabled {
+  color: #879298 !important;   /* 상위 스타일 덮어쓰기 */
+  cursor: default;
+  pointer-events: none;
+  text-decoration: none;
+}
+
+/* 안쪽 텍스트까지 전부 회색 */
+.nav__menu__item__btn--disabled * {
+  color: #879298 !important;
+}
+
+/* 화살표 아이콘도 회색화 */
+.nav__menu__item__btn--disabled .nav__menu__item__img {
+  opacity: 0.4;
+  filter: grayscale(100%);
+}

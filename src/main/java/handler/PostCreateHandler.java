@@ -12,7 +12,6 @@ import webserver.model.http.response.Response;
 
 import java.io.File;
 import java.util.Map;
-import java.util.UUID;
 
 import static exception.ErrorCode.POST_CREATE_FAILED_EMPTY_CONTENT;
 import static exception.ErrorCode.POST_CREATE_FAILED_EMPTY_FILE;
