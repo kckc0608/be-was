@@ -13,7 +13,6 @@ import webserver.util.HttpRequestParser;
 
 import java.util.Map;
 
-import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_EMAIL;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_NICKNAME;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_PASSWORD;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_USERNAME;
@@ -57,7 +56,6 @@ public class UserCreateHandler extends DynamicHandler<String> {
         String username = userCreateFormData.get("username");
         String password = userCreateFormData.get("password");
         String nickname = userCreateFormData.get("nickname");
-        String email = userCreateFormData.get("email");
         if (username == null || username.isBlank()) {
             throw new CustomException(USER_REGISTRATION_FAILED_EMPTY_USERNAME);
         }
@@ -66,9 +64,6 @@ public class UserCreateHandler extends DynamicHandler<String> {
         }
         if (nickname == null || nickname.isBlank()) {
             throw new CustomException(USER_REGISTRATION_FAILED_EMPTY_NICKNAME);
-        }
-        if (email == null || email.isBlank()) {
-            throw new CustomException(USER_REGISTRATION_FAILED_EMPTY_EMAIL);
         }
     }
 }
