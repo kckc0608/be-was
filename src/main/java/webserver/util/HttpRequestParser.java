@@ -2,7 +2,7 @@ package webserver.util;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import webserver.core.HttpMessageConvertor;
+import webserver.core.mapper.HttpMessageConvertor;
 import webserver.model.http.HttpHeader;
 import webserver.model.http.HttpMethod;
 import webserver.model.http.request.RequestHeader;

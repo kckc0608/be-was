@@ -8,7 +8,10 @@ import java.net.Socket;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import security.AuthenticationGate;
 import webserver.core.handler.IHandler;
+import webserver.core.mapper.ExceptionHandlerMapper;
+import webserver.core.mapper.HandlerMapper;
 import webserver.model.http.request.Request;
 import webserver.model.http.request.RequestHeader;
 import webserver.model.http.response.Response;

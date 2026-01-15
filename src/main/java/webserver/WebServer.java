@@ -21,9 +21,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import webserver.config.WebServerConfig;
 import webserver.core.ApplicationContext;
-import webserver.core.AuthenticationGate;
-import webserver.core.ExceptionHandlerMapper;
-import webserver.core.HandlerMapper;
+import security.AuthenticationGate;
+import webserver.core.mapper.ExceptionHandlerMapper;
+import webserver.core.mapper.HandlerMapper;
 import webserver.core.RequestProcessor;
 import util.FileUtil;
 

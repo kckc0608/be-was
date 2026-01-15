@@ -1,4 +1,4 @@
-package webserver.core;
+package webserver.core.mapper;
 
 import exception.CustomException;
 import exception.ExceptionHandler;

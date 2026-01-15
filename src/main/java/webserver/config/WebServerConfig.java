@@ -1,9 +1,9 @@
 package webserver.config;
 
 import exception.ExceptionHandler;
-import webserver.core.AuthenticationGate;
-import webserver.core.ExceptionHandlerMapper;
-import webserver.core.HandlerMapper;
+import security.AuthenticationGate;
+import webserver.core.mapper.ExceptionHandlerMapper;
+import webserver.core.mapper.HandlerMapper;
 import webserver.core.handler.StaticResourceHandler;
 
 public class WebServerConfig {
