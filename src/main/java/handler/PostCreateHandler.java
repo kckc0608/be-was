@@ -53,8 +53,8 @@ public class PostCreateHandler extends DynamicHandler<MultipartForm> {
         }
         byte[] fileContent = parts.get("file").data();
 
-        String filePath = STATIC_RESOURCE_PATH + "/img/" + fileName;
-        FileUtil.writeFile(new File(filePath), fileContent);
+        String filePath = "/img/" + fileName;
+        FileUtil.writeFile(new File(STATIC_RESOURCE_PATH + filePath), fileContent);
 
         Post post = new Post(content, filePath);
         postDatabase.save(post);

@@ -12,6 +12,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Type;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
@@ -61,7 +63,7 @@ public class HttpRequestParser {
             throw new IllegalArgumentException("Invalid request line: " + line);
         }
         HttpMethod method = HttpMethod.valueOf(tokens[0]);
-        String url = tokens[1];
+        String url = URLDecoder.decode(tokens[1], StandardCharsets.UTF_8);
         String httpVersion = tokens[2];
 
         return RequestLine.of(method, url, httpVersion);
