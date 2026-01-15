@@ -1,6 +1,7 @@
 CREATE TABLE IF NOT EXISTS post (
     post_id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     content TEXT,
+    image_url varchar(255),
     like_count BIGINT NOT NULL DEFAULT 0
 );
 

@@ -24,19 +24,22 @@ public class PostH2Database implements PostDatabase {
             PreparedStatement statement;
             if (post.getPostId() == null) {
                 statement = connection.prepareStatement("""
-                    INSERT INTO post(content) VALUES (?)
+                    INSERT INTO post(content, image_url) VALUES (?, ?)
                 """);
                 statement.setString(1, post.getContent());
+                statement.setString(2, post.getImageUrl());
             } else {
                 statement = connection.prepareStatement("""
                     UPDATE post 
                        SET content = ?,
+                           image_url = ?,
                            like_count = ?
                      WHERE post_id = ?
                 """);
                 statement.setString(1, post.getContent());
-                statement.setLong(2, post.getLikeCount());
-                statement.setLong(3, post.getPostId());
+                statement.setString(2, post.getImageUrl());
+                statement.setLong(3, post.getLikeCount());
+                statement.setLong(4, post.getPostId());
             }
 
             statement.executeUpdate();

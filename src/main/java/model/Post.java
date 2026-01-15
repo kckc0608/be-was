@@ -6,11 +6,13 @@ public class Post {
     private Long postId;
     private String content;
     private Long likeCount; // TODO : 동시성 처리
+    private String imageUrl;
 
     private LocalDateTime createdAt;
 
-    public Post(String content) {
+    public Post(String content, String imageUrl) {
         this.content = content;
+        this.imageUrl = imageUrl;
         this.createdAt = LocalDateTime.now();
     }
 
@@ -41,5 +43,9 @@ public class Post {
 
     public Long getLikeCount() {
         return likeCount;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
     }
 }
