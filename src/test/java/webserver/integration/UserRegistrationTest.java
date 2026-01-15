@@ -13,7 +13,6 @@ import java.net.URI;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
-import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_EMAIL;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_NICKNAME;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_PASSWORD;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_USERNAME;
@@ -26,7 +25,7 @@ public class UserRegistrationTest extends IntegrationTest {
     void postCreateUser() throws IOException, InterruptedException {
         // given
         HttpRequest request = HttpRequestFixture.USER_REGISTRATION_REQUEST(
-                "test", "test", "test@a.com", "test");
+                "test", "test", "test");
 
         // when
         HttpResponse<String> response = sendRequest(request);
@@ -57,7 +56,7 @@ public class UserRegistrationTest extends IntegrationTest {
     void userRegistrationFailedWholeFieldEmpty() throws IOException, InterruptedException {
         // given
         HttpRequest request = HttpRequestFixture.USER_REGISTRATION_REQUEST(
-                null, null, null, null);
+                null, null, null);
 
         // when
         HttpResponse<String> response = sendRequest(request);
@@ -74,7 +73,7 @@ public class UserRegistrationTest extends IntegrationTest {
         void postLoginFailedWhenUsernameIsNull() throws IOException, InterruptedException {
             // given
             HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
-                    null, "test", "test", "test@a.com");
+                    null, "test", "test");
 
             // when
             HttpResponse<String> response = sendRequest(userRegistrationRequest);
@@ -88,7 +87,7 @@ public class UserRegistrationTest extends IntegrationTest {
         void postLoginFailedWhenUsernameIsEmpty() throws IOException, InterruptedException {
             // given
             HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
-                    "", "test", "test", "test@a.com");
+                    "", "test", "test");
 
             // when
             HttpResponse<String> response = sendRequest(userRegistrationRequest);
@@ -102,7 +101,7 @@ public class UserRegistrationTest extends IntegrationTest {
         void postLoginFailedWhenUsernameIsBlank() throws IOException, InterruptedException {
             // given
             HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
-                    " ", "test", "test", "test@a.com");
+                    " ", "test", "test");
 
             // when
             HttpResponse<String> response = sendRequest(userRegistrationRequest);
@@ -121,7 +120,7 @@ public class UserRegistrationTest extends IntegrationTest {
         void postLoginFailedWhenPasswordIsNull() throws IOException, InterruptedException {
             // given
             HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
-                    "test", null, "test", "test@a.com");
+                    "test", null, "test");
 
             // when
             HttpResponse<String> response = sendRequest(userRegistrationRequest);
@@ -135,7 +134,7 @@ public class UserRegistrationTest extends IntegrationTest {
         void postLoginFailedWhenPasswordIsEmpty() throws IOException, InterruptedException {
             // given
             HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
-                    "test", "", "test", "test@a.com");
+                    "test", "", "test");
 
             // when
             HttpResponse<String> response = sendRequest(userRegistrationRequest);
@@ -149,7 +148,7 @@ public class UserRegistrationTest extends IntegrationTest {
         void postLoginFailedWhenPasswordIsBlank() throws IOException, InterruptedException {
             // given
             HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
-                    "test", " ", "test", "test@a.com");
+                    "test", " ", "test");
 
             // when
             HttpResponse<String> response = sendRequest(userRegistrationRequest);
@@ -167,7 +166,7 @@ public class UserRegistrationTest extends IntegrationTest {
         void postLoginFailedWhenPasswordIsNull() throws IOException, InterruptedException {
             // given
             HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
-                    "test", "test", null, "test@a.com");
+                    "test", "test", null);
 
             // when
             HttpResponse<String> response = sendRequest(userRegistrationRequest);
@@ -181,7 +180,7 @@ public class UserRegistrationTest extends IntegrationTest {
         void postLoginFailedWhenPasswordIsEmpty() throws IOException, InterruptedException {
             // given
             HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
-                    "test", "test", "", "test@a.com");
+                    "test", "test", "");
 
             // when
             HttpResponse<String> response = sendRequest(userRegistrationRequest);
@@ -195,59 +194,13 @@ public class UserRegistrationTest extends IntegrationTest {
         void postLoginFailedWhenPasswordIsBlank() throws IOException, InterruptedException {
             // given
             HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
-                    "test", "test", " ", "test@a.com");
+                    "test", "test", " ");
 
             // when
             HttpResponse<String> response = sendRequest(userRegistrationRequest);
 
             // then
             ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_EMPTY_NICKNAME);
-        }
-    }
-
-    @Nested
-    class ValidateUserRegistrationRequestEmail {
-
-        @Test
-        @DisplayName("POST /user/create 으로 회원가입을 시도했을 때, 이메일이 없다면 400 응답을 전송한다")
-        void postLoginFailedWhenPasswordIsNull() throws IOException, InterruptedException {
-            // given
-            HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
-                    "test", "test", "test", null);
-
-            // when
-            HttpResponse<String> response = sendRequest(userRegistrationRequest);
-
-            // then
-            ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_EMPTY_EMAIL);
-        }
-
-        @Test
-        @DisplayName("POST /user/create 으로 회원가입을 시도했을 때, 이메일이 빈 문자열이라면 400 응답을 전송한다")
-        void postLoginFailedWhenPasswordIsEmpty() throws IOException, InterruptedException {
-            // given
-            HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
-                    "test", "test", "test", "");
-
-            // when
-            HttpResponse<String> response = sendRequest(userRegistrationRequest);
-
-            // then
-            ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_EMPTY_EMAIL);
-        }
-
-        @Test
-        @DisplayName("POST /user/create 으로 회원가입을 시도했을 때, 이메일이 공백 문자열이라면 400 응답을 전송한다")
-        void postLoginFailedWhenPasswordIsBlank() throws IOException, InterruptedException {
-            // given
-            HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
-                    "test", "test", "test", " ");
-
-            // when
-            HttpResponse<String> response = sendRequest(userRegistrationRequest);
-
-            // then
-            ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_EMPTY_EMAIL);
         }
     }
 }

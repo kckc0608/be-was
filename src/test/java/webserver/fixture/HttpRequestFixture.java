@@ -10,7 +10,7 @@ import static webserver.constant.WebServerConstant.COOKIE_SESSION_KEY;
 
 public class HttpRequestFixture {
 
-    public static HttpRequest USER_REGISTRATION_REQUEST(String username, String password, String nickname, String email) {
+    public static HttpRequest USER_REGISTRATION_REQUEST(String username, String password, String nickname) {
         StringBuilder formData = new StringBuilder();
         if (username != null) {
             formData.append("username=").append(username);
@@ -26,12 +26,6 @@ public class HttpRequestFixture {
                 formData.append("&");
             }
             formData.append("nickname=").append(nickname);
-        }
-        if (email != null) {
-            if (!formData.isEmpty()) {
-                formData.append("&");
-            }
-            formData.append("email=").append(email);
         }
         return HttpRequest.newBuilder(URI.create(TEST_HOST + "/user/create"))
                 .POST(HttpRequest.BodyPublishers.ofString(formData.toString()))
