@@ -26,8 +26,4 @@ public class WebServerConfig {
     public static ExceptionHandlerMapper getExceptionHandlerMapper(ExceptionHandler exceptionHandler) {
         return new ExceptionHandlerMapper(exceptionHandler);
     }
-
-    public static AuthenticationGate getAuthenticationGate() {
-        return new AuthenticationGate();
-    }
 }

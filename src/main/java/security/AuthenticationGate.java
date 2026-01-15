@@ -1,6 +1,7 @@
 package security;
 
 import config.SecurityConfig;
+import db.UserDatabase;
 import webserver.model.http.request.RequestHeader;
 import webserver.model.http.response.Response;
 import webserver.util.UrlParser;
@@ -17,10 +18,11 @@ public class AuthenticationGate {
     //  웹서버 스펙인 AuthenticateGate가 어플리케이션 스택인 UserDatabase 에 의존하는 문제 발생
     //  스프링처럼 Filter 와 같이 핸들러 매퍼 전에 호출하는 로직을 처리하는 클래스를 추상화하고
     //  어플리케이션 레벨에서 이를 구체적으로 구현하는게 좋겠다는 고민이 듦.
-    //private final UserDatabase userDatabase;
+    private final UserDatabase userDatabase;
     private final Map<String, Boolean> shouldAuthenticated;
 
-    public AuthenticationGate() {
+    public AuthenticationGate(UserDatabase userDatabase) {
+        this.userDatabase = userDatabase;
         // TODO : SecurityConfig 에 직접 의존하는 결합 끊어내기
         this.shouldAuthenticated = SecurityConfig.getShouldAuthenticated();
     }
