@@ -43,10 +43,8 @@ public class LoginHandler extends DynamicHandler<String> {
         String username = formData.get("username");
         String password = formData.get("password");
 
-        User user = userDatabase.findUserById(username);
-        if (user == null) {
-            throw new CustomException(LOGIN_FAILED_USER_NOT_EXISTS);
-        }
+        User user = userDatabase.findUserById(username)
+                .orElseThrow(() -> new CustomException(LOGIN_FAILED_USER_NOT_EXISTS));
 
         // TODO : 비밀번호 해시?
         if (!user.getPassword().equals(password)) {
