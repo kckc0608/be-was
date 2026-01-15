@@ -44,10 +44,9 @@ public class PostCreateHandler extends DynamicHandler<MultipartForm> {
         String filePath = "/img/" + fileName;
         FileUtil.writeFile(new File(STATIC_RESOURCE_PATH + filePath), fileContent);
 
-        Post post = new Post(content, filePath);
-        postDatabase.save(post);
+        Post post = postDatabase.save(new Post(content, filePath));
 
-        return Response.redirect(request, "/index.html").build();
+        return Response.redirect(request, "/post?postId=" + post.getPostId()).build();
     }
 
     private void validatePostCreateForm(Map<String, MultipartForm.Part> parts) {
