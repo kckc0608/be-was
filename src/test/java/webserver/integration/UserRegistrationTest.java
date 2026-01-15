@@ -24,7 +24,7 @@ import static webserver.common.TestConstant.TEST_HOST;
 public class UserRegistrationTest extends IntegrationTest {
 
     @Test
-    @DisplayName("POST /user/create 로 회원가입에 성공한다")
+    @DisplayName("POST /user/create 로 회원가입에 성공하면 로그인 화면으로 리다이렉트 된다.")
     void postCreateUser() throws IOException, InterruptedException {
         // given
         HttpRequest request = HttpRequestFixture.USER_REGISTRATION_REQUEST(
@@ -34,7 +34,7 @@ public class UserRegistrationTest extends IntegrationTest {
         HttpResponse<String> response = sendRequest(request);
 
         // then
-        ResponseAssertionUtil.assertRedirect(response, "/index.html");
+        ResponseAssertionUtil.assertRedirect(response, "/login");
     }
 
     @Test

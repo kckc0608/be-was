@@ -50,7 +50,7 @@ public class UserCreateHandler extends DynamicHandler<String> {
         );
         userDatabase.addUser(user);
 
-        String redirectPath = "/index.html";
+        String redirectPath = "/login";
 
         return Response.redirect(request, redirectPath).build();
     }
