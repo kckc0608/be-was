@@ -39,18 +39,7 @@ public class PostCreateHandler extends DynamicHandler<MultipartForm> {
         validatePostCreateForm(parts);
 
         String content = new String(parts.get("content").data());
-
-        if (!parts.containsKey("file")) {
-            throw new CustomException(POST_CREATE_FAILED_EMPTY_FILE);
-        }
-
-        String fileName = parts.get("file").headers().get("content-disposition").params().get("filename");
-        if (fileName == null) {
-            fileName = UUID.randomUUID().toString();
-        }
-        if (fileName.startsWith("\"") && fileName.endsWith("\"")) {
-            fileName = fileName.substring(1, fileName.length() - 1);
-        }
+        String fileName = parts.get("file").fileName();
         byte[] fileContent = parts.get("file").data();
 
         String filePath = "/img/" + fileName;
@@ -58,11 +47,15 @@ public class PostCreateHandler extends DynamicHandler<MultipartForm> {
 
         Post post = new Post(content, filePath);
         postDatabase.save(post);
+
         return Response.redirect(request, "/index.html").build();
     }
 
-    private void validatePostCreateForm(Map<String, MultipartForm.Part> formData) {
-        if (!formData.containsKey("content")) {
+    private void validatePostCreateForm(Map<String, MultipartForm.Part> parts) {
+        if (!parts.containsKey("file")) {
+            throw new CustomException(POST_CREATE_FAILED_EMPTY_FILE);
+        }
+        if (!parts.containsKey("content")) {
             throw new CustomException(POST_CREATE_FAILED_EMPTY_CONTENT);
         }
     }
