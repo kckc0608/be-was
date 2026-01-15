@@ -32,17 +32,15 @@ public class AuthenticationGate {
 
     public Optional<Response> block(RequestHeader requestHeader) {
         String path = UrlParser.getPath(requestHeader.requestLine().uri());
-        if (shouldAuthenticated.getOrDefault(path, false)) {
+        Optional<User> userOpt = AuthenticationManager.getAuthenticatedUsername(requestHeader)
+                .flatMap(userDatabase::findUserById);
+
+        if (shouldAuthenticated.getOrDefault(path, false) && userOpt.isEmpty()) {
             return Optional.of(Response.redirect(requestHeader, "/login").build());
         }
 
-        return AuthenticationManager.getAuthenticatedUsername(requestHeader)
-                .flatMap(username -> {
-                    User user = userDatabase.findUserById(username)
-                            .orElseThrow(() -> new CustomException(AUTHENTICATION_FAILED_USER_NOT_EXISTS));
-                    AuthenticationManager.setAuthentication(user);
-                    return Optional.<Response>empty();
-                })
-                .or(() -> Optional.of(Response.redirect(requestHeader, "/login").build()));
+        userOpt.ifPresent(AuthenticationManager::setAuthentication);
+
+        return Optional.empty();
     }
 }
