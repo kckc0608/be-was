@@ -2,6 +2,7 @@ package handler;
 
 import db.CommentDatabase;
 import db.PostDatabase;
+import exception.CustomException;
 import model.Comment;
 import model.Post;
 import view.IndexView;
@@ -15,6 +16,8 @@ import webserver.util.UrlParser;
 
 import java.util.List;
 import java.util.Map;
+
+import static exception.ErrorCode.POST_NOT_EXISTS;
 
 @Handler
 public class PostGetHandler extends DynamicHandler<Void> {
@@ -37,7 +40,9 @@ public class PostGetHandler extends DynamicHandler<Void> {
         Map<String, String> queryString = UrlParser.getParams(request.uri());
         Long postId = Long.parseLong(queryString.get("postId"));
 
-        Post post = postDatabase.findById(postId).orElseThrow(); // TODO : exception
+        Post post = postDatabase.findById(postId)
+                .orElseThrow(() -> new CustomException(POST_NOT_EXISTS));
+
         Long postCount = postDatabase.countAll();
         List<Comment> comments = commentDatabase.findAllByPost(post);
 

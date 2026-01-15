@@ -63,7 +63,7 @@ public class Response {
 
     public static HttpHeaderBuilder redirect(RequestHeader requestHeader, String redirectPath) {
         return Response.builder()
-                .httpVersion(requestHeader.requestLine().httpVersion())
+                .httpVersion(requestHeader != null ? requestHeader.requestLine().httpVersion() : DEFAULT_HTTP_VERSION)
                 .statusCode(StatusCode.FOUND)
                 .headers()
                 .addHeader("Location", redirectPath)
