@@ -8,6 +8,7 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -19,13 +20,13 @@ import static webserver.constant.WebServerConstant.DATABASE_USER;
 public class PostH2Database implements PostDatabase {
 
     @Override
-    public void save(Post post) {
+    public Post save(Post post) {
         try (Connection connection = DriverManager.getConnection(DATABASE_HOST, DATABASE_USER, DATABASE_PASSWORD)) {
             PreparedStatement statement;
             if (post.getPostId() == null) {
                 statement = connection.prepareStatement("""
                     INSERT INTO post(content, image_url) VALUES (?, ?)
-                """);
+                """, Statement.RETURN_GENERATED_KEYS);
                 statement.setString(1, post.getContent());
                 statement.setString(2, post.getImageUrl());
             } else {
@@ -43,6 +44,12 @@ public class PostH2Database implements PostDatabase {
             }
 
             statement.executeUpdate();
+            try (ResultSet resultSet = statement.getGeneratedKeys()) {
+                if (resultSet.next()) {
+                    return new Post(resultSet.getLong(1), post.getContent(), post.getImageUrl(), post.getLikeCount());
+                }
+            }
+            return post;
         } catch (SQLException ex) {
             throw new RuntimeException(ex);
         }
