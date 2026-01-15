@@ -22,7 +22,7 @@ public class PostLikeTest extends IntegrationTest {
     @BeforeEach
     public void setup() {
         postDatabase = ApplicationContext.getObjectFromContainer(PostDatabase.class);
-        postDatabase.save(new Post("post"));
+        postDatabase.save(new Post("post", "imageUrl"));
     }
 
     @Test

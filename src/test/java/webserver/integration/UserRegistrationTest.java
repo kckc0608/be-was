@@ -16,6 +16,9 @@ import java.net.http.HttpResponse;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_NICKNAME;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_PASSWORD;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_USERNAME;
+import static exception.ErrorCode.USER_REGISTRATION_FAILED_SHORT_NICKNAME;
+import static exception.ErrorCode.USER_REGISTRATION_FAILED_SHORT_PASSWORD;
+import static exception.ErrorCode.USER_REGISTRATION_FAILED_SHORT_USERNAME;
 import static webserver.common.TestConstant.TEST_HOST;
 
 public class UserRegistrationTest extends IntegrationTest {
@@ -110,6 +113,33 @@ public class UserRegistrationTest extends IntegrationTest {
             ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_EMPTY_USERNAME);
         }
 
+        @Test
+        @DisplayName("POST /user/create 으로 회원가입을 시도했을 때, 아이디가 영문 4글자 미만이라면 400 응답을 전송한다")
+        void postLoginFailedWhenUsernameIsShortEnglish() throws IOException, InterruptedException {
+            // given
+            HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
+                    "abc", "test", "test");
+
+            // when
+            HttpResponse<String> response = sendRequest(userRegistrationRequest);
+
+            // then
+            ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_SHORT_USERNAME);
+        }
+
+        @Test
+        @DisplayName("POST /user/create 으로 회원가입을 시도했을 때, 아이디가 한글 4글자 미만이라면 400 응답을 전송한다")
+        void postLoginFailedWhenUsernameIsShortKorean() throws IOException, InterruptedException {
+            // given
+            HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
+                    "가나다", "test", "test");
+
+            // when
+            HttpResponse<String> response = sendRequest(userRegistrationRequest);
+
+            // then
+            ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_SHORT_USERNAME);
+        }
     }
 
     @Nested
@@ -155,6 +185,34 @@ public class UserRegistrationTest extends IntegrationTest {
 
             // then
             ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_EMPTY_PASSWORD);
+        }
+
+        @Test
+        @DisplayName("POST /user/create 으로 회원가입을 시도했을 때, 비밀번호가 영문 4글자 미만이라면 400 응답을 전송한다")
+        void postLoginFailedWhenPasswordIsShortEnglish() throws IOException, InterruptedException {
+            // given
+            HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
+                    "test", "abc", "test");
+
+            // when
+            HttpResponse<String> response = sendRequest(userRegistrationRequest);
+
+            // then
+            ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_SHORT_PASSWORD);
+        }
+
+        @Test
+        @DisplayName("POST /user/create 으로 회원가입을 시도했을 때, 비밀번호가 한글 4글자 미만이라면 400 응답을 전송한다")
+        void postLoginFailedWhenPasswordIsShortKorean() throws IOException, InterruptedException {
+            // given
+            HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
+                    "test", "가나다", "test");
+
+            // when
+            HttpResponse<String> response = sendRequest(userRegistrationRequest);
+
+            // then
+            ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_SHORT_PASSWORD);
         }
     }
 
@@ -202,5 +260,33 @@ public class UserRegistrationTest extends IntegrationTest {
             // then
             ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_EMPTY_NICKNAME);
         }
+    }
+
+    @Test
+    @DisplayName("POST /user/create 으로 회원가입을 시도했을 때, 닉네임이 영문 4글자 미만이라면 400 응답을 전송한다")
+    void postLoginFailedWhenNicknameIsShortEnglish() throws IOException, InterruptedException {
+        // given
+        HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
+                "test", "1234", "abc");
+
+        // when
+        HttpResponse<String> response = sendRequest(userRegistrationRequest);
+
+        // then
+        ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_SHORT_NICKNAME);
+    }
+
+    @Test
+    @DisplayName("POST /user/create 으로 회원가입을 시도했을 때, 닉네임이 한글 4글자 미만이라면 400 응답을 전송한다")
+    void postLoginFailedWhenNicknameIsShortKorean() throws IOException, InterruptedException {
+        // given
+        HttpRequest userRegistrationRequest = HttpRequestFixture.USER_REGISTRATION_REQUEST(
+                "test", "1234", "가나다");
+
+        // when
+        HttpResponse<String> response = sendRequest(userRegistrationRequest);
+
+        // then
+        ResponseAssertionUtil.assertThrownByCustomExceptionWith(response, USER_REGISTRATION_FAILED_SHORT_NICKNAME);
     }
 }
