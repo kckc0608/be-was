@@ -9,4 +9,5 @@ public interface PostDatabase {
     void save(Post post);
     Optional<Post> findById(Long id);
     List<Post> findAll();
+    Long countAll();
 }

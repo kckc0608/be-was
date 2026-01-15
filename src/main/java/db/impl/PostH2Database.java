@@ -92,6 +92,22 @@ public class PostH2Database implements PostDatabase {
         }
     }
 
+    @Override
+    public Long countAll() {
+        try (Connection connection = DriverManager.getConnection(DATABASE_HOST, DATABASE_USER, DATABASE_PASSWORD)) {
+            ResultSet resultSet = connection.createStatement().executeQuery("""
+                SELECT count(*) post_count FROM post
+            """);
+
+            if (resultSet.next()) {
+                return resultSet.getLong("post_count");
+            }
+            return 0L;
+        } catch (SQLException ex) {
+            throw new RuntimeException(ex);
+        }
+    }
+
     private Post convertToPost(ResultSet resultSet) throws SQLException {
         Long postId = resultSet.getLong("post_id");
         String content = resultSet.getString("content");
