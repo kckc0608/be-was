@@ -15,10 +15,10 @@ import java.util.Map;
 
 import static exception.ErrorCode.LOGIN_FAILED_EMPTY_PASSWORD;
 import static exception.ErrorCode.LOGIN_FAILED_EMPTY_USERNAME;
-import static exception.ErrorCode.LOGIN_FAILED_USER_NOT_EXISTS;
+import static exception.ErrorCode.AUTHENTICATION_FAILED_USER_NOT_EXISTS;
 import static webserver.constant.WebServerConstant.COOKIE_SESSION_KEY;
 import static webserver.constant.WebServerConstant.SESSION_TIMEOUT;
-import static exception.ErrorCode.LOGIN_FAILED_WRONG_PASSWORD;
+import static exception.ErrorCode.AUTHENTICATION_FAILED_WRONG_PASSWORD;
 
 @Handler
 public class LoginHandler extends DynamicHandler<String> {
@@ -44,11 +44,11 @@ public class LoginHandler extends DynamicHandler<String> {
         String password = formData.get("password");
 
         User user = userDatabase.findUserById(username)
-                .orElseThrow(() -> new CustomException(LOGIN_FAILED_USER_NOT_EXISTS));
+                .orElseThrow(() -> new CustomException(AUTHENTICATION_FAILED_USER_NOT_EXISTS));
 
         // TODO : 비밀번호 해시?
         if (!user.getPassword().equals(password)) {
-            throw new CustomException(LOGIN_FAILED_WRONG_PASSWORD);
+            throw new CustomException(AUTHENTICATION_FAILED_WRONG_PASSWORD);
         }
 
         String sessionKey = SessionManager.createSession(user);

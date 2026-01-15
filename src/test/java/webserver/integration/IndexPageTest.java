@@ -28,6 +28,6 @@ public class IndexPageTest extends IntegrationTest {
 
         // then
         Assertions.assertThat(response.statusCode()).isEqualTo(200);
-        Assertions.assertThat(response.body()).isEqualTo(IndexView.renderEmpty(false));
+        Assertions.assertThat(response.body()).isEqualTo(IndexView.renderEmpty(null));
     }
 }

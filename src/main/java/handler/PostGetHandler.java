@@ -5,6 +5,7 @@ import db.PostDatabase;
 import exception.CustomException;
 import model.Comment;
 import model.Post;
+import model.User;
 import view.IndexView;
 import security.AuthenticationManager;
 import webserver.core.handler.DynamicHandler;
@@ -37,6 +38,8 @@ public class PostGetHandler extends DynamicHandler<Void> {
 
     @Override
     protected Response get(Request<Void> request) {
+        User currentUser = AuthenticationManager.getAuthentication(request).orElse(null);
+
         Map<String, String> queryString = UrlParser.getParams(request.uri());
         Long postId = Long.parseLong(queryString.get("postId"));
 
@@ -47,11 +50,7 @@ public class PostGetHandler extends DynamicHandler<Void> {
         List<Comment> comments = commentDatabase.findAllByPost(post);
 
         String mimeType = StaticResourceUtil.convertFileExtensionToMIMEType(".html");
-        String content = IndexView.render(isLoggedIn(request), post, comments, postCount);
+        String content = IndexView.render(currentUser, post, comments, postCount);
         return Response.ok(request, mimeType, content.getBytes());
-    }
-
-    private boolean isLoggedIn(Request<Void> request) {
-        return AuthenticationManager.isAuthenticated(request);
     }
 }

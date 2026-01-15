@@ -1,5 +1,6 @@
 package view.error;
 
+import model.User;
 import view.LayoutView;
 
 public class NotFoundView extends LayoutView {
@@ -11,10 +12,10 @@ public class NotFoundView extends LayoutView {
       </div>
                     """;
 
-    public static String render(boolean isLoggedIn) {
+    public static String render(User user) {
         StringBuilder page = new StringBuilder();
         page.append(HTML_START);
-        page.append(renderHeader(isLoggedIn));
+        page.append(renderHeader(user));
         page.append(NOT_FOUND_RESOURCE_HTML);
         page.append(HTML_END);
         return page.toString();

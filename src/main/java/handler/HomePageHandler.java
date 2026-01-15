@@ -2,6 +2,7 @@ package handler;
 
 import db.PostDatabase;
 import model.Post;
+import model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import view.IndexView;
@@ -32,19 +33,17 @@ public class HomePageHandler extends DynamicHandler<Void> {
 
     @Override
     protected Response get(Request<Void> request) {
-        logger.info("[HomePageHandler] Get HomePage with request {}", request);
+        User currentUser = AuthenticationManager.getAuthentication(request).orElse(null);
+
         String mimeType = StaticResourceUtil.convertFileExtensionToMIMEType(".html");
         List<Post> posts = postDatabase.findAll();
+
         if (posts.isEmpty()) {
-            String content = IndexView.renderEmpty(isLoggedIn(request));
+            String content = IndexView.renderEmpty(currentUser);
             return Response.ok(request, mimeType, content.getBytes());
         }
 
         Post post = posts.get(0);
         return Response.redirect(request, "/post?postId=" + post.getPostId()).build();
-    }
-
-    private boolean isLoggedIn(Request<Void> request) {
-        return AuthenticationManager.isAuthenticated(request);
     }
 }

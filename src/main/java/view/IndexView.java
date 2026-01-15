@@ -2,6 +2,7 @@ package view;
 
 import model.Comment;
 import model.Post;
+import model.User;
 
 import java.util.List;
 
@@ -16,19 +17,19 @@ public class IndexView extends LayoutView {
 
     private IndexView() {}
 
-    public static String renderEmpty(boolean isLoggedIn) {
+    public static String renderEmpty(User user) {
         StringBuilder indexPage = new StringBuilder();
         indexPage.append(HTML_START);
-        indexPage.append(renderHeader(isLoggedIn));
+        indexPage.append(renderHeader(user));
         indexPage.append(NO_POST);
         indexPage.append(HTML_END);
         return indexPage.toString();
     }
 
-    public static String render(boolean isLoggedIn, Post post, List<Comment> comments, Long postCount) {
+    public static String render(User user, Post post, List<Comment> comments, Long postCount) {
         StringBuilder indexPage = new StringBuilder();
         indexPage.append(HTML_START);
-        indexPage.append(renderHeader(isLoggedIn));
+        indexPage.append(renderHeader(user));
         indexPage.append(renderPost(post, comments.size()));
         indexPage.append(renderComments(comments));
         indexPage.append(renderBottomNav(post.getPostId(), postCount));

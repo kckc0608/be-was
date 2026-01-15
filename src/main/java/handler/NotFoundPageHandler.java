@@ -1,5 +1,6 @@
 package handler;
 
+import model.User;
 import view.error.NotFoundView;
 import security.AuthenticationManager;
 import webserver.core.handler.DynamicHandler;
@@ -18,10 +19,10 @@ public class NotFoundPageHandler extends DynamicHandler<Void> {
 
     @Override
     protected Response get(Request<Void> request) {
-        boolean isLoggedIn = AuthenticationManager.isAuthenticated(request);
+        User currentUser = AuthenticationManager.getAuthentication(request).orElse(null);
 
         String mimeType = StaticResourceUtil.convertFileExtensionToMIMEType(".html");
-        String page = NotFoundView.render(isLoggedIn);
+        String page = NotFoundView.render(currentUser);
         return Response.ok(request, mimeType, page.getBytes());
     }
 }

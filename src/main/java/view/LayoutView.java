@@ -1,5 +1,7 @@
 package view;
 
+import model.User;
+
 public class LayoutView {
 
     //language=HTML
@@ -26,13 +28,18 @@ public class LayoutView {
 </html>
 """;
 
-    protected static String renderHeader(boolean isLoggedIn) {
-        if (isLoggedIn) {
+    protected static String renderHeader(User user) {
+        if (user != null) {
+            String userName = user.getUserId();
+
             //language=HTML
             return """
       <header class="header">
         <a href="/main"><img src="../img/signiture.svg" /></a>
         <ul class="header__menu">
+          <li class="header__menu__item header__menu__item--user">
+            안녕하세요, <strong>""" + userName + "</strong>님!" + """
+          </li>
           <li class="header__menu__item">
             <a class="btn btn_contained btn_size_s" href="/article">글쓰기</a>
           </li>
