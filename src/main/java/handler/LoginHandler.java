@@ -15,10 +15,10 @@ import java.util.Map;
 
 import static exception.ErrorCode.LOGIN_FAILED_EMPTY_PASSWORD;
 import static exception.ErrorCode.LOGIN_FAILED_EMPTY_USERNAME;
+import static exception.ErrorCode.LOGIN_FAILED_USER_NOT_EXISTS;
 import static webserver.constant.WebServerConstant.COOKIE_SESSION_KEY;
 import static webserver.constant.WebServerConstant.SESSION_TIMEOUT;
 import static exception.ErrorCode.LOGIN_FAILED_WRONG_PASSWORD;
-import static exception.ErrorCode.USER_NOT_EXISTS;
 
 @Handler
 public class LoginHandler extends DynamicHandler<String> {
@@ -45,7 +45,7 @@ public class LoginHandler extends DynamicHandler<String> {
 
         User user = userDatabase.findUserById(username);
         if (user == null) {
-            throw new CustomException(USER_NOT_EXISTS);
+            throw new CustomException(LOGIN_FAILED_USER_NOT_EXISTS);
         }
 
         // TODO : 비밀번호 해시?
