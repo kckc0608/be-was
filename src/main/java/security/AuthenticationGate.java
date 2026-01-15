@@ -2,6 +2,8 @@ package security;
 
 import config.SecurityConfig;
 import db.UserDatabase;
+import exception.CustomException;
+import model.User;
 import webserver.model.http.request.RequestHeader;
 import webserver.model.http.response.Response;
 import webserver.util.UrlParser;
@@ -9,6 +11,7 @@ import webserver.util.UrlParser;
 import java.util.Map;
 import java.util.Optional;
 
+import static exception.ErrorCode.AUTHENTICATION_FAILED_USER_NOT_EXISTS;
 import static security.AuthenticationManager.isAuthenticated;
 
 // TODO : 만약 추가적인 Gate 클래스가 필요해지면 인터페이스로 분리
@@ -29,9 +32,17 @@ public class AuthenticationGate {
 
     public Optional<Response> block(RequestHeader requestHeader) {
         String path = UrlParser.getPath(requestHeader.requestLine().uri());
-        if (shouldAuthenticated.getOrDefault(path, false) && !isAuthenticated(requestHeader)) {
+        if (shouldAuthenticated.getOrDefault(path, false)) {
             return Optional.of(Response.redirect(requestHeader, "/login").build());
         }
-        return Optional.empty();
+
+        return AuthenticationManager.getAuthenticatedUsername(requestHeader)
+                .flatMap(username -> {
+                    User user = userDatabase.findUserById(username)
+                            .orElseThrow(() -> new CustomException(AUTHENTICATION_FAILED_USER_NOT_EXISTS));
+                    AuthenticationManager.setAuthentication(user);
+                    return Optional.<Response>empty();
+                })
+                .or(() -> Optional.of(Response.redirect(requestHeader, "/login").build()));
     }
 }
