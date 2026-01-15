@@ -43,12 +43,10 @@ public class IndexView extends LayoutView {
         String postAreaStart = """
       <div class="wrapper">
         <div class="post">
-          <a href="/mypage">
-            <div class="post__account">
-              <img class="post__account__img" />
-              <p class="post__account__nickname">account</p>
-            </div>
-          </a>
+          <div class="post__account">
+            <img class="post__account__img" />
+            <p class="post__account__nickname">account</p>
+          </div>
           <img class="post__img" src='""" + post.getImageUrl() + "' />" + """
           <div class="post__menu">
             <ul class="post__menu__personal">
