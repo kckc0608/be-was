@@ -24,7 +24,7 @@ public class MyPageView extends LayoutView {
             <div class="profile_container">
               <div class="profile_box">
                   <div class="profile_image">
-                    <img class="profile" />
+                    <img class="profile" src='""" + user.getProfileImage() + "' />" + """
                   </div>
                   <div class="profile_frame">
                       <div class="btn_profile">

@@ -50,7 +50,8 @@ public class UserCreateHandler extends DynamicHandler<String> {
                 formData.get("username"),
                 formData.get("password"),
                 formData.get("nickname"),
-                formData.get("email")
+                formData.get("email"),
+                null
         );
         userDatabase.addUser(user);
 

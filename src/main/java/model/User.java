@@ -5,12 +5,16 @@ public class User {
     private String password;
     private String name;
     private String email;
+    private String profileImage = "/img/default-profile.png";
 
-    public User(String userId, String password, String name, String email) {
+    public User(String userId, String password, String name, String email, String profileImage) {
         this.userId = userId;
         this.password = password;
         this.name = name;
         this.email = email;
+        if (profileImage != null && !profileImage.isBlank()) {
+            this.profileImage = profileImage;
+        }
     }
 
     public String getUserId() {
@@ -27,6 +31,10 @@ public class User {
 
     public String getEmail() {
         return email;
+    }
+
+    public String getProfileImage() {
+        return profileImage;
     }
 
     @Override

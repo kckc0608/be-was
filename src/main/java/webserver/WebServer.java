@@ -101,6 +101,6 @@ public class WebServer {
 
     private static void setData() {
         UserDatabase userDatabase = ApplicationContext.getObjectFromContainer(UserDatabase.class);
-        userDatabase.addUser(new User("test", "1234", "test", "test@naver.com"));
+        userDatabase.addUser(new User("test", "1234", "test", "test@naver.com", null));
     }
 }
