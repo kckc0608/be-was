@@ -47,7 +47,7 @@ public class ApplicationContext {
         for (Class<?> configClass : configClasses) {
             for (Method method : configClass.getDeclaredMethods()) {
                 Class<?> returnType = method.getReturnType();
-                Object object = getObjectFromConfig(configClass, returnType);
+                Object object = container.getOrDefault(returnType, getObjectFromConfig(configClass, returnType));
                 container.put(returnType, object);
             }
         }
