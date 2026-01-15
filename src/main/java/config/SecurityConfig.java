@@ -16,6 +16,8 @@ public class SecurityConfig {
         shouldAuthenticated.put("/article/index.html", TRUE);
         shouldAuthenticated.put("/comment", TRUE);
         shouldAuthenticated.put("/comment/index.html", TRUE);
+        shouldAuthenticated.put("/mypage", TRUE);
+        shouldAuthenticated.put("/mypage/index.html", TRUE);
     }
 
     public static Map<String, Boolean> getShouldAuthenticated() {

@@ -29,7 +29,9 @@ public enum ErrorCode {
     LOGOUT_FAILED_SESSION_KEY_NOT_FOUND(BAD_REQUEST, "요청에 세션 키가 존재하지 않습니다."),
 
     POST_NOT_EXISTS(NOT_FOUND, "요청한 게시글이 존재하지 않습니다."),
-    POST_CREATE_FAILED_EMPTY_FILE(BAD_REQUEST, "게시글을 작성하려면 파일을 반드시 첨부해야 합니다.");
+    POST_CREATE_FAILED_EMPTY_FILE(BAD_REQUEST, "게시글을 작성하려면 파일을 반드시 첨부해야 합니다."),
+
+    PAGE_NOT_ACCESSABLE_NOT_AUTHENTICATED(NOT_AUTHORIZED, "로그인 후에 접근 가능합니다.");
 
     private final StatusCode statusCode;
     private final String message;

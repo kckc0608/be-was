@@ -1,14 +1,16 @@
 package handler;
 
+import exception.CustomException;
+import model.User;
 import security.AuthenticationManager;
+import view.MyPageView;
 import webserver.core.handler.DynamicHandler;
 import webserver.core.handler.Handler;
 import webserver.model.http.request.Request;
 import webserver.model.http.response.Response;
-import util.FileUtil;
 import webserver.util.StaticResourceUtil;
 
-import java.io.File;
+import static exception.ErrorCode.PAGE_NOT_ACCESSABLE_NOT_AUTHENTICATED;
 
 @Handler
 public class MyPageHandler extends DynamicHandler<Void> {
@@ -20,12 +22,12 @@ public class MyPageHandler extends DynamicHandler<Void> {
 
     @Override
     protected Response get(Request<Void> request) {
-        if (AuthenticationManager.isAuthenticated(request)) {
-            File mypageFile = StaticResourceUtil.getStaticResourceFile(request.uri());
-            String mimeType = StaticResourceUtil.convertFileExtensionToMIMEType(mypageFile.getName());
-            byte[] fileContent = FileUtil.getFileContent(mypageFile);
-            return Response.ok(request, mimeType, fileContent);
-        }
-        return Response.redirect(request, "/login").build();
+        User currentUser = AuthenticationManager.getAuthentication(request).orElseThrow(
+                () -> new CustomException(PAGE_NOT_ACCESSABLE_NOT_AUTHENTICATED));
+
+        String mimeType = StaticResourceUtil.convertFileExtensionToMIMEType(".html");
+        String page = MyPageView.render(currentUser);
+
+        return Response.ok(request, mimeType, page.getBytes());
     }
 }
