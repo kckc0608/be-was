@@ -38,7 +38,10 @@ public class LayoutView {
         <a href="/main"><img src="../img/signiture.svg" /></a>
         <ul class="header__menu">
           <li class="header__menu__item header__menu__item--user">
-            안녕하세요, <strong>""" + userName + "</strong>님!" + """
+            안녕하세요, 
+            <a href="/mypage" class="header__user-link">
+              <strong>""" + userName + "</strong>" + """
+            </a>님!
           </li>
           <li class="header__menu__item">
             <a class="btn btn_contained btn_size_s" href="/article">글쓰기</a>
