@@ -16,6 +16,9 @@ import java.util.Map;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_NICKNAME;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_PASSWORD;
 import static exception.ErrorCode.USER_REGISTRATION_FAILED_EMPTY_USERNAME;
+import static exception.ErrorCode.USER_REGISTRATION_FAILED_SHORT_NICKNAME;
+import static exception.ErrorCode.USER_REGISTRATION_FAILED_SHORT_PASSWORD;
+import static exception.ErrorCode.USER_REGISTRATION_FAILED_SHORT_USERNAME;
 
 @Handler
 public class UserCreateHandler extends DynamicHandler<String> {
@@ -64,6 +67,16 @@ public class UserCreateHandler extends DynamicHandler<String> {
         }
         if (nickname == null || nickname.isBlank()) {
             throw new CustomException(USER_REGISTRATION_FAILED_EMPTY_NICKNAME);
+        }
+
+        if (username.length() < 4) {
+            throw new CustomException(USER_REGISTRATION_FAILED_SHORT_USERNAME);
+        }
+        if (password.length() < 4) {
+            throw new CustomException(USER_REGISTRATION_FAILED_SHORT_PASSWORD);
+        }
+        if (nickname.length() < 4) {
+            throw new CustomException(USER_REGISTRATION_FAILED_SHORT_NICKNAME);
         }
     }
 }
