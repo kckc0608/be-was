@@ -9,7 +9,7 @@ import webserver.util.UrlParser;
 import java.util.Map;
 import java.util.Optional;
 
-import static webserver.auth.AuthenticationManager.isAuthenticated;
+import static security.AuthenticationManager.isAuthenticated;
 
 // TODO : 만약 추가적인 Gate 클래스가 필요해지면 인터페이스로 분리
 public class AuthenticationGate {

@@ -1,5 +1,6 @@
-package webserver.auth;
+package security;
 
+import webserver.auth.SessionManager;
 import webserver.model.http.request.Request;
 import webserver.model.http.request.RequestHeader;
 

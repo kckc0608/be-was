@@ -1,6 +1,6 @@
 package handler;
 
-import webserver.auth.AuthenticationManager;
+import security.AuthenticationManager;
 import webserver.core.handler.DynamicHandler;
 import webserver.core.handler.Handler;
 import webserver.model.http.request.Request;
