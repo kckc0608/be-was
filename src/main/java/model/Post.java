@@ -16,9 +16,10 @@ public class Post {
         this.createdAt = LocalDateTime.now();
     }
 
-    public Post(Long postId, String content, Long likeCount) {
+    public Post(Long postId, String content, String imageUrl, Long likeCount) {
         this.postId = postId;
         this.content = content;
+        this.imageUrl = imageUrl;
         this.likeCount = likeCount;
     }
 

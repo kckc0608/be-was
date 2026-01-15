@@ -95,7 +95,8 @@ public class PostH2Database implements PostDatabase {
     private Post convertToPost(ResultSet resultSet) throws SQLException {
         Long postId = resultSet.getLong("post_id");
         String content = resultSet.getString("content");
+        String imageUrl = resultSet.getString("image_url");
         Long likeCount = resultSet.getLong("like_count");
-        return new Post(postId, content, likeCount);
+        return new Post(postId, content, imageUrl, likeCount);
     }
 }

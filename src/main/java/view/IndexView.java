@@ -48,7 +48,7 @@ public class IndexView extends LayoutView {
               <p class="post__account__nickname">account</p>
             </div>
           </a>
-          <img class="post__img" />
+          <img class="post__img" src='""" + post.getImageUrl() + "' />" + """
           <div class="post__menu">
             <ul class="post__menu__personal">
               <li>
@@ -58,9 +58,9 @@ public class IndexView extends LayoutView {
               </li>
               <li>
                 <div class="like-count">
-                """
+                  """
                 + post.getLikeCount() +
-                """
+                  """
                 </div>
               </li>
               <li>
